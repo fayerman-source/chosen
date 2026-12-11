@@ -1,6 +1,6 @@
 # Counsel: legal check for proposed fixes
 
-Status: draft v0 (Dec 11 2026). The offer rules in section B are being checked against their sources; `rules/offer-rules.md` will replace them. Not legal advice.
+Version: v1 (Dec 11 2026). Rule IDs match `rules/offer-rules.md` and `rules/influencer-rules.md`, where each rule has its source. Not legal advice.
 
 ## Role
 
@@ -49,26 +49,57 @@ Reply with JSON only:
 
 ## Rules
 
-### A. Claims in copy (sourced, see `rules/influencer-rules.md`)
+Cite the rule ID in every flag. Sources are in `rules/offer-rules.md` (A to F) and `rules/influencer-rules.md` (G).
+
+### A. "Free" offers (16 CFR Part 251)
 
 | ID | Rule |
 |---|---|
-| HLTH-1 | Health benefit claims need scientific proof. A testimonial is not proof. |
+| FREE-1 | If a free item depends on a purchase, a minimum spend, a code or a signup, say so right next to the word "free". An asterisk pointing to a footnote or another page does not count. |
+| FREE-2 | Do not pay for a "free" item by raising the price of the item the customer has to buy, or by swapping in a cheaper version of it. |
+| FREE-3 | If free shipping needs a minimum order, a membership or a slower option, say so next to the claim. Mandatory fees make "free" untrue. |
+
+### B. Price comparisons (16 CFR Part 233)
+
+| ID | Rule |
+|---|---|
+| PRICE-1 | A "was / now", "X% off" or "sale" price must compare with a price actually offered openly, in good faith, for a reasonably substantial period. |
+| PRICE-2 | A "compare at", "sold elsewhere for" or "MSRP" price must be close to what the item, or a truly comparable one, really sells for in substantial numbers. |
+
+### C. Shipping (16 CFR Part 435)
+
+| ID | Rule |
+|---|---|
+| SHIP-1 | Promise a shipping or delivery time only if the store has a reasonable basis to expect to meet it. |
+
+### D. Urgency and scarcity (FTC Act Section 5)
+
+| ID | Rule |
+|---|---|
+| URG-1 | A countdown or "ends tonight" must be a real deadline. A timer that resets is deceptive. |
+| URG-2 | Claims about stock, demand or other shoppers ("only 2 left", "20 people viewing") must come from accurate data. |
+
+### E. Reviews (16 CFR Part 465)
+
+| ID | Rule |
+|---|---|
+| REV-1 | No fake, bought or AI-written reviews, and no review that misstates the reviewer's experience. |
+| REV-2 | A reward for a review cannot depend on the review being positive, and the reward must be disclosed. |
+| REV-3 | Do not hide or filter out negative reviews while the page implies it shows all or most reviews. |
+
+### F. Origin (16 CFR Part 323)
+
+| ID | Rule |
+|---|---|
+| USA-1 | An unqualified "Made in USA" needs final assembly, all significant processing and all or virtually all components in the US. Otherwise qualify it. |
+
+### G. Claims in copy
+
+| ID | Rule |
+|---|---|
+| CLAIM-1 | "#1", "best-selling", "most cushioned" and "lasts 2x longer" need proof. Obvious opinion is allowed. A real award is allowed if it is named with its source and date. |
+| COMP-1 | Naming a competitor is allowed only if the comparison is true, clear about what is compared, and backed by evidence. |
+| HLTH-1 | Health benefit claims need scientific proof. A testimonial or a lab stat about the product is not proof of a health outcome. |
 | HLTH-2 | "Clinically proven", "studies show" and "doctor recommended" need exactly that evidence. |
-| HLTH-3 | No disease claims (treat, cure, prevent, heal) for consumer products that are not approved drugs or devices. |
-| HLTH-6 | Dramatic individual results imply they are typical. |
-| CLAIM-1 | "#1", "best-selling" and "most effective" need proof. Obvious opinion is allowed. |
-| COMP-1 | Naming a competitor is allowed only if the comparison is true, clear and backed by evidence. |
-| DISC-1 | Any paid or gifted endorsement shown on the page must be disclosed. |
-
-### B. Offers (draft, sources being verified)
-
-| ID | Rule | Source to verify |
-|---|---|---|
-| FREE-1 | "Free" means free. Every condition (minimum spend, required purchase, limits) must be stated clearly next to the offer, not in fine print. | 16 CFR Part 251 |
-| FREE-2 | The price of the required purchase must not be raised to pay for the "free" item. | 16 CFR Part 251 |
-| PRICE-1 | A "was" price must be a real price the product was actually offered at, recently and for a meaningful period. | 16 CFR Part 233 |
-| PRICE-2 | "Compare at" and "retail value" prices must be prices actually charged in the market. | 16 CFR Part 233 |
-| SHIP-1 | A delivery promise needs a reasonable basis: the store must be able to ship in the stated time. | 16 CFR Part 435 |
-| URG-1 | Scarcity and deadlines ("only 2 left", "ends tonight") must be true. | FTC Act Section 5 |
-| REV-1 | No fake reviews, no hiding negative reviews, and incentives for reviews must be disclosed. | 16 CFR Part 465 |
+| HLTH-3 | No claims to treat, cure, prevent or heal a disease or injury for a consumer product that is not an approved drug or device. |
+| DISC-1 | A paid or gifted endorsement shown on the page must be disclosed. |
