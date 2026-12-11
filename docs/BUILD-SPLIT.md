@@ -10,7 +10,7 @@ Dec 11, 2026 · deadline 16:00 ET (submit 15:45) · design doc: PRODUCT.md on ma
 | A3 | **Arena engine:** 10 Gemini shoppers with tools `list_stores` / `get_offers`; variants baseline / price −10% / free express / better specs / after_fix; win rate per variant | `arena/arena.py` → `arena/out/arena_<variant>.json` | 14:00 |
 | A4 | **Audit:** 100+ real questions through Gemini with Google Search grounding → Share-of-Agent per brand + headline stat | `arena/audit.py` → `arena/out/audit.json` | 14:00 |
 | A5 | **Margin math:** cost per extra sale + cap check (the same formula Ledger uses) | `arena/margin.py` | 13:30 |
-| A6 | **Pitch + business:** 5 marketer conversations, 1 quote; LinkedIn post (Best Content, live by 15:30); final submission text | — | 15:30 |
+| A6 | **Pitch:** LinkedIn post (Best Content, live by 15:30); final submission text | — | 15:30 |
 
 ## Eli (+ Naman and agents as Eli assigns)
 | # | Piece | Output | Due (ET) |
