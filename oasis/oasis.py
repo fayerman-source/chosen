@@ -69,13 +69,14 @@ def messages(room_id, limit=20):
     return call("GET", f"/rooms/{room_id}/messages?limit={limit}").get("messages", [])
 
 
-def ask(agent_name, content, timeout=180, poll=3):
+def ask(agent_name, content, timeout=180, poll=3, room_id=None):
     """Mention one teammate and wait for its reply.
 
     Returns (reply_text, seconds). Oasis has no webhook, so this polls the room.
+    Pass room_id to use a room other than the agency room, such as a test room.
     """
     ids = load_ids()
-    room_id = ids["room_id"]
+    room_id = room_id or ids["room_id"]
     sent = send(room_id, content, ids["agents"][agent_name])
     seen = {m.get("id") for m in messages(room_id, 50)} | {sent.get("id")}
     started = time.time()

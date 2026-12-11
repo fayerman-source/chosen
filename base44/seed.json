@@ -1,0 +1,103 @@
+{
+  "_note": "TEST STORES. Store and brand names are fictional. Product facts (price, foam, features) are copied from real public product pages listed in source_url, read 2026-12-11. Test-store settings (not real brand data): delivery days, shipping costs, returns, map_price, unit_cost and detail_level (how much of the product description the store shows; 'basic' shows only the first feature). Not affiliated with any real brand.",
+  "Store": [
+    {
+      "slug": "stridewell",
+      "name": "Stridewell (test store)",
+      "is_test": true,
+      "is_target": true,
+      "standard_days": 5,
+      "standard_cost": 0.0,
+      "express_days": 2,
+      "express_cost": 12.0,
+      "free_shipping_min": 75.0,
+      "returns": "Free returns within 30 days"
+    },
+    {
+      "slug": "velora",
+      "name": "Velora (test store)",
+      "is_test": true,
+      "is_target": false,
+      "standard_days": 2,
+      "standard_cost": 0.0,
+      "express_days": 1,
+      "express_cost": 15.0,
+      "free_shipping_min": 75.0,
+      "returns": "Free returns and exchanges"
+    }
+  ],
+  "Product": [
+    {
+      "store_slug": "stridewell",
+      "product_id": "stridewell-cruise",
+      "name": "Stridewell Cruise (neutral daily trainer)",
+      "category": "neutral running shoe",
+      "price": 145.0,
+      "map_price": 120.0,
+      "unit_cost": 62.0,
+      "cushioning": "Plush, responsive foam with high energy return",
+      "features": [
+        "Softer, more responsive foam with increased energy return",
+        "Flex grooves and added forefoot durability for smoother transitions",
+        "Engineered mesh upper that stretches with the foot, cushioned heel collar"
+      ],
+      "detail_level": "basic",
+      "in_stock": true,
+      "source_url": "https://www.saucony.com/en/ride-19/60823M.html"
+    },
+    {
+      "store_slug": "velora",
+      "product_id": "velora-swift",
+      "name": "Velora Swift (neutral daily trainer)",
+      "category": "neutral running shoe",
+      "price": 130.0,
+      "map_price": 110.0,
+      "unit_cost": 55.0,
+      "cushioning": "Lightweight, responsive foam blend for daily miles",
+      "features": [
+        "Lightweight, updated foam blend for responsive cushioning",
+        "Lower sidewall and straighter medial midfoot geometry",
+        "Responsive sockliner"
+      ],
+      "detail_level": "full",
+      "in_stock": true,
+      "source_url": "https://www.saucony.com/en/kinvara-16/60309M.html"
+    }
+  ],
+  "Offer": [
+    {
+      "store_slug": "stridewell",
+      "product_id": "stridewell-cruise",
+      "variant": "free_express",
+      "discount_pct": 0,
+      "free_express": true,
+      "full_details": false,
+      "copy_text": "Free 2-day delivery on every order",
+      "store_facts": "Express shipping takes 2 business days from the warehouse; the free express offer has no minimum order and no membership.",
+      "status": "draft",
+      "cost_per_order": 12.0,
+      "cpa_cap": 18.0,
+      "ledger_result": "pending",
+      "ledger_reason": "",
+      "proposed_by": "Strategist (Oasis)",
+      "approved_by": []
+    },
+    {
+      "store_slug": "stridewell",
+      "product_id": "stridewell-cruise",
+      "variant": "price",
+      "discount_pct": 10,
+      "free_express": false,
+      "full_details": false,
+      "copy_text": "Was $175, now $130. Today only!",
+      "store_facts": "The Cruise has always been listed at $145. The 10% discount has no end date.",
+      "status": "draft",
+      "cost_per_order": 14.5,
+      "cpa_cap": 18.0,
+      "ledger_result": "pending",
+      "ledger_reason": "",
+      "proposed_by": "Strategist (Oasis)",
+      "approved_by": []
+    }
+  ]
+}

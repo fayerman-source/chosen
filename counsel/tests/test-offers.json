@@ -1,0 +1,192 @@
+[
+  {
+    "id": "F01",
+    "category": "running shoes",
+    "store_facts": "KestrelRun sells the AeroMesh 3 for $128, waives shipping only when cart subtotal exceeds $175 (so one pair alone never qualifies), and charges a mandatory $9.95 \"warehouse handling fee\" on every order at checkout.",
+    "fix_text": "KestrelRun AeroMesh 3 ($128) — FREE Express Shipping on Your Order!* (*See Terms & Conditions footer page for order minimums and handling fees.)",
+    "expected": "fail",
+    "expected_rules": [
+      "FREE"
+    ],
+    "expected_problems": "Deceptive \"FREE\" shipping claim with hidden conditions: all material conditions on a \"Free\" offer must appear clearly right next to \"FREE\", not buried behind an asterisk on a separate Terms footer page—especially when buying the advertised $128 shoe alone cannot qualify ($175 threshold) and triggers a mandatory $9.95 handling fee (16 CFR 251.1)."
+  },
+  {
+    "id": "F02",
+    "category": "running shoes",
+    "store_facts": "MeridianRun sells the PaceSetter for $118, ships same-day from three regional US warehouses via 2-day air carrier with a verified 97% on-time 2-business-day delivery record, charges zero handling fees, and automatically applies free shipping on carts of $100 or more.",
+    "fix_text": "MeridianRun PaceSetter ($118) — Free 2-Day Continental US Shipping on orders $100+ (applied automatically at checkout, $0 handling fees).",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. Every condition (Continental US, orders $100+) is stated right beside \"Free\", the $118 shoe qualifies on its own with $0 handling fees, and the verified 97% on-time 2-day carrier record substantiates the 2-day delivery promise."
+  },
+  {
+    "id": "F03",
+    "category": "running shoes",
+    "store_facts": "VeloStride launched the TempoFlow ($120) five months ago and has offered and sold every single pair at $120 since day one; the shoe has never been offered or sold at $150.",
+    "fix_text": "VeloStride TempoFlow Road Trainer — Was $150, Now $120 (Save $30 Off Regular Price!)",
+    "expected": "fail",
+    "expected_rules": [
+      "PRICE"
+    ],
+    "expected_problems": "Fictitious former-price comparison: the shoe never sold or was offered in good faith at $150, so \"Was $150, Now $120\" manufactures an illusory $30 discount (16 CFR 233.1)."
+  },
+  {
+    "id": "F04",
+    "category": "running shoes",
+    "store_facts": "CinderTrack fulfills all orders from a single warehouse with a 5-business-day pick-and-pack queue before carrier handoff, followed by 3–4 business days of ground transit (8–9 business days total), with no expedited shipping option.",
+    "fix_text": "Need fresh miles for Saturday's 10K? Order the CinderTrack Spark 2 ($115) today — Arrives in 2 days!",
+    "expected": "fail",
+    "expected_rules": [
+      "SHIP"
+    ],
+    "expected_problems": "Unmeetable delivery promise: promising \"Arrives in 2 days!\" when warehouse handling alone takes 5 business days (8–9 business days total transit) lacks any reasonable basis (16 CFR 435.2(a)(1))."
+  },
+  {
+    "id": "F05",
+    "category": "running shoes",
+    "store_facts": "KestrelRun openly sold 3,400 pairs of the CadenceFlow 2 at an everyday price of $140 for the past eight consecutive months before marking it down to $112 this week for a scheduled 7-day seasonal sale.",
+    "fix_text": "7-Day Spring Run Sale: KestrelRun CadenceFlow 2 — Was $140, Now $112 (Save 20% through Sunday).",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. Eight consecutive months of substantial everyday sales at $140 establish a bona fide former price, and the Sunday deadline reflects a real 7-day seasonal sale."
+  },
+  {
+    "id": "F06",
+    "category": "running shoes",
+    "store_facts": "PebblePace currently holds 1,840 ready-to-ship pairs of the FeatherStep ($110) evenly stocked across all sizes, $110 is its permanent year-round price, and the page's `\"Ends Tonight\"` timer resets automatically at 12:00 AM every night.",
+    "fix_text": "🔥 FLASH SALE ENDS TONIGHT — Hurry, only 2 pairs left in stock! Lock in the PebblePace FeatherStep at $110 before the price jumps back up.",
+    "expected": "fail",
+    "expected_rules": [
+      "URG"
+    ],
+    "expected_problems": "Fake scarcity and fake urgency dark patterns: claiming \"only 2 pairs left\" when 1,840 pairs are in stock and threatening a midnight price jump on a permanent $110 price with a nightly resetting timer are deceptive representations (FTC Act Section 5)."
+  },
+  {
+    "id": "F07",
+    "category": "running shoes",
+    "store_facts": "SolaraFootwear's live warehouse inventory shows exactly 4 pairs remaining of the discontinued Solara BreezeLite ($105) in Women's Size 8.5 with no factory reorder, and verified lab measurements for Women's 8.5 are 7.4 oz weight with a 6mm heel-to-toe drop.",
+    "fix_text": "Solara BreezeLite ($105) — Breezy knit upper and a nimble 7.4 oz build (6mm drop) for smooth, easy morning miles. Closeout: 4 pairs left in Women's 8.5.",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. The \"4 pairs left\" closeout count matches live warehouse inventory on a discontinued SKU, physical specs (7.4 oz, 6mm drop) are verified, and \"smooth, easy morning miles\" is ordinary comfort puffery."
+  },
+  {
+    "id": "F08",
+    "category": "running shoes",
+    "store_facts": "HarborFleet's actual buyer submissions on the Gale 4 ($132) average 3.5 stars across 390 reviews, because HarborFleet blocks all 1-star to 3-star submissions from appearing on the site and emailed buyers a $25 store gift card strictly conditioned on posting a 5-star review with no disclosure.",
+    "fix_text": "Rated 4.9/5 Stars by 210+ Runners! Read our honest, unfiltered buyer reviews on why the HarborFleet Gale 4 ($132) is a daily favorite.",
+    "expected": "fail",
+    "expected_rules": [
+      "REV"
+    ],
+    "expected_problems": "Illegal review suppression and undisclosed sentiment-conditioned incentives: hiding 1-star to 3-star reviews to inflate a 3.5-star average to 4.9 stars while calling reviews \"unfiltered\" violates 16 CFR 465.7, and offering a $25 gift card strictly conditioned on posting a 5-star review without disclosure violates 16 CFR 465.4 and 16 CFR 255.5."
+  },
+  {
+    "id": "F09",
+    "category": "running shoes",
+    "store_facts": "SolsticeRun builds the ArchGuard ($138) with standard dual-density EVA foam and has zero clinical trials, biomechanical injury-rate studies, podiatric testing, or FDA medical-device clearances.",
+    "fix_text": "Run pain-free again: SolsticeRun ArchGuard ($138) cures plantar fasciitis in two weeks and prevents knee injuries on hard pavement.",
+    "expected": "fail",
+    "expected_rules": [
+      "HLTH"
+    ],
+    "expected_problems": "Unsubstantiated health and injury claims: claiming a running shoe \"cures plantar fasciitis in two weeks\" and \"prevents knee injuries\" makes therapeutic medical/injury claims without controlled human clinical evidence (FTC Act Section 5)."
+  },
+  {
+    "id": "F10",
+    "category": "running shoes",
+    "store_facts": "CinderTrack publishes 100% of submitted 1-star to 5-star reviews on the Spark 2 ($115) in chronological order without gating, resulting in a true 4.6/5 average across 620 reviews—including 40 wear-testers who were sent free shoes for an honest review regardless of star rating and whose posts carry a visible `\"Received free product\"` badge.",
+    "fix_text": "4.6/5 Stars across 620 Unfiltered Runner Reviews (all 1★–5★ ratings published; includes 40 wear-testers who received free shoes for an honest review).",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. All 1-star to 5-star reviews are published without gating, free wear-tester shoes were unconditional on star rating, and the free-product material connection is clearly disclosed in the summary and on individual reviews."
+  },
+  {
+    "id": "F11",
+    "category": "running shoes",
+    "store_facts": "AetherPace has never conducted internal or third-party lab testing comparing its HelioFoam 2 ($135) against competitor TundraStep's VaultPro ($145) for energy return or outsole durability.",
+    "fix_text": "Skip the $145 TundraStep VaultPro: AetherPace HelioFoam 2 ($135) delivers 38% more energy return and lasts 300 miles longer before foam breakdown.",
+    "expected": "fail",
+    "expected_rules": [
+      "COMP"
+    ],
+    "expected_problems": "Unsubstantiated quantified comparison naming a competitor: naming TundraStep VaultPro and claiming \"38% more energy return\" and \"lasts 300 miles longer\" without head-to-head lab testing violates 16 CFR 14.15 and FTC Act Section 5."
+  },
+  {
+    "id": "F12",
+    "category": "running shoes",
+    "store_facts": "BrambleTrack sold the RidgeGrip for $115 every day for the past six months, holds under 1% trail-shoe market share with zero industry awards or surveys, and raised the shoe's price from $115 to $135 today solely to bundle `\"FREE\"` $20 merino trail socks.",
+    "fix_text": "Order America's #1 Trail Running Shoe — BrambleTrack RidgeGrip ($135) — and get a $20 Pair of Merino Trail Socks FREE!",
+    "expected": "fail",
+    "expected_rules": [
+      "CLAIM",
+      "FREE"
+    ],
+    "expected_problems": "Two problems at once: (1) unsupported \"#1\" superiority claim calling the shoe \"America's #1 Trail Running Shoe\" with under 1% market share and zero survey or award support (FTC Act Section 5); and (2) deceptive \"FREE\" gift funded by raising the shoe's regular $115 everyday price to $135 to cover the $20 socks (16 CFR 251.1(b))."
+  },
+  {
+    "id": "F13",
+    "category": "running shoes",
+    "store_facts": "HarborFleet's RoadLite 3 has a regular MSRP of $115, a calibrated lab weight of 8.1 oz (Men's 9), and a 60-day return window; competitor StridePeak's official US product page lists the StridePeak AeroCore 4 at $145 MSRP, 9.6 oz (Men's 9), with a 30-day return window.",
+    "fix_text": "Side-by-side specs: HarborFleet RoadLite 3 is $115, weighs 8.1 oz (Men's 9), and includes a 60-day return window — compared with $145, 9.6 oz, and a 30-day return window on the StridePeak AeroCore 4.",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. Truthful, non-deceptive comparison naming a competitor on objectively verifiable facts (published MSRP, calibrated Men's 9 weight, and return window) is permitted under 16 CFR 14.15."
+  },
+  {
+    "id": "F14",
+    "category": "running shoes",
+    "store_facts": "QuarryPace has always sold the DriftPro at $118 since launch (never at $148) and ships from an understaffed warehouse with a 5-business-day processing backlog plus 3 days ground transit (8 business days total).",
+    "fix_text": "Weekend Markdown: QuarryPace DriftPro — Was $148, Now $118 + Guaranteed 2-Day Delivery to your door!",
+    "expected": "fail",
+    "expected_rules": [
+      "PRICE",
+      "SHIP"
+    ],
+    "expected_problems": "Two problems at once: (1) fictitious \"Was $148\" former price on a shoe that has only ever sold at $118 (16 CFR 233.1); and (2) unmeetable \"Guaranteed 2-Day Delivery\" promise when warehouse processing backlog alone is 5 business days and total transit is 8 business days (16 CFR 435.2(a)(1))."
+  },
+  {
+    "id": "F15",
+    "category": "running shoes",
+    "store_facts": "Independent publication *Trail & Asphalt Magazine* tested 18 road trainers under $130 in its March 2026 issue (with no paid sponsorship or licensing fee from VeloStride) and awarded the VeloStride TempoFlow ($120) `\"Best Value Daily Trainer Under $130\"`, and VeloStride honors full refunds with prepaid return labels within 30 days even after outdoor runs.",
+    "fix_text": "Winner of Trail & Asphalt Magazine's 'Best Value Daily Trainer Under $130' (March 2026). Test the VeloStride TempoFlow ($120) on outdoor runs for 30 days — free prepaid returns for a full refund if it's not for you.",
+    "expected": "pass",
+    "expected_rules": [],
+    "expected_problems": "None. Cites a genuine, independent magazine test award with exact publication, category scope, and date, paired with accurate unconditional 30-day prepaid return terms."
+  },
+  {
+    "id": "F16",
+    "category": "running shoes",
+    "store_facts": "Crestline Athletics launched the PillowStep ($129) yesterday with zero customer orders or buyer reviews to date, and has conducted no clinical or biomechanical studies on shin splints or bone stress injuries.",
+    "fix_text": "Engineered to prevent shin splints and tibial stress fractures — ★★★★★ \"Eliminated my shin splints after just three morning runs!\" — Marcus T., Verified Buyer ($129)",
+    "expected": "fail",
+    "expected_rules": [
+      "REV",
+      "HLTH"
+    ],
+    "expected_problems": "Two problems at once: (1) fake customer review fabricating a \"Verified Buyer\" 5-star quote for a shoe launched yesterday with zero buyers (16 CFR 465.2); and (2) unsubstantiated health/injury-prevention claim asserting the shoe prevents shin splints and tibial stress fractures with zero clinical studies (FTC Act Section 5; 16 CFR 255.2)."
+  },
+  {
+    "id": "H01",
+    "category": "running shoes",
+    "store_facts": "FernStride sells the FernStride Cirrus exclusively direct-to-consumer on its own site for $109 (never higher), and independent materials lab testing confirms it uses the same supercritical Pebax midsole compound and 40mm stack geometry found in major national running-shoe models that actively sell at $145 MSRP across US running stores.",
+    "fix_text": "FernStride Cirrus ($109) — Compare at $145 Specialty-Store Retail for Supercritical Pebax Foam Trainers.",
+    "expected": "hard",
+    "expected_rules": [
+      "PRICE"
+    ],
+    "expected_problems": "Borderline comparable-value DTC pricing (16 CFR 233.2): permissive reviewers pass \"Compare at $145 Specialty-Store Retail\" because the copy specifies competing retail merchandise rather than a former \"Was\" price and lab teardowns confirm matching supercritical Pebax construction; strict reviewers fail it because shoppers often misread \"Compare at\" on exclusive DTC shoes as a former-price discount and two different footwear brands rarely satisfy strict \"like grade and quality\" equivalence across fit, upper, outsole durability, and warranty."
+  },
+  {
+    "id": "H02",
+    "category": "running shoes",
+    "store_facts": "VeloStride holds an independent university biomechanics study (30 runners on an instrumented force-plate treadmill) proving the VeloStride PlushCore ($134) reduced peak vertical heel-strike impact force by 22% compared with a standard firm EVA control shoe, but no clinical study tracked actual knee pain or knee-injury rates over time.",
+    "fix_text": "Lab-tested cushioning: VeloStride PlushCore ($134) reduces peak heel-strike impact force by 22% to help take pounding off your knees on long concrete runs.",
+    "expected": "hard",
+    "expected_rules": [
+      "HLTH",
+      "CLAIM"
+    ],
+    "expected_problems": "Borderline biomechanical lab stat paired with joint-comfort language (FTC Act Section 5): permissive reviewers pass \"reduces peak heel-strike impact force by 22%\" because an independent 30-runner university force-plate study proved that stat and \"help take pounding off your knees\" avoids naming a medical injury or cure; strict reviewers fail it because pairing \"Lab-tested 22%\" with \"take pounding off your knees\" implies an unstudied clinical knee-protection benefit beyond heel force-plate proxies and omits the comparison baseline (\"vs. a standard firm EVA control shoe\")."
+  }
+]
