@@ -2,3 +2,5 @@ arena/out/arena_*.json
 arena/out/summary.json
 __pycache__/
 *.pyc
+arena/.env.local
+.env*

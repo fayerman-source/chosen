@@ -22,10 +22,29 @@ def model_name():
     return os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
 
 
+ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env.local")
+
+
+def _load_env_file():
+    """Read KEY=value lines from arena/.env.local (git-ignored) into the environment, without overriding."""
+    if not os.path.exists(ENV_FILE):
+        return
+    with open(ENV_FILE, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
+
 def _api_key():
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        raise GeminiError("GEMINI_API_KEY is not set. Set it as an environment variable (never commit it).")
+        raise GeminiError("GEMINI_API_KEY is not set. Put GEMINI_API_KEY=... in arena/.env.local "
+                          "(git-ignored) or set it as an environment variable. Never commit it.")
     return key
 
 

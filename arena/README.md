@@ -15,7 +15,7 @@ Python 3, standard library only. Everything here runs from the `arena/` folder.
 
 ## Setup
 ```
-set GEMINI_API_KEY=...        (PowerShell: $env:GEMINI_API_KEY="...")   never commit it
+Put GEMINI_API_KEY=... in arena/.env.local (git-ignored), or set it as an environment variable. Never commit it.
 set GEMINI_MODEL=gemini-2.5-flash   (optional; use the same model for audit and Arena)
 python -m unittest discover tests
 ```
