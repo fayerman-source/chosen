@@ -90,7 +90,9 @@ def main():
         is_answer = lambda text, ref=ref: (parse_reply(text) or {}).get("ref") == ref  # noqa: E731
         try:
             text, seconds = ask("Counsel", prompt, room_id=room_id, accept=is_answer)
-        except TimeoutError:
+        except (TimeoutError, SystemExit, OSError) as err:
+            # One bad case (timeout, dropped Wi-Fi) is scored as an error, not a crash.
+            print(f"{case['id']}: network or timeout error: {err}", flush=True)
             text, seconds = "", None
         reply = parse_reply(text) or {}
         verdict = reply.get("verdict")

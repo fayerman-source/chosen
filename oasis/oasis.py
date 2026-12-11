@@ -29,7 +29,7 @@ def api_key():
     return key
 
 
-def call(method, path, body=None, retries=3):
+def call(method, path, body=None, retries=4):
     """One REST call. Retries on 429 and 503, which the docs say to back off on."""
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(
@@ -49,6 +49,13 @@ def call(method, path, body=None, retries=3):
                 continue
             detail = err.read().decode(errors="replace")[:500]
             raise SystemExit(f"Oasis {method} {path} failed: {err.code} {detail}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
+            # Flaky venue Wi-Fi: SSL handshake timeouts, resets. Sends carry an
+            # idempotency_key, so a retried POST does not duplicate a message.
+            if attempt < retries - 1:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise SystemExit(f"Oasis {method} {path} failed after {retries} tries: {err}")
 
 
 def load_ids():
