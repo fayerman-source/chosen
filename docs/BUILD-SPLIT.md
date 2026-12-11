@@ -12,10 +12,10 @@ Dec 11, 2026 · deadline 16:00 ET (submit 15:45) · design doc: PRODUCT.md on ma
 | A5 | **Margin math:** cost per extra sale + cap check (the same formula Ledger uses) | `arena/margin.py` | 13:30 |
 | A6 | **Pitch:** LinkedIn post (Best Content, live by 15:30); final submission text | — | 15:30 |
 
-## Eli (+ Naman and agents as Eli assigns)
+## Eli (+ agents as Eli assigns)
 | # | Piece | Output | Due (ET) |
 |---|---|---|---|
-| E1 | **Base44 app:** entities, `getOffers`, `checkOffer`, `publishOffer`, `rollbackOffer`; Scoreboard, Arena and Test lab screens; **publish the app** | Base44 app link | 14:00 |
+| E1 | **Base44 back end:** entities, `getOffers`, `checkOffer`, `publishOffer`, `rollbackOffer`; **publish the app** (screens move to Arnab, pending Eli) | Base44 app link | 14:00 |
 | E2 | **Oasis:** room, Scout / Strategist / Ledger / Counsel, skills, schedule, Ask-first approval, publish connection (Option A or B) | Oasis room | 14:00 |
 | E3 | **Counsel:** offer rules, test set, score (already underway) | `counsel/` | 14:00 |
 | E4 | **Demo + submit:** Loom video, cover image, submission form | Submitted | 15:45 |
