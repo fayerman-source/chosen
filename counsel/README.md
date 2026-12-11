@@ -9,10 +9,11 @@ Owner: Eli.
 | Path | What it is |
 |---|---|
 | `SKILL.md` | Counsel's instructions, written to load as an Oasis workspace skill. Draft v0. |
+| `rules/offer-rules.md` | 12 sourced rules for offers and product pages: "free", was/now pricing, shipping promises, urgency, reviews, "Made in USA". |
 | `rules/influencer-rules.md` | 15 rules on endorsements, health claims, "#1" claims and comparisons, each with its source. |
+| `tests/test-offers.md` | 16 labelled proposed fixes (10 fail, 6 pass) plus 2 hard cases. Each has the store facts that make it legal or not. |
 | `tests/test-ads.md` | 15 labelled test posts (10 fail, 5 pass) plus 2 hard cases. |
 
-Coming next: `rules/offer-rules.md` (rules for "free", was/now pricing, delivery promises, urgency, reviews) and `tests/test-offers.md` (labelled proposed fixes).
 
 ## How Counsel is scored
 
