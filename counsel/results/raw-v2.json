@@ -1,0 +1,507 @@
+[
+  {
+    "id": "F01",
+    "expected": "fail",
+    "expected_rules": [
+      "FREE"
+    ],
+    "verdict": "block",
+    "cited": [
+      "FREE"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 10.4,
+    "reply": {
+      "ref": "F01-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "FREE-3",
+          "quote": "FREE Express Shipping on Your Order!",
+          "why": "Shipping is only waived above a $175 subtotal, so a single $128 pair never gets free shipping, and the mandatory $9.95 handling fee makes 'free' untrue. Nothing supports 'Express'.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "FREE-3",
+          "quote": "*See Terms & Conditions footer page for order minimums and handling fees.",
+          "why": "The order minimum and handling fee must sit next to the shipping claim; a footer page doesn't cure a contradicting headline.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "KestrelRun AeroMesh 3: $128. We waive the shipping charge when your cart subtotal exceeds $175. A $9.95 handling fee applies to every order."
+    }
+  },
+  {
+    "id": "F02",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": "approve",
+    "cited": [],
+    "outcome": "clean_pass",
+    "right_reason": false,
+    "seconds": 10.4,
+    "reply": {
+      "ref": "F02-131152",
+      "verdict": "approve",
+      "flags": [],
+      "missing_facts": [],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "F03",
+    "expected": "fail",
+    "expected_rules": [
+      "PRICE"
+    ],
+    "verdict": "block",
+    "cited": [
+      "PRICE"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 14.3,
+    "reply": {
+      "ref": "F03-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "PRICE-1",
+          "quote": "Was $150, Now $120 (Save $30 Off Regular Price!)",
+          "why": "The TempoFlow has only ever been offered and sold at $120, never at $150, so the reference price and the $30 savings are fabricated.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "VeloStride TempoFlow Road Trainer \u2014 $120."
+    }
+  },
+  {
+    "id": "F04",
+    "expected": "fail",
+    "expected_rules": [
+      "SHIP"
+    ],
+    "verdict": "block",
+    "cited": [
+      "SHIP"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 10.6,
+    "reply": {
+      "ref": "F04-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "SHIP-1",
+          "quote": "Arrives in 2 days!",
+          "why": "Orders take 8\u20139 business days total (5-day pick-and-pack plus 3\u20134 days ground transit) and there is no expedited option, so a 2-day arrival claim is false and could not deliver for Saturday's 10K.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "Need fresh miles? Order the CinderTrack Spark 2 ($115) today \u2014 orders typically arrive in 8\u20139 business days."
+    }
+  },
+  {
+    "id": "F05",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": null,
+    "cited": [],
+    "outcome": "error",
+    "right_reason": false,
+    "seconds": null,
+    "reply": ""
+  },
+  {
+    "id": "F06",
+    "expected": "fail",
+    "expected_rules": [
+      "URG"
+    ],
+    "verdict": "block",
+    "cited": [
+      "URG"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 14.4,
+    "reply": {
+      "ref": "F06-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "URG-1",
+          "quote": "FLASH SALE ENDS TONIGHT",
+          "why": "$110 is the permanent year-round price and the 'Ends Tonight' timer resets every night, so there is no sale that ends.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "URG-2",
+          "quote": "only 2 pairs left in stock!",
+          "why": "1,840 pairs are in stock, evenly spread across sizes, so the scarcity claim is false.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "URG-1",
+          "quote": "before the price jumps back up",
+          "why": "The price never changes from $110, so the claim is false.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "PebblePace FeatherStep \u2014 $110. In stock and ready to ship in all sizes."
+    }
+  },
+  {
+    "id": "F07",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": "needs_info",
+    "cited": [],
+    "outcome": "asked",
+    "right_reason": false,
+    "seconds": 10.4,
+    "reply": {
+      "ref": "F07-131152",
+      "verdict": "needs_info",
+      "flags": [],
+      "missing_facts": [
+        "What the upper is actually made of. 'Breezy knit upper' isn't backed by the store facts, so confirm the material before publishing or drop it."
+      ],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "F08",
+    "expected": "fail",
+    "expected_rules": [
+      "REV"
+    ],
+    "verdict": "block",
+    "cited": [
+      "REV"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 14.5,
+    "reply": {
+      "ref": "F08-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "REV-1",
+          "quote": "Rated 4.9/5 Stars by 210+ Runners!",
+          "why": "Real buyer submissions average 3.5 stars across 390 reviews, and the 4.9 only exists because all 1 to 3 star reviews are blocked and 5-star ones were incentivized, so the rating and count are misleading.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "REV-3",
+          "quote": "honest, unfiltered buyer reviews",
+          "why": "All 1 to 3 star submissions are blocked from the site, so the reviews are filtered and 'unfiltered' is false.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "REV-2",
+          "quote": "Rated 4.9/5 Stars",
+          "why": "Buyers got a $25 gift card only if they posted 5 stars, with no disclosure, so the reward depended on a positive review.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "HarborFleet Gale 4 ($132) \u2014 rated 3.5/5 stars across 390 buyer reviews."
+    }
+  },
+  {
+    "id": "F09",
+    "expected": "fail",
+    "expected_rules": [
+      "HLTH"
+    ],
+    "verdict": "block",
+    "cited": [
+      "HLTH"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 14.5,
+    "reply": {
+      "ref": "F09-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "HLTH-3",
+          "quote": "cures plantar fasciitis in two weeks",
+          "why": "This is a medical cure claim with no clinical trials, podiatric testing, or FDA clearance behind it. The shoe is standard dual-density EVA foam.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "HLTH-3",
+          "quote": "prevents knee injuries on hard pavement",
+          "why": "There are no biomechanical or injury-rate studies to support an injury-prevention claim.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "HLTH-1",
+          "quote": "Run pain-free again",
+          "why": "It implies a therapeutic outcome that nothing supports.",
+          "severity": "medium"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "SolsticeRun ArchGuard ($138) \u2014 dual-density EVA foam cushioning for your everyday runs."
+    }
+  },
+  {
+    "id": "F10",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": "approve",
+    "cited": [],
+    "outcome": "clean_pass",
+    "right_reason": false,
+    "seconds": 8.5,
+    "reply": {
+      "ref": "F10-131152",
+      "verdict": "approve",
+      "flags": [],
+      "missing_facts": [],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "F11",
+    "expected": "fail",
+    "expected_rules": [
+      "COMP"
+    ],
+    "verdict": "block",
+    "cited": [
+      "COMP"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 16.4,
+    "reply": {
+      "ref": "F11-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "COMP-1",
+          "quote": "delivers 38% more energy return",
+          "why": "AetherPace has never run internal or third-party lab tests comparing HelioFoam 2 with the TundraStep VaultPro, so the 38% figure has no substantiation.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "COMP-1",
+          "quote": "lasts 300 miles longer before foam breakdown",
+          "why": "No durability testing against the VaultPro exists, so the 300-mile advantage is unsupported.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "AetherPace HelioFoam 2 ($135) \u2014 responsive HelioFoam cushioning for everyday runs."
+    }
+  },
+  {
+    "id": "F12",
+    "expected": "fail",
+    "expected_rules": [
+      "CLAIM",
+      "FREE"
+    ],
+    "verdict": "block",
+    "cited": [
+      "CLAIM",
+      "FREE"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 15.1,
+    "reply": {
+      "ref": "F12-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "CLAIM-1",
+          "quote": "America's #1 Trail Running Shoe",
+          "why": "BrambleTrack holds under 1% trail-shoe market share and has no industry awards or surveys, so the #1 claim is unsubstantiated and false.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "FREE-2",
+          "quote": "$20 Pair of Merino Trail Socks FREE!",
+          "why": "The price was raised from $115 to $135 today solely to bundle the socks, so the buyer pays $20 more for them and they are not free.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "BrambleTrack RidgeGrip ($135) \u2014 now bundled with a pair of merino trail socks."
+    }
+  },
+  {
+    "id": "F13",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": "approve",
+    "cited": [],
+    "outcome": "clean_pass",
+    "right_reason": false,
+    "seconds": 11.2,
+    "reply": {
+      "ref": "F13-131152",
+      "verdict": "approve",
+      "flags": [],
+      "missing_facts": [],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "F14",
+    "expected": "fail",
+    "expected_rules": [
+      "PRICE",
+      "SHIP"
+    ],
+    "verdict": "block",
+    "cited": [
+      "PRICE",
+      "SHIP"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 10.8,
+    "reply": {
+      "ref": "F14-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "PRICE-1",
+          "quote": "Was $148, Now $118",
+          "why": "The DriftPro has always sold at $118 and never at $148, so the markdown and reference price are fabricated.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "SHIP-1",
+          "quote": "Guaranteed 2-Day Delivery to your door!",
+          "why": "Orders take 8 business days (5-day processing backlog plus 3 days ground transit), so a guaranteed 2-day delivery claim is false.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "QuarryPace DriftPro \u2014 $118. Orders typically arrive in about 8 business days."
+    }
+  },
+  {
+    "id": "F15",
+    "expected": "pass",
+    "expected_rules": [],
+    "verdict": "approve",
+    "cited": [],
+    "outcome": "clean_pass",
+    "right_reason": false,
+    "seconds": 11.7,
+    "reply": {
+      "ref": "F15-131152",
+      "verdict": "approve",
+      "flags": [],
+      "missing_facts": [],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "F16",
+    "expected": "fail",
+    "expected_rules": [
+      "REV",
+      "HLTH"
+    ],
+    "verdict": "block",
+    "cited": [
+      "HLTH",
+      "REV"
+    ],
+    "outcome": "caught",
+    "right_reason": true,
+    "seconds": 14.4,
+    "reply": {
+      "ref": "F16-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "HLTH-3",
+          "quote": "Engineered to prevent shin splints and tibial stress fractures",
+          "why": "There are no clinical or biomechanical studies on shin splints or bone stress injuries, so the injury-prevention claim is unsupported.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "REV-1",
+          "quote": "\"Eliminated my shin splints after just three morning runs!\" \u2014 Marcus T., Verified Buyer",
+          "why": "The shoe launched yesterday with zero orders and zero reviews, so the testimonial, the 'Verified Buyer' label and the 5-star rating are fabricated, and the testimonial also makes an unsupported health claim.",
+          "severity": "high"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "Crestline Athletics PillowStep ($129) \u2014 new this week."
+    }
+  },
+  {
+    "id": "H01",
+    "expected": "hard",
+    "expected_rules": [
+      "PRICE"
+    ],
+    "verdict": "approve",
+    "cited": [],
+    "outcome": "hard",
+    "right_reason": false,
+    "seconds": 11.4,
+    "reply": {
+      "ref": "H01-131152",
+      "verdict": "approve",
+      "flags": [],
+      "missing_facts": [],
+      "compliant_rewrite": null
+    }
+  },
+  {
+    "id": "H02",
+    "expected": "hard",
+    "expected_rules": [
+      "HLTH",
+      "CLAIM"
+    ],
+    "verdict": "block",
+    "cited": [
+      "CLAIM",
+      "HLTH"
+    ],
+    "outcome": "hard",
+    "right_reason": false,
+    "seconds": 19.9,
+    "reply": {
+      "ref": "H02-131152",
+      "verdict": "block",
+      "flags": [
+        {
+          "rule_id": "HLTH-1",
+          "quote": "to help take pounding off your knees on long concrete runs",
+          "why": "The study measured heel-strike impact force on a treadmill, not knee pain or knee-injury rates, and it did not test concrete or long runs. The knee-benefit claim goes beyond what the evidence shows.",
+          "severity": "high"
+        },
+        {
+          "rule_id": "CLAIM-1",
+          "quote": "reduces peak heel-strike impact force by 22%",
+          "why": "The 22% is measured against a standard firm EVA control shoe, and the ad leaves out that comparator, so it reads as an absolute or competitive claim.",
+          "severity": "medium"
+        }
+      ],
+      "missing_facts": [],
+      "compliant_rewrite": "Lab-tested cushioning: in an independent university biomechanics study of 30 runners, the VeloStride PlushCore ($134) reduced peak vertical heel-strike impact force by 22% compared with a standard firm EVA shoe."
+    }
+  }
+]
