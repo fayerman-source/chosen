@@ -94,7 +94,11 @@ def ask(agent_name, content, timeout=180, poll=3, room_id=None, accept=None):
     started = time.time()
     while time.time() - started < timeout:
         time.sleep(poll)
-        for msg in messages(room_id, 20):
+        # Teammates usually answer in a thread under the message that mentioned
+        # them; the room listing leaves thread replies out, so read both.
+        thread = call("GET", f"/rooms/{room_id}/threads/{sent.get('id')}") or {}
+        replies = (thread.get("replies") or {}).get("messages", [])
+        for msg in replies + messages(room_id, 20):
             if msg.get("id") in seen:
                 continue
             seen.add(msg.get("id"))
