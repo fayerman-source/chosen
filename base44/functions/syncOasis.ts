@@ -53,6 +53,15 @@ Deno.serve(async (req: Request) => {
     const text = await res.text();
     if (!res.ok) return Response.json({ error: `Oasis ${res.status}`, detail: text.slice(0, 500) }, { status: 502 });
     const messages: any[] = JSON.parse(text)?.messages ?? [];
+    // Teammates answer in a thread under the message that mentioned them, and the room
+    // listing leaves thread replies out. Read that thread too.
+    if (offer.oasis_message_id) {
+      const tr = await fetch(`${OASIS}/rooms/${encodeURIComponent(room)}/threads/${encodeURIComponent(offer.oasis_message_id)}`, { headers: { "X-API-Key": key } });
+      if (tr.ok) {
+        const t = await tr.json().catch(() => null);
+        messages.push(...(t?.replies?.messages ?? []));
+      }
+    }
 
     const sentAt = offer.oasis_sent_at ? Date.parse(offer.oasis_sent_at) : 0;
     const candidates = messages
