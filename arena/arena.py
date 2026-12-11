@@ -31,6 +31,7 @@ VARIANTS = {
     "free_express": "Free 2-day delivery on every order",
     "better_specs": "Full product details shown",
     "after_fix": "Approved offer applied",
+    "discount_plus_express": "10% off + free 2-day delivery (two changes)",
 }
 ONE_FACT_VARIANTS = ["baseline", "price_minus_10", "free_express", "better_specs"]
 
@@ -62,6 +63,8 @@ def apply_variant(stores_doc, variant, offer=None):
         ship["express_cost"] = 0.0
     elif variant == "better_specs":
         product["detail_level"] = "full"
+    elif variant == "discount_plus_express":
+        apply_offer(target, {"discount_pct": 10, "free_express": True})
     elif variant == "after_fix":
         if not offer:
             raise SystemExit("after_fix needs --offer <file.json>")

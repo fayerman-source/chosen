@@ -1,0 +1,465 @@
+// The Arena: 10 AI shopper personas, one changed fact at a time. The signature screen.
+import { useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Lock, Play, Send, ShieldCheck, Sparkles, Check, Upload, Loader2 } from 'lucide-react'
+import Counter from '../components/bits/Counter'
+import ClickSpark from '../components/bits/ClickSpark'
+import SpotlightCard from '../components/bits/SpotlightCard'
+import ShinyText from '../components/bits/ShinyText'
+import { Button, Card, Dot, Drawer, Label, LucideIcon, Monogram, Pill, Tip } from '../components/ui/primitives'
+import { CAP, PERSONAS, TARGET, levers as getLevers, money, podsFor, productShort, reasonPill, statedVsProven, storeShort } from '../lib/derive'
+import { runArena } from '../lib/api'
+import { useDemo } from '../lib/demo'
+
+const EASE = [0.22, 1, 0.36, 1]
+
+/* ---------------------------------------------------------------- scoreboard */
+
+function Segments({ wins, total, shopping = 0 }) {
+  return (
+    <div className="flex w-full max-w-[520px] gap-[3px]" aria-hidden>
+      {Array.from({ length: total }).map((_, i) => {
+        const on = i < wins
+        const busy = !on && i < wins + shopping
+        return (
+          <motion.span
+            key={i}
+            className={`h-2 flex-1 rounded-[2px] ${on ? 'bg-win' : busy ? 'bg-accent/60' : 'bg-line'}`}
+            initial={false}
+            animate={{ opacity: on ? 1 : busy ? [0.4, 1, 0.4] : 1, scaleY: on ? 1.25 : 1 }}
+            transition={busy ? { duration: 1.2, repeat: Infinity } : { duration: 0.35, delay: i * 0.015, ease: EASE }}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+function Scoreboard({ lever, wins, total, running, done }) {
+  const pct = total ? Math.round((wins / total) * 100) : 0
+  const cost = lever?.costPerExtraSale
+  const blocked = lever?.blocked
+  return (
+    <Card className="relative overflow-hidden px-6 py-4">
+      <div className="grid-faint pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <div className="flex flex-col gap-1.5">
+          <Label>Active test</Label>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-semibold">{running ? 'Live re-run' : lever?.label}</span>
+            {running ? (
+              <Pill tone="accent" icon="Radio">
+                <ShinyText text="Gemini shopping" color="#8fb0ff" shineColor="#ffffff" speed={1.6} />
+              </Pill>
+            ) : lever?.variant === 'live' ? (
+              <Pill tone="win" icon="Radio">Live · 10× Gemini</Pill>
+            ) : (
+              <Pill icon="FlaskConical">{lever?.total} picks</Pill>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-2" aria-live="polite" aria-label={`${wins} of ${total} shoppers chose Stridewell`}>
+          <div className={`flex items-baseline gap-3 font-mono font-bold tabular ${wins ? 'text-win' : 'text-ink'}`}
+            style={wins ? { textShadow: '0 0 32px color-mix(in oklab, var(--color-win) 55%, transparent)' } : undefined}>
+            <Counter value={wins} fontSize={64} fontWeight={700} textColor="currentColor" intro={false} />
+            <span className="text-4xl text-ink-3">/</span>
+            <span className="text-4xl text-ink-2">{total}</span>
+          </div>
+          <Segments wins={wins} total={total} shopping={running ? total - done : 0} />
+          <div className="font-mono text-[11px] text-ink-3 tabular">{pct}% chose Stridewell</div>
+        </div>
+
+        <div className="flex items-center justify-start gap-2 md:justify-end">
+          {lever && lever.variant !== 'baseline' && lever.variant !== 'live' && cost != null ? (
+            <Pill tone={blocked ? 'block' : 'win'} icon={blocked ? Lock : ShieldCheck} mono className="px-3 py-1 text-xs">
+              Cost / extra sale {money(cost)}
+            </Pill>
+          ) : (
+            <Pill mono className="px-3 py-1 text-xs">Cost / extra sale —</Pill>
+          )}
+          <Tip
+            content={
+              <span className="font-mono">
+                offer cost × wins after ÷ (wins after − wins before)
+                {lever?.formula ? <><br />= {lever.formula}</> : null}
+                <br />cap ${CAP}
+              </span>
+            }
+          />
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+/* ---------------------------------------------------------------- pods */
+
+function Pod({ pod, state, onOpen, index }) {
+  // state: idle | shopping | result
+  const won = state === 'result' && pod.won
+  const shopping = state === 'shopping'
+  const product = pod.store ? productShort(pod.store) : '—'
+  return (
+    <motion.button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${pod.persona.label}: ${shopping ? 'shopping' : pod.store ? `picked ${storeShort(pod.store)}` : 'no pick'}${pod.pill ? `, ${pod.pill}` : ''}. Open interview.`}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.035, ease: EASE }}
+      className="group relative text-left [perspective:900px]"
+    >
+      <motion.div
+        key={`${pod.persona.id}-${won}-${shopping}`}
+        initial={won ? { rotateY: -180 } : { rotateY: 0 }}
+        animate={{ rotateY: 0 }}
+        transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className={`flex h-full flex-col gap-3 rounded-2xl border p-3.5 transition-colors duration-300 ${
+          shopping
+            ? 'pulse-ring border-accent/60 bg-surface'
+            : won
+              ? 'glow-win wash-win border-win/60'
+              : 'border-line bg-surface hover:border-line-strong'
+        }`}
+      >
+        <div className="flex items-center gap-2">
+          <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${won ? 'bg-win/15 text-win' : 'bg-elevated text-ink-2'}`}>
+            <LucideIcon name={pod.persona.icon} size={15} />
+          </span>
+          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{pod.persona.label}</span>
+          {pod.picks > 1 && state === 'result' ? (
+            <span className={`font-mono text-[10px] tabular ${won ? 'text-win' : 'text-ink-3'}`}>
+              {pod.wins}/{pod.picks}
+            </span>
+          ) : null}
+          <Dot tone={shopping ? 'accent' : won ? 'win' : 'rival'} pulse={shopping} />
+        </div>
+
+        <div className={`flex items-center gap-2.5 transition-opacity ${won || shopping ? 'opacity-100' : 'opacity-55'}`}>
+          {shopping ? (
+            <>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                <Loader2 size={16} className="animate-spin" />
+              </span>
+              <span className="text-[13px] text-accent">Shopping…</span>
+            </>
+          ) : (
+            <>
+              <Monogram name={storeShort(pod.store) || '?'} size={32} tone={won ? 'win' : 'rival'} />
+              <div className="min-w-0">
+                <div className={`truncate text-[13px] font-medium ${won ? 'text-ink' : 'text-ink-2'}`}>{product}</div>
+                <div className="text-[11px] text-ink-3">{storeShort(pod.store) || 'No pick'}</div>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="mt-auto">
+          {shopping ? (
+            <span className="block h-5 w-24 animate-pulse rounded-full bg-elevated" />
+          ) : (
+            <Pill tone={won ? 'win' : 'rival'}>{pod.pill || 'No pick'}</Pill>
+          )}
+        </div>
+      </motion.div>
+    </motion.button>
+  )
+}
+
+/* ---------------------------------------------------------------- interview drawer */
+
+function Interview({ pod, lever, onClose }) {
+  const svp = pod ? statedVsProven(pod.persona.id) : null
+  return (
+    <Drawer open={!!pod} onClose={onClose} title={pod ? `Agent interview · ${pod.persona.label}` : ''}>
+      {pod && (
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-wrap gap-1.5">
+            {pod.persona.tags.map((t) => (
+              <Pill key={t} icon="Target">{t}</Pill>
+            ))}
+          </div>
+
+          <div>
+            <Label className="mb-2">Why I picked this · {lever?.label}</Label>
+            <div className={`rounded-xl border p-4 text-sm leading-relaxed ${pod.won ? 'border-win/40 bg-win/5' : 'border-line bg-elevated'}`}>
+              <div className="mb-2 flex items-center gap-2">
+                <Monogram name={storeShort(pod.store) || '?'} size={22} tone={pod.won ? 'win' : 'rival'} />
+                <span className="text-xs font-semibold">{productShort(pod.store) || 'No pick'}</span>
+              </div>
+              “{pod.reason || 'No valid pick returned.'}”
+            </div>
+          </div>
+
+          {svp && (
+            <div className="rounded-xl border border-accent/40 bg-accent/5 p-4">
+              <Label className="mb-2 text-accent">Stated vs. proven</Label>
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <Pill tone="rival">Said: {svp.stated}</Pill>
+                <span className="text-ink-3">→</span>
+                <Pill tone="win">Flipped on: {svp.proven}</Pill>
+                <span className="font-mono text-[11px] text-ink-3 tabular">{svp.count}/{svp.of}</span>
+              </div>
+            </div>
+          )}
+
+          {pod.rows.length > 1 && (
+            <div>
+              <Label className="mb-2">All {pod.rows.length} shopping trips</Label>
+              <div className="flex flex-col gap-1.5">
+                {pod.rows.map((r, i) => (
+                  <div key={i} className="flex items-center gap-2 text-xs">
+                    <Dot tone={r.picked_store === TARGET ? 'win' : 'rival'} />
+                    <span className="w-20 shrink-0 text-ink-2">{storeShort(r.picked_store) || 'No pick'}</span>
+                    <Pill tone={r.picked_store === TARGET ? 'win' : 'rival'}>{reasonPill(r.reason)}</Pill>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <details className="group rounded-xl border border-line bg-canvas">
+            <summary className="cursor-pointer list-none px-4 py-3 text-xs font-medium text-ink-2 hover:text-ink">
+              View raw tool calls <span className="font-mono text-ink-3">({pod.toolCalls.length})</span>
+            </summary>
+            <pre className="max-h-64 overflow-auto border-t border-line p-4 font-mono text-[11px] leading-5 text-ink-2">
+              {JSON.stringify(pod.toolCalls, null, 2)}
+            </pre>
+          </details>
+        </div>
+      )}
+    </Drawer>
+  )
+}
+
+/* ---------------------------------------------------------------- lever lab */
+
+function LeverCard({ lever, active, onSelect }) {
+  const badge = lever.blocked
+    ? { tone: 'block', icon: Lock, text: `Blocked > $${CAP}` }
+    : lever.optimal
+      ? { tone: 'win', icon: Sparkles, text: 'Optimal fix' }
+      : lever.variant === 'live'
+        ? { tone: 'win', icon: 'Radio', text: 'Live now' }
+        : null
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={`relative flex min-w-[150px] flex-1 flex-col gap-2 rounded-xl border px-3.5 py-3 text-left transition-all duration-200 ${
+        active
+          ? lever.blocked
+            ? 'glow-block border-block/60 bg-elevated'
+            : 'glow-accent border-accent/70 bg-elevated'
+          : 'border-line bg-surface hover:border-line-strong hover:bg-elevated'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-[13px] font-semibold">{lever.label}</span>
+      </div>
+      <div className="flex items-baseline gap-1 font-mono tabular">
+        <span className={`text-2xl font-bold ${lever.wins ? 'text-win' : 'text-ink'}`}>{lever.wins}</span>
+        <span className="text-sm text-ink-3">/{lever.total}</span>
+        <span className={`ml-auto text-xs ${lever.blocked ? 'text-block' : 'text-ink-2'}`}>
+          {lever.variant === 'baseline' || lever.variant === 'live' ? '' : money(lever.costPerExtraSale)}
+        </span>
+      </div>
+      <div className="h-5">{badge ? <Pill tone={badge.tone} icon={badge.icon}>{badge.text}</Pill> : null}</div>
+    </button>
+  )
+}
+
+/* ---------------------------------------------------------------- oasis sync */
+
+const STEPS = [
+  { key: 'alert', label: 'Alert sent' },
+  { key: 'growth', label: 'Growth approved' },
+  { key: 'finance', label: 'Finance approved' },
+  { key: 'live', label: 'Live in store' },
+]
+
+function OasisSync({ onRerun, running, go }) {
+  const { online, status, bothApproved, proposed, actions } = useDemo()
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState(null)
+  const done = {
+    alert: !!status.alert_sent_at,
+    growth: status.approvals?.growth?.status === 'approved',
+    finance: status.approvals?.finance?.status === 'approved',
+    live: !!status.published,
+  }
+  const act = async (fn) => {
+    setBusy(true)
+    setErr(null)
+    try {
+      const r = await fn()
+      if (r && !r.ok) setErr(r.data?.error || r.data?.verdict || `HTTP ${r.status}`)
+    } catch {
+      setErr('API offline')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  let cta
+  if (done.live) {
+    cta = (
+      <ClickSpark sparkColor="#10b981" sparkCount={10} sparkRadius={26}>
+        <Button tone="win" className="w-full pulse-ring" onClick={onRerun} disabled={!online || running}>
+          {running ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
+          {running ? 'Shoppers shopping…' : 'Re-run live Arena (10× Gemini)'}
+        </Button>
+      </ClickSpark>
+    )
+  } else if (bothApproved) {
+    cta = (
+      <Button tone="win" className="w-full" onClick={() => act(actions.publish)} disabled={!online || busy}>
+        <Upload size={16} /> Publish approved fix
+      </Button>
+    )
+  } else if (done.alert) {
+    cta = (
+      <Button tone="plain" className="w-full" onClick={() => go('guardrails')}>
+        Waiting on approvals · open Oasis
+      </Button>
+    )
+  } else {
+    cta = (
+      <Button tone="accent" className="w-full" onClick={() => act(actions.sendAlert)} disabled={!online || busy}>
+        <Send size={16} /> Send optimal fix to Oasis
+      </Button>
+    )
+  }
+
+  return (
+    <Card className="flex h-full flex-col gap-3 p-4">
+      <div className="flex items-center justify-between">
+        <Label>Oasis sync</Label>
+        <Pill tone={online ? 'win' : 'warn'} icon={online ? 'Wifi' : 'WifiOff'}>{online ? 'Connected' : 'API offline'}</Pill>
+      </div>
+      <ol className="grid grid-cols-4 gap-1.5" aria-label="Approval steps">
+        {STEPS.map((s, i) => (
+          <li key={s.key} className="flex flex-col items-center gap-1.5 text-center">
+            <motion.span
+              animate={{ scale: done[s.key] ? [1, 1.25, 1] : 1 }}
+              transition={{ duration: 0.4 }}
+              className={`flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-mono ${
+                done[s.key] ? 'border-win bg-win/15 text-win' : 'border-line text-ink-3'
+              }`}
+            >
+              {done[s.key] ? <Check size={14} /> : i + 1}
+            </motion.span>
+            <span className={`text-[10px] leading-tight ${done[s.key] ? 'text-ink' : 'text-ink-3'}`}>{s.label}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="flex items-center gap-2 text-[11px] text-ink-3">
+        <Pill tone="win" icon={Sparkles}>{proposed ? proposed.offer?.copy_text?.split(':')[0] || 'Full details' : 'Full details'}</Pill>
+        <span className="font-mono tabular">{money(proposed?.check?.cost_per_extra_sale ?? 0)} / extra sale</span>
+      </div>
+      <div className="mt-auto">{cta}</div>
+      {err ? <Pill tone="block" icon="TriangleAlert">{err}</Pill> : null}
+    </Card>
+  )
+}
+
+/* ---------------------------------------------------------------- screen */
+
+export default function Arena({ go }) {
+  const base = useMemo(() => getLevers(), [])
+  const [liveRun, setLiveRun] = useState(null) // finished live run (arena json shape)
+  const [selected, setSelected] = useState('baseline')
+  const [running, setRunning] = useState(false)
+  const [stream, setStream] = useState([]) // rows as they arrive
+  const [open, setOpen] = useState(null)
+  const [error, setError] = useState(null)
+  const abortRef = useRef(null)
+
+  const all = useMemo(() => {
+    if (!liveRun) return base
+    return [...base, { variant: 'live', label: 'Live re-run', wins: liveRun.wins, total: liveRun.total, costPerExtraSale: null, run: liveRun }]
+  }, [base, liveRun])
+  const lever = all.find((l) => l.variant === selected) || all[0]
+
+  // What the pods show: the live stream while running, otherwise the selected lever's run.
+  const streamRun = useMemo(() => ({ results: stream }), [stream])
+  const pods = useMemo(() => podsFor(running ? streamRun : lever.run), [running, streamRun, lever])
+  const arrived = new Set(stream.map((r) => r.persona_id))
+  const wins = running ? stream.filter((r) => r.picked_store === TARGET).length : lever.wins
+  const total = running ? 10 : lever.total
+
+  const rerun = async () => {
+    setError(null)
+    setStream([])
+    setRunning(true)
+    setSelected('live')
+    abortRef.current = new AbortController()
+    const rows = []
+    try {
+      await runArena({
+        variant: 'live',
+        signal: abortRef.current.signal,
+        onEvent: (type, data) => {
+          if (type === 'shopper') {
+            rows.push(data)
+            setStream([...rows])
+          } else if (type === 'done') {
+            setLiveRun({ ...data, results: [...rows], variant: 'live' })
+          }
+        },
+      })
+    } catch (e) {
+      setError(e.message || 'Run failed')
+      setSelected('baseline')
+    } finally {
+      setRunning(false)
+    }
+  }
+
+  return (
+    <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-4 py-5 md:px-6">
+      <Scoreboard lever={lever} wins={wins} total={total} running={running} done={stream.length} />
+
+      <section aria-label="AI shopper focus group" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {pods.map((pod, i) => (
+          <Pod
+            key={pod.persona.id}
+            pod={pod}
+            index={i}
+            state={running && !arrived.has(pod.persona.id) ? 'shopping' : 'result'}
+            onOpen={() => !running && setOpen(pod)}
+          />
+        ))}
+      </section>
+
+      <section className="grid grid-cols-1 gap-3 lg:grid-cols-[65fr_35fr]">
+        <SpotlightCard className="rounded-2xl border border-line bg-surface p-4" spotlightColor="rgba(55,108,255,0.18)" intensity={0.12} borderGlow={0.4}>
+          <div className="mb-3 flex items-center justify-between">
+            <Label>Lever lab · one fact at a time</Label>
+            <Tip content={`Same 10 personas, same question, 3 shopping trips each. Only one fact on Stridewell changes per test. "10% Off + 2-Day" changes two.`} />
+          </div>
+          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Choose a test">
+            {all.map((l) => (
+              <LeverCard key={l.variant} lever={l} active={l.variant === lever.variant && !running} onSelect={() => !running && setSelected(l.variant)} />
+            ))}
+          </div>
+        </SpotlightCard>
+        <OasisSync onRerun={rerun} running={running} go={go} />
+      </section>
+
+      <AnimatePresence>
+        {error && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex justify-center">
+            <Pill tone="block" icon="TriangleAlert">{error}</Pill>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <Interview pod={open} lever={lever} onClose={() => setOpen(null)} />
+    </div>
+  )
+}
+

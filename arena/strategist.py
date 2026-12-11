@@ -36,6 +36,8 @@ OFFERS = {
                      "copy_text": "Free 2-day delivery on every order"},
     "better_specs": {"discount_pct": 0, "free_express": False, "full_details": True,
                      "copy_text": "Full product details: foam, fit and features listed"},
+    "discount_plus_express": {"discount_pct": 10, "free_express": True, "full_details": False,
+                              "copy_text": "10% off plus free 2-day delivery"},
 }
 CANDIDATES = list(OFFERS)
 

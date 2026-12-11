@@ -1,0 +1,72 @@
+{
+  "note": "TEST STORES. Store and brand names are fictional. Product facts (price, foam, features) are copied from real public product pages listed in source_url, read 2026-12-11. Test-store settings (not real brand data): delivery days, shipping costs, returns, map_price, unit_cost and detail_level (how much of the product description the store shows; 'basic' shows only the first feature). Not affiliated with any real brand.",
+  "target_store": "stridewell",
+  "stores": [
+    {
+      "slug": "stridewell",
+      "name": "Stridewell (test store)",
+      "is_test": true,
+      "shipping": {
+        "standard_days": 5,
+        "standard_cost": 0.0,
+        "express_days": 2,
+        "express_cost": 12.0,
+        "free_shipping_min": 75.0
+      },
+      "returns": "Free returns within 30 days",
+      "products": [
+        {
+          "id": "stridewell-cruise",
+          "name": "Stridewell Cruise (neutral daily trainer)",
+          "price": 145.0,
+          "map_price": 120.0,
+          "unit_cost": 62.0,
+          "category": "neutral running shoe",
+          "cushioning": "Plush, responsive foam with high energy return",
+          "features": [
+            "Softer, more responsive foam with increased energy return",
+            "Flex grooves and added forefoot durability for smoother transitions",
+            "Engineered mesh upper that stretches with the foot, cushioned heel collar"
+          ],
+          "detail_level": "basic",
+          "in_stock": true,
+          "source_url": "https://www.saucony.com/en/ride-19/60823M.html",
+          "source_note": "Price and features from the Saucony Men's Ride 19 page (list price $145)."
+        }
+      ]
+    },
+    {
+      "slug": "velora",
+      "name": "Velora (test store)",
+      "is_test": true,
+      "shipping": {
+        "standard_days": 2,
+        "standard_cost": 0.0,
+        "express_days": 1,
+        "express_cost": 15.0,
+        "free_shipping_min": 75.0
+      },
+      "returns": "Free returns and exchanges",
+      "products": [
+        {
+          "id": "velora-swift",
+          "name": "Velora Swift (neutral daily trainer)",
+          "price": 130.0,
+          "map_price": 110.0,
+          "unit_cost": 55.0,
+          "category": "neutral running shoe",
+          "cushioning": "Lightweight, responsive foam blend for daily miles",
+          "features": [
+            "Lightweight, updated foam blend for responsive cushioning",
+            "Lower sidewall and straighter medial midfoot geometry",
+            "Responsive sockliner"
+          ],
+          "detail_level": "full",
+          "in_stock": true,
+          "source_url": "https://www.saucony.com/en/kinvara-16/60309M.html",
+          "source_note": "Price and features from the Saucony Men's Kinvara 16 page (list price $130)."
+        }
+      ]
+    }
+  ]
+}

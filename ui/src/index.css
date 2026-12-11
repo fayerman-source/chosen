@@ -1,0 +1,120 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+/* Chosen design tokens. Use these names, never raw hex, in components. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-canvas: #07080a;
+  --color-surface: #12141a;
+  --color-elevated: #181b24;
+  --color-line: #1f232e;
+  --color-line-strong: #2a3040;
+  --color-ink: #e8ebf2;
+  --color-ink-2: #a3abbd;
+  --color-ink-3: #6b7385;
+
+  --color-accent: #376cff;
+  --color-win: #10b981;
+  --color-rival: #64748b;
+  --color-block: #ef4444;
+  --color-warn: #f59e0b;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border: 1px solid var(--color-line);
+  }
+  .glass {
+    background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--color-line);
+  }
+  .glow-win {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-win) 70%, transparent),
+      0 0 28px -6px color-mix(in oklab, var(--color-win) 55%, transparent);
+  }
+  .glow-accent {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-accent) 70%, transparent),
+      0 0 28px -6px color-mix(in oklab, var(--color-accent) 55%, transparent);
+  }
+  .glow-block {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-block) 70%, transparent),
+      0 0 24px -8px color-mix(in oklab, var(--color-block) 55%, transparent);
+  }
+  .wash-win {
+    background: radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--color-win) 16%, transparent), transparent 70%),
+      var(--color-surface);
+  }
+  .grid-faint {
+    background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 80%, transparent), 0 0 0 0 color-mix(in oklab, var(--color-accent) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 80%, transparent), 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.4s var(--ease-out-quint) infinite;
+}
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: live-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
