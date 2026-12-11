@@ -52,8 +52,14 @@ const SCRIPT: { agent: string; cue: string }[] = [
   { agent: "Strategist", cue: "Close the discussion: state the decision in one sentence and ask the Growth Lead and Finance Lead to sign off." },
 ];
 
+// Oasis writes @mentions as "@[Ledger](agent:<uuid>)"; show them as "@Priya".
+function cleanMentions(text: string): string {
+  return text.replace(/@\[([^\]]+)\]\(agent:[^)]+\)/g, (_, n) => `@${PEOPLE[n]?.name ?? n}`);
+}
+
 // Counsel's standing skill replies in JSON; turn that into one readable chat line.
-function readable(text: string): string {
+function readable(raw: string): string {
+  const text = cleanMentions(raw);
   const m = text.match(/\{[\s\S]*\}/);
   if (!m) return text;
   try {
