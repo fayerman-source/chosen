@@ -1,7 +1,7 @@
 # Loom: 2.5 minutes, Base44 app + Oasis room
 
 Tabs ready, left to right: **live app** (pick-chosen-fast.base44.app, signed in), **Oasis "Chosen: Agency" room**.
-Before recording: in Fix review, press **Undo** on the live "Full product details" offer so you can publish it on camera.
+Before recording: all 4 offers should show DRAFT in Fix review and the latest live run should be "no fix published". (Already set up.)
 Never open Mira's room or the Oasis approvals view on camera.
 
 ## 0:00–0:15 Hook (Scoreboard)
