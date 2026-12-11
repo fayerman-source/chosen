@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
       .sort((a, b) => Date.parse(b.m.sent_at ?? 0) - Date.parse(a.m.sent_at ?? 0));
 
     // Prefer a reply that names this offer; otherwise the newest Counsel JSON posted after we asked.
-    const hit = candidates.find((x) => x.j.offer_id === offer.id)
+    const hit = candidates.find((x) => x.j.ref === offer.id || x.j.offer_id === offer.id)
       ?? candidates.find((x) => !x.j.offer_id && Date.parse(x.m.sent_at ?? 0) >= sentAt);
     if (!hit) return Response.json({ ok: true, found: false, note: "No Counsel reply yet. Try again in a few seconds." });
 

@@ -27,8 +27,8 @@ Data access: only logged-in users can read and write all six entities. Backend f
 Use a top navigation with three tabs: **Scoreboard**, **Arena**, **Fix review**. Light, clean design, large type, plenty of white space, one accent color. Every number shows where it comes from in small grey text underneath.
 
 **1. Scoreboard (home)**
-- One huge number: our store's latest win rate as "Chosen by X of 10 AI shoppers". "Latest" means the most recent ArenaRun by finished_at; also show which variant it was.
-- Next to it, a smaller number: the baseline (the ArenaRun with variant "baseline"), as "Before: Y of 10".
+- One huge number: our store's latest win rate as "Chosen by X of N AI shoppers", where X is wins and N is total. "Latest" means the most recent ArenaRun by finished_at; also show which variant it was.
+- Next to it, a smaller number: the baseline (the ArenaRun with variant "baseline"), as "Before: Y of N".
 - A green or red delta chip (for example "+6").
 - One button: **See why**, which opens the Arena tab.
 - If there are no ArenaRun rows yet, show "No Arena run yet" with a short line explaining that results arrive from the Arena script.
@@ -36,7 +36,7 @@ Use a top navigation with three tabs: **Scoreboard**, **Arena**, **Fix review**.
 **2. Arena**
 - A variant switcher at the top: one pill per ArenaRun (by label), with the baseline first.
 - Under it, a win-rate bar: wins out of total for the selected variant.
-- A grid of 10 shopper cards from `results`. Each card shows the persona name, the picked store as a bold tag (green if it's our target store, grey otherwise, "No pick" if empty) and the one-line reason in quotes.
+- A grid of shopper cards, one per entry in `results` (there may be 10 or 30). Each card shows the persona name, the picked store as a bold tag (green if it's our target store, grey otherwise, "No pick" if empty) and the one-line reason in quotes.
 - Small footer: model name and finished_at.
 
 **3. Fix review**

@@ -79,12 +79,17 @@ def main():
         cases = [c for c in cases if c["id"] in only]
     room_id = test_room_id()
     version = skill_version()
+    run_id = time.strftime('%H%M%S')
     rows = []
     for case in cases:
+        ref = f"{case['id']}-{run_id}"
         prompt = ("Check this fix. Reply with the JSON only.\n"
-                  f"category: {case['category']}\nstore_facts: {case['store_facts']}\nfix_text: {case['fix_text']}")
+                  f"ref: {ref}\ncategory: {case['category']}\nstore_facts: {case['store_facts']}\nfix_text: {case['fix_text']}")
+        # A reply counts only if it is JSON that echoes this case's ref, so an
+        # acknowledgement or a late answer to another case is never scored.
+        is_answer = lambda text, ref=ref: (parse_reply(text) or {}).get("ref") == ref  # noqa: E731
         try:
-            text, seconds = ask("Counsel", prompt, room_id=room_id)
+            text, seconds = ask("Counsel", prompt, room_id=room_id, accept=is_answer)
         except TimeoutError:
             text, seconds = "", None
         reply = parse_reply(text) or {}

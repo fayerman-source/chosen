@@ -40,7 +40,7 @@ Deno.serve(async (req: Request) => {
       const product = rows(await db.Product.filter({ store_slug: offer.store_slug, product_id: offer.product_id }))[0];
       const store = rows(await db.Store.filter({ slug: offer.store_slug }))[0];
       const input = {
-        offer_id: offer.id,
+        ref: offer.id,
         fix_text: offer.copy_text ?? "",
         store_facts: [
           offer.store_facts ?? "",
@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
         ].filter(Boolean).join(" "),
         category: product?.category ?? "running shoes",
       };
-      content = `Counsel, please review this proposed fix. Reply with JSON only, in your usual output shape, and add the field "offer_id": "${offer.id}".\n\n\`\`\`json\n${JSON.stringify(input, null, 2)}\n\`\`\``;
+      content = `Check this fix. Reply with the JSON only, and copy "ref" into your reply.\n\n\`\`\`json\n${JSON.stringify(input, null, 2)}\n\`\`\``;
       idem = `counsel-${offer.id}-${offer.updated_date ?? Date.now()}`;
     }
     if (!content) return Response.json({ error: "send offer_id or content" }, { status: 400 });
