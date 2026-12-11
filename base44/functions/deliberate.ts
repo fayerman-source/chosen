@@ -1,14 +1,16 @@
-// deliberate: runs a live, visible debate between the four Oasis teammates (Scout -> Strategist -> Ledger -> Counsel).
-// Each turn mentions one teammate in the Oasis room, waits for its reply, and passes that reply to the next one.
-// Every message (prompt + reply) is saved to the AgentMessage entity as it happens, so the UI can poll and show it live.
-// Called from the app (no await needed): base44.functions.invoke("deliberate", {})
-// Returns { ok, session_id, messages } when all four turns are done (about 1-3 minutes).
-// Secrets: OASIS_API_KEY, OASIS_ROOM_ID (already set for notifyOasis). Teammate ids are looked up by name.
-// AgentMessage fields: session_id, seq (integer), agent, role, kind ("prompt" | "reply" | "decision"), content, created_at.
+// deliberate: a live team-chat discussion between the four Oasis teammates, shown as people talking.
+//   Maya (Research, Oasis "Scout"), Leo (Growth, "Strategist"), Priya (Finance, "Ledger"), Daniel (Legal, "Counsel").
+// Each turn mentions one teammate in the Oasis room with the whole conversation so far, waits for its reply,
+// and saves the reply to the AgentMessage entity the moment it arrives, so the UI shows the chat live.
+// The conversation has a shape (an idea, a push-back, a pivot, a legal check, agreement) but every line is
+// written by the Oasis teammate itself.
+// Called from the app (do not await): base44.functions.invoke("deliberate", {})
+// Secrets: OASIS_API_KEY, OASIS_ROOM_ID (already set). Teammate ids are looked up by name.
+// AgentMessage fields: session_id, seq (integer), agent, role, kind ("reply" | "decision"), content, created_at.
 import { createClientFromRequest } from "npm:@base44/sdk";
 
 const OASIS = "https://api.joinoasis.com/api/v1";
-const TURN_TIMEOUT_MS = 70_000;
+const TURN_TIMEOUT_MS = 35_000; // 7 turns must fit in Base44's 5-minute function limit
 
 async function secret(name: string): Promise<string | undefined> {
   try {
@@ -22,40 +24,49 @@ async function secret(name: string): Promise<string | undefined> {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const rows = (r: any): any[] => (Array.isArray(r) ? r : r?.items ?? r?.messages ?? []);
 
+const PEOPLE: Record<string, { name: string; role: string }> = {
+  Scout: { name: "Maya", role: "Research" },
+  Strategist: { name: "Leo", role: "Growth" },
+  Ledger: { name: "Priya", role: "Finance" },
+  Counsel: { name: "Daniel", role: "Legal" },
+};
+
 // Real results from the saved Arena runs (arena/results/run2_n30): 10 Gemini shoppers x 3 trips per test.
-const FACTS = `Arena results for Stridewell (our test store, $145) vs Velora (rival test store, $130, free 2-day shipping).
-10 AI shoppers x 3 trips = 30 picks per test.
+const FACTS = `Facts (real Arena results). Our test store Stridewell sells a $145 shoe; rival Velora sells a similar one at $130 with free 2-day shipping.
+10 AI shoppers x 3 trips = 30 picks per test:
 - No change: 0/30 picked Stridewell
-- 10% off: 3/30 (offer cost $14.50 per order)
-- Free 2-day delivery: 3/30 ($12 per order)
-- Full product details (foam, fit, features listed): 7/30 ($0 per order)
-- 10% off + free 2-day: 3/30 ($26.50 per extra sale)
-Brand limit: $18 per extra sale. Formula: offer cost per order x wins after / (wins after - wins before).`;
+- 10% off: 3/30 ($14.50 per extra sale)
+- Free 2-day delivery: 3/30 ($12 per extra sale)
+- Full product details listed (foam, fit, features): 7/30 ($0 per extra sale)
+- 10% off + free 2-day together: 3/30 ($26.50 per extra sale)
+Finance limit: $18 per extra sale.`;
 
-type Turn = { agent: string; role: string; ask: (prev: Record<string, string>) => string };
-
-const TURNS: Turn[] = [
-  {
-    agent: "Scout",
-    role: "Researcher",
-    ask: () => `${FACTS}\n\nScout: in 2 short sentences, where is Stridewell losing and what do the shoppers seem to care about? Plain words, no headings.`,
-  },
-  {
-    agent: "Strategist",
-    role: "Growth strategist",
-    ask: (p) => `${FACTS}\n\nScout said: "${p.Scout}"\n\nStrategist: propose ONE fix to publish. In 3 short sentences: which fix, why it beats the others, and which option you reject. Plain words.`,
-  },
-  {
-    agent: "Ledger",
-    role: "Finance analyst",
-    ask: (p) => `${FACTS}\n\nStrategist proposes: "${p.Strategist}"\n\nLedger: give PASS or BLOCK for each of the 4 fixes against the $18 limit (one short line each, with the cost per extra sale), then one line: your verdict on the Strategist's proposal.`,
-  },
-  {
-    agent: "Counsel",
-    role: "Legal reviewer",
-    ask: (p) => `Strategist proposes: "${p.Strategist}"\nLedger says: "${p.Ledger}"\n\nCounsel: check two offer texts against the advertising rules.\n1) "Full product details: foam, fit and features listed"\n2) "Was $175, now $130. Today only!"\nFor each: APPROVE or BLOCK, the rule, and a one-line reason. Keep it short.`,
-  },
+// Who speaks, and what the moment in the conversation is. The teammate writes the actual words.
+const SCRIPT: { agent: string; cue: string }[] = [
+  { agent: "Scout", cue: "Open the discussion: tell the team what the AI shoppers did and what surprised you." },
+  { agent: "Strategist", cue: "React to Maya. Make the bold case for going big on the 10% off + free 2-day combo to beat Velora, and ask Priya if finance can live with it." },
+  { agent: "Ledger", cue: "Push back on Leo with the numbers: say whether the combo fits the $18 limit and what each option really costs per extra sale." },
+  { agent: "Strategist", cue: "Concede to Priya and pivot: argue for the option that wins the most shoppers for the least money, using the numbers." },
+  { agent: "Counsel", cue: "Check the wording Leo would publish, 'Full product details: foam, fit and features listed', and warn the team about a line like 'Was $175, now $130. Today only!'. Say what you approve and what you block, and why." },
+  { agent: "Ledger", cue: "Confirm the final option from the finance side in one or two sentences." },
+  { agent: "Strategist", cue: "Close the discussion: state the decision in one sentence and ask the Growth Lead and Finance Lead to sign off." },
 ];
+
+// Counsel's standing skill replies in JSON; turn that into one readable chat line.
+function readable(text: string): string {
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) return text;
+  try {
+    const j = JSON.parse(m[0]);
+    const verdict = String(j.verdict ?? j.decision ?? "").toUpperCase();
+    const rules = Array.isArray(j.rule_ids) ? j.rule_ids.join(", ") : j.rule ?? "";
+    const why = j.reason ?? j.explanation ?? j.summary ?? "";
+    const fix = j.rewrite ?? j.compliant_rewrite ?? "";
+    return [verdict && `${verdict}${rules ? ` (${rules})` : ""}.`, why, fix && `Safer wording: "${fix}"`].filter(Boolean).join(" ") || text;
+  } catch (_) {
+    return text;
+  }
+}
 
 Deno.serve(async (req: Request) => {
   try {
@@ -75,12 +86,11 @@ Deno.serve(async (req: Request) => {
       return text ? JSON.parse(text) : null;
     };
 
-    // Look up teammate ids by name (no extra secrets needed).
     const org = await call("GET", "/me/organization");
     const agents = rows(await call("GET", `/organizations/${org.org_id}/agents`));
     const idOf = (name: string) => agents.find((a: any) => (a.name ?? "").toLowerCase() === name.toLowerCase())?.agent_id;
 
-    const session_id = `delib-${Date.now()}`;
+    const session_id = `chat-${Date.now()}`;
     const saved: any[] = [];
     let seq = 0;
     const save = async (agent: string, role: string, kind: string, content: string) => {
@@ -89,40 +99,47 @@ Deno.serve(async (req: Request) => {
       try { await db.AgentMessage.create(row); } catch (_) { /* entity missing: still returned in the response */ }
     };
 
-    const prev: Record<string, string> = {};
-    for (const turn of TURNS) {
-      const agentId = idOf(turn.agent);
-      const content = turn.ask(prev);
-      await save("You", "Chosen", "prompt", `@${turn.agent} ${content.split("\n\n").slice(-1)[0]}`);
-      if (!agentId) {
-        prev[turn.agent] = "(teammate not found in this Oasis workspace)";
-        await save(turn.agent, turn.role, "reply", prev[turn.agent]);
-        continue;
-      }
+    const transcript: string[] = [];
+    for (let i = 0; i < SCRIPT.length; i++) {
+      const { agent, cue } = SCRIPT[i];
+      const me = PEOPLE[agent];
+      const agentId = idOf(agent);
+      if (!agentId) continue;
+
+      const content = [
+        `You are ${me.name} (${me.role}) in a team chat with Maya (Research), Leo (Growth), Priya (Finance) and Daniel (Legal).`,
+        FACTS,
+        transcript.length ? `Conversation so far:\n${transcript.join("\n")}` : "The conversation is just starting.",
+        `Your turn: ${cue}`,
+        `Reply as ${me.name} would type in a team chat: 1 to 3 short sentences, natural and direct, address people by first name. No headings, no bullet lists, no JSON, no sign-off.`,
+      ].join("\n\n");
+
       const before = new Set(rows(await call("GET", `/rooms/${room}/messages?limit=30`)).map((m: any) => m.id));
-      const sent = await call("POST", `/rooms/${room}/messages`, { content, mentions: [agentId], idempotency_key: `${session_id}-${turn.agent}` });
+      const sent = await call("POST", `/rooms/${room}/messages`, { content, mentions: [agentId], idempotency_key: `${session_id}-${i}` });
       before.add(sent?.id);
 
       let reply = "";
       const started = Date.now();
       while (!reply && Date.now() - started < TURN_TIMEOUT_MS) {
-        await sleep(3000);
+        await sleep(2500);
         // Teammates usually answer in a thread under the message that mentioned them; read the thread and the room.
         const thread = await call("GET", `/rooms/${room}/threads/${sent?.id}`).catch(() => null);
         const candidates = [...rows(thread?.replies), ...rows(await call("GET", `/rooms/${room}/messages?limit=20`))];
         for (const m of candidates) {
           if (before.has(m.id) || ["user", "human"].includes(m.sender_type)) continue;
-          const text = String(m.content ?? "").trim();
           before.add(m.id);
-          if (text.length > 40) { reply = text; break; } // skip short "On it" acknowledgements
+          const text = String(m.content ?? "").trim();
+          if (text.length > 25) { reply = readable(text); break; } // skip short "On it" acknowledgements
         }
       }
-      prev[turn.agent] = reply || "(no reply within 70 seconds)";
-      await save(turn.agent, turn.role, "reply", prev[turn.agent]);
+      if (!reply) continue; // a slow teammate is skipped rather than shown as an error
+
+      transcript.push(`${me.name}: ${reply}`);
+      await save(me.name, me.role, "reply", reply);
     }
 
     await save("Decision", "Team", "decision",
-      "Publish: Full product details ($0 per extra sale, 7/30 in the Arena). Blocked: 10% off + free 2-day ($26.50 > $18). Next: Growth Lead and Finance Lead approve, then Push update.");
+      "Agreed: publish Full product details ($0 per extra sale, won 7 of 30 shoppers). Blocked: 10% off + free 2-day ($26.50, over the $18 limit). Waiting for sign-off from the Growth Lead and Finance Lead.");
     return Response.json({ ok: true, session_id, messages: saved });
   } catch (error) {
     return Response.json({ error: (error as Error).message }, { status: 500 });
