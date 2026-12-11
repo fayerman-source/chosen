@@ -92,7 +92,7 @@ function Hero({ v, focus }) {
             </Pill>
             <Pill tone="win">
               <Dot tone="win" pulse />
-              Live search on
+              With live search available · {v.grounded}/{v.questions}
             </Pill>
             {date && (
               <Pill icon="CalendarDays" mono>
@@ -272,7 +272,7 @@ export default function AuditIndex({ go }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.main
+      <motion.div
         variants={container}
         initial="hidden"
         animate="show"
@@ -309,7 +309,7 @@ export default function AuditIndex({ go }) {
             <ArrowRight size={16} aria-hidden />
           </StarBorder>
         </motion.div>
-      </motion.main>
+      </motion.div>
     </MotionConfig>
   )
 }

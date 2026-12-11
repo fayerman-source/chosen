@@ -1,9 +1,9 @@
-// Shared demo state: server health, Oasis approvals, published offer, and the actions that change them.
-import { createContext, useCallback, useContext, useMemo } from 'react'
+// Shared demo state: server health, Oasis approvals, published offer, live Arena run, and the actions that change them.
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { api, useHealth, usePoll } from './api'
 import { ARENA } from './derive'
 
-const DemoCtx = createContext(null)
+const DemoCtx = import.meta.hot ? (import.meta.hot.data.ctx ||= createContext(null)) : createContext(null)
 
 const EMPTY_STATUS = {
   alert_sent_at: null,
@@ -17,6 +17,8 @@ export function DemoProvider({ children }) {
   const health = useHealth()
   const oasis = usePoll(api.oasisStatus, EMPTY_STATUS, 2500)
   const changelog = usePoll(api.changelog, [], 4000)
+  const [liveRun, setLiveRun] = useState(null)
+  const [selectedLever, setSelectedLever] = useState('baseline')
 
   const status = oasis.data || EMPTY_STATUS
   const proposed = ARENA.proposal?.proposed || null // Strategist's proposal (real Ledger numbers)
@@ -36,8 +38,22 @@ export function DemoProvider({ children }) {
       sendAlert: () => after(api.oasisAlert()),
       approve: (role) => after(api.approve(role)),
       publish: () => after(api.publish(proposed?.offer)),
-      rollback: () => after(api.rollback()),
-      reset: () => after(api.reset()),
+      rollback: async () => {
+        const r = await after(api.rollback())
+        if (r?.ok) {
+          setLiveRun(null)
+          setSelectedLever('baseline')
+        }
+        return r
+      },
+      reset: async () => {
+        const r = await after(api.reset())
+        if (r?.ok) {
+          setLiveRun(null)
+          setSelectedLever('baseline')
+        }
+        return r
+      },
       refresh: () => Promise.all([oasis.refresh(), changelog.refresh()]),
     }),
     [after, proposed, oasis, changelog],
@@ -51,6 +67,10 @@ export function DemoProvider({ children }) {
     changelog: Array.isArray(changelog.data) ? changelog.data : [],
     proposed,
     bothApproved,
+    liveRun,
+    setLiveRun,
+    selectedLever,
+    setSelectedLever,
     actions,
   }
   return <DemoCtx.Provider value={value}>{children}</DemoCtx.Provider>

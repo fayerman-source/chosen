@@ -339,7 +339,7 @@ function OasisTimeline({ d, demo, busy, errs, run, reduce, go }) {
                   </Button>
                 </>
               ) : (
-                <span className="inline-flex">
+                <div className="inline-flex">
                   <ClickSpark sparkColor="#10b981" sparkRadius={26} sparkCount={10} duration={420} disabled={!bothApproved || reduce}>
                     <Button
                       tone={bothApproved ? 'win' : 'plain'}
@@ -352,7 +352,7 @@ function OasisTimeline({ d, demo, busy, errs, run, reduce, go }) {
                       {busy.publish ? 'Publishing…' : 'Publish to store'}
                     </Button>
                   </ClickSpark>
-                </span>
+                </div>
               )}
             </div>
           </div>

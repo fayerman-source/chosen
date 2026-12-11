@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 const THEMES = {
   dark: {
-    surface: '#111111',
+    surface: 'var(--color-surface, #12141a)',
     border: 'rgba(255, 255, 255, 0.08)',
     shadow: '0 24px 48px -24px rgba(0, 0, 0, 0.6)',
     light: '#ffffff',
@@ -45,7 +45,7 @@ const falloff = (color, softness) => {
 };
 
 const CARD =
-  'relative isolate overflow-hidden rounded-3xl p-8 [background-color:var(--spotlight-card-surface)] [box-shadow:var(--spotlight-card-shadow)]';
+  'relative isolate rounded-2xl p-4 [background-color:var(--spotlight-card-surface)] [box-shadow:var(--spotlight-card-shadow)]';
 
 const SpotlightCard = ({
   children,
@@ -277,17 +277,17 @@ const SpotlightCard = ({
       }}
       {...rest}
     >
-      <span
-        ref={lightRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0"
-        aria-hidden="true"
-      />
-      <span
-        ref={grainRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[length:160px_160px] opacity-0 mix-blend-overlay"
-        style={{ backgroundImage: NOISE }}
-        aria-hidden="true"
-      />
+      <span className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" aria-hidden="true">
+        <span
+          ref={lightRef}
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0"
+        />
+        <span
+          ref={grainRef}
+          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[length:160px_160px] opacity-0 mix-blend-overlay"
+          style={{ backgroundImage: NOISE }}
+        />
+      </span>
       {children}
       <span
         className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px [background:var(--spotlight-card-border)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"

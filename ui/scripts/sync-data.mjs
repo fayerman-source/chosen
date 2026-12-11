@@ -17,7 +17,7 @@ const proposal = fs.existsSync(path.join(runs, 'proposal.json')) ? read(path.joi
 fs.writeFileSync(path.join(out, 'arena.json'), JSON.stringify({ variants, proposal }, null, 1))
 
 const audit = read(path.join(root, 'results', 'audit.json'))
-audit.rows = audit.rows.map(({ answer, ...r }) => r)
+audit.rows = audit.rows.map(({ answer: _answer, ...r }) => r)
 fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(audit, null, 1))
 
 for (const f of ['stores.json', 'personas.json']) fs.copyFileSync(path.join(root, 'data', f), path.join(out, f))

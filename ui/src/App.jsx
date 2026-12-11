@@ -18,6 +18,14 @@ const TABS = [
 
 function Header({ tab, setTab }) {
   const { online, health } = useDemo()
+  const geminiLive = online && !health.fake_mode && health.gemini_key_set
+  const statusLabel = !online
+    ? 'Saved results · Test Stores'
+    : health.fake_mode
+      ? 'Fake Shopper (--fake) · Test Stores'
+      : !health.gemini_key_set
+        ? 'Local API (no Gemini key) · Test Stores'
+        : `Gemini Live · ${health.model || 'gemini'} · Test Stores`
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-line bg-canvas/80 px-4 backdrop-blur-xl md:px-6">
       <div className="flex min-w-0 items-center gap-3">
@@ -25,8 +33,8 @@ function Header({ tab, setTab }) {
           <DecryptedText text="CHOSEN" animateOn="view" sequential speed={45} revealDirection="start" />
         </span>
         <span className="hidden items-center gap-1.5 text-[11px] text-ink-3 sm:flex">
-          <Dot tone={online ? 'win' : 'warn'} pulse />
-          {online ? `Gemini Live · ${health.model || 'gemini'} · Test Stores` : 'Saved results · Test Stores'}
+          <Dot tone={geminiLive ? 'win' : 'warn'} pulse={online} />
+          {statusLabel}
         </span>
       </div>
 

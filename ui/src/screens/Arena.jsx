@@ -7,7 +7,7 @@ import ClickSpark from '../components/bits/ClickSpark'
 import SpotlightCard from '../components/bits/SpotlightCard'
 import ShinyText from '../components/bits/ShinyText'
 import { Button, Card, Dot, Drawer, Label, LucideIcon, Monogram, Pill, Tip } from '../components/ui/primitives'
-import { CAP, PERSONAS, TARGET, levers as getLevers, money, podsFor, productShort, reasonPill, statedVsProven, storeShort } from '../lib/derive'
+import { CAP, TARGET, levers as getLevers, money, podsFor, productShort, reasonPill, statedVsProven, storeShort } from '../lib/derive'
 import { runArena } from '../lib/api'
 import { useDemo } from '../lib/demo'
 
@@ -35,24 +35,27 @@ function Segments({ wins, total, shopping = 0 }) {
   )
 }
 
-function Scoreboard({ lever, wins, total, running, done }) {
+function Scoreboard({ lever, wins, total, running, done, fakeMode }) {
   const pct = total ? Math.round((wins / total) * 100) : 0
   const cost = lever?.costPerExtraSale
   const blocked = lever?.blocked
+  const isFakeRun = lever?.run?.mode === 'fake'
   return (
-    <Card className="relative overflow-hidden px-6 py-4">
-      <div className="grid-faint pointer-events-none absolute inset-0 opacity-60" />
+    <Card className="relative px-6 py-4">
+      <div className="grid-faint pointer-events-none absolute inset-0 overflow-hidden rounded-2xl opacity-60" />
       <div className="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
         <div className="flex flex-col gap-1.5">
           <Label>Active test</Label>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-semibold">{running ? 'Live re-run' : lever?.label}</span>
+            <span className="text-lg font-semibold">{running ? (fakeMode ? 'Fake re-run' : 'Live re-run') : lever?.label}</span>
             {running ? (
               <Pill tone="accent" icon="Radio">
-                <ShinyText text="Gemini shopping" color="#8fb0ff" shineColor="#ffffff" speed={1.6} />
+                <ShinyText text={fakeMode ? 'Fake shoppers running' : 'Gemini shopping'} color="#8fb0ff" shineColor="#ffffff" speed={1.6} />
               </Pill>
             ) : lever?.variant === 'live' ? (
-              <Pill tone="win" icon="Radio">Live · 10× Gemini</Pill>
+              <Pill tone={isFakeRun ? 'warn' : 'win'} icon="Radio">
+                {isFakeRun ? 'Fake mode · 10× offline' : 'Live · 10× Gemini'}
+              </Pill>
             ) : (
               <Pill icon="FlaskConical">{lever?.total} picks</Pill>
             )}
@@ -237,19 +240,20 @@ function Interview({ pod, lever, onClose }) {
 /* ---------------------------------------------------------------- lever lab */
 
 function LeverCard({ lever, active, onSelect }) {
+  const isFakeRun = lever.run?.mode === 'fake'
   const badge = lever.blocked
     ? { tone: 'block', icon: Lock, text: `Blocked > $${CAP}` }
     : lever.optimal
       ? { tone: 'win', icon: Sparkles, text: 'Optimal fix' }
       : lever.variant === 'live'
-        ? { tone: 'win', icon: 'Radio', text: 'Live now' }
+        ? { tone: isFakeRun ? 'warn' : 'win', icon: 'Radio', text: isFakeRun ? 'Fake run' : 'Live now' }
         : null
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-pressed={active}
-      className={`relative flex min-w-[150px] flex-1 flex-col gap-2 rounded-xl border px-3.5 py-3 text-left transition-all duration-200 ${
+      className={`relative flex min-w-0 flex-col gap-1.5 rounded-xl border px-2 py-2.5 text-left transition-all duration-200 ${
         active
           ? lever.blocked
             ? 'glow-block border-block/60 bg-elevated'
@@ -257,17 +261,23 @@ function LeverCard({ lever, active, onSelect }) {
           : 'border-line bg-surface hover:border-line-strong hover:bg-elevated'
       }`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[13px] font-semibold">{lever.label}</span>
+      <div className="flex items-center justify-between gap-1.5">
+        <span className="truncate text-[11.5px] font-semibold tracking-tight leading-tight">{lever.label}</span>
       </div>
       <div className="flex items-baseline gap-1 font-mono tabular">
-        <span className={`text-2xl font-bold ${lever.wins ? 'text-win' : 'text-ink'}`}>{lever.wins}</span>
-        <span className="text-sm text-ink-3">/{lever.total}</span>
-        <span className={`ml-auto text-xs ${lever.blocked ? 'text-block' : 'text-ink-2'}`}>
+        <span className={`text-xl font-bold ${lever.wins ? 'text-win' : 'text-ink'}`}>{lever.wins}</span>
+        <span className="text-xs text-ink-3">/{lever.total}</span>
+        <span className={`ml-auto text-[11px] ${lever.blocked ? 'text-block' : 'text-ink-2'}`}>
           {lever.variant === 'baseline' || lever.variant === 'live' ? '' : money(lever.costPerExtraSale)}
         </span>
       </div>
-      <div className="h-5">{badge ? <Pill tone={badge.tone} icon={badge.icon}>{badge.text}</Pill> : null}</div>
+      <div className="h-5">
+        {badge ? (
+          <Pill tone={badge.tone} icon={badge.icon} className="!px-2 !text-[10px]">
+            {badge.text}
+          </Pill>
+        ) : null}
+      </div>
     </button>
   )
 }
@@ -282,7 +292,8 @@ const STEPS = [
 ]
 
 function OasisSync({ onRerun, running, go }) {
-  const { online, status, bothApproved, proposed, actions } = useDemo()
+  const { online, health, status, bothApproved, proposed, actions } = useDemo()
+  const fakeMode = !!health?.fake_mode
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState(null)
   const done = {
@@ -310,7 +321,7 @@ function OasisSync({ onRerun, running, go }) {
       <ClickSpark sparkColor="#10b981" sparkCount={10} sparkRadius={26}>
         <Button tone="win" className="w-full pulse-ring" onClick={onRerun} disabled={!online || running}>
           {running ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
-          {running ? 'Shoppers shopping…' : 'Re-run live Arena (10× Gemini)'}
+          {running ? 'Shoppers shopping…' : fakeMode ? 'Re-run Arena (fake mode)' : 'Re-run live Arena (10× Gemini)'}
         </Button>
       </ClickSpark>
     )
@@ -370,8 +381,8 @@ function OasisSync({ onRerun, running, go }) {
 
 export default function Arena({ go }) {
   const base = useMemo(() => getLevers(), [])
-  const [liveRun, setLiveRun] = useState(null) // finished live run (arena json shape)
-  const [selected, setSelected] = useState('baseline')
+  const { health, liveRun, setLiveRun, selectedLever: selected, setSelectedLever: setSelected } = useDemo()
+  const fakeMode = !!health?.fake_mode
   const [running, setRunning] = useState(false)
   const [stream, setStream] = useState([]) // rows as they arrive
   const [open, setOpen] = useState(null)
@@ -380,7 +391,8 @@ export default function Arena({ go }) {
 
   const all = useMemo(() => {
     if (!liveRun) return base
-    return [...base, { variant: 'live', label: 'Live re-run', wins: liveRun.wins, total: liveRun.total, costPerExtraSale: null, run: liveRun }]
+    const label = liveRun.mode === 'fake' ? 'Fake re-run' : 'Live re-run'
+    return [...base, { variant: 'live', label, wins: liveRun.wins, total: liveRun.total, costPerExtraSale: null, run: liveRun }]
   }, [base, liveRun])
   const lever = all.find((l) => l.variant === selected) || all[0]
 
@@ -421,7 +433,7 @@ export default function Arena({ go }) {
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-4 py-5 md:px-6">
-      <Scoreboard lever={lever} wins={wins} total={total} running={running} done={stream.length} />
+      <Scoreboard lever={lever} wins={wins} total={total} running={running} done={stream.length} fakeMode={fakeMode} />
 
       <section aria-label="AI shopper focus group" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {pods.map((pod, i) => (
@@ -435,13 +447,17 @@ export default function Arena({ go }) {
         ))}
       </section>
 
-      <section className="grid grid-cols-1 gap-3 lg:grid-cols-[65fr_35fr]">
-        <SpotlightCard className="rounded-2xl border border-line bg-surface p-4" spotlightColor="rgba(55,108,255,0.18)" intensity={0.12} borderGlow={0.4}>
+      <section className="grid grid-cols-1 gap-3 lg:grid-cols-[68fr_32fr]">
+        <SpotlightCard className="min-w-0 rounded-2xl border border-line bg-surface p-4" spotlightColor="rgba(55,108,255,0.18)" intensity={0.12} borderGlow={0.4}>
           <div className="mb-3 flex items-center justify-between">
             <Label>Lever lab · one fact at a time</Label>
             <Tip content={`Same 10 personas, same question, 3 shopping trips each. Only one fact on Stridewell changes per test. "10% Off + 2-Day" changes two.`} />
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Choose a test">
+          <div
+            className={`grid grid-cols-2 gap-2 sm:grid-cols-3 ${all.length >= 7 ? 'xl:grid-cols-7' : 'xl:grid-cols-6'}`}
+            role="group"
+            aria-label="Choose a test"
+          >
             {all.map((l) => (
               <LeverCard key={l.variant} lever={l} active={l.variant === lever.variant && !running} onSelect={() => !running && setSelected(l.variant)} />
             ))}

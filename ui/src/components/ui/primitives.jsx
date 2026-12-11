@@ -1,7 +1,7 @@
 // Shared building blocks. Keep every card to 3 visual elements: metric, short label, status pill.
 import { AnimatePresence, motion } from 'motion/react'
 import { X, Info } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
 
 const TONES = {
@@ -49,11 +49,31 @@ export function LucideIcon({ name, ...props }) {
   return <Icon aria-hidden {...props} />
 }
 
-// Hover/focus tooltip for formulas and fine print.
+// Hover/focus tooltip for formulas and fine print, clamped inside the viewport.
 export function Tip({ content, children, side = 'top' }) {
   const [open, setOpen] = useState(false)
+  const [layout, setLayout] = useState({ shiftX: 0, placement: side })
+  const wrapRef = useRef(null)
+  const tipRef = useRef(null)
+
+  useLayoutEffect(() => {
+    if (!open || !tipRef.current || !wrapRef.current) return
+    const wr = wrapRef.current.getBoundingClientRect()
+    const tr = tipRef.current.getBoundingClientRect()
+    const pad = 12
+    const vw = window.innerWidth
+    const center = wr.left + wr.width / 2
+    const half = tr.width / 2
+    let shiftX = 0
+    if (center + half > vw - pad) shiftX = vw - pad - (center + half)
+    else if (center - half < pad) shiftX = pad - (center - half)
+    const placement = side === 'top' && wr.top - tr.height - 12 < 60 ? 'bottom' : side
+    setLayout((prev) => (prev.shiftX === shiftX && prev.placement === placement ? prev : { shiftX, placement }))
+  }, [open, side, content])
+
   return (
     <span
+      ref={wrapRef}
       className="relative inline-flex"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
@@ -67,18 +87,24 @@ export function Tip({ content, children, side = 'top' }) {
       )}
       <AnimatePresence>
         {open && (
-          <motion.span
-            role="tooltip"
-            initial={{ opacity: 0, y: side === 'top' ? 4 : -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className={`pointer-events-none absolute left-1/2 z-50 w-max max-w-72 -translate-x-1/2 rounded-lg border border-line-strong bg-elevated px-3 py-2 text-xs text-ink-2 shadow-2xl ${
-              side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
+          <span
+            ref={tipRef}
+            style={{ transform: `translateX(calc(-50% + ${Math.round(layout.shiftX)}px))` }}
+            className={`pointer-events-none absolute left-1/2 z-50 w-max max-w-72 ${
+              layout.placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
           >
-            {content}
-          </motion.span>
+            <motion.span
+              role="tooltip"
+              initial={{ opacity: 0, y: layout.placement === 'top' ? 4 : -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="block rounded-lg border border-line-strong bg-elevated px-3 py-2 text-xs text-ink-2 shadow-2xl"
+            >
+              {content}
+            </motion.span>
+          </span>
         )}
       </AnimatePresence>
     </span>
