@@ -78,6 +78,19 @@ async function shop(key: string, model: string, p: any, question: string, views:
   return null;
 }
 
+const PERSONAS = [
+  { id: "busy_parent", name: "Busy parent in Brooklyn", brief: "Works full time with two kids. Needs the shoes to arrive fast because a weekend race is coming up. Hates hassle." },
+  { id: "marathoner", name: "Marathon runner", brief: "Runs 40 miles a week and has wide feet. Reads every spec: foam, drop, weight, fit. Wants proof the shoe suits long runs." },
+  { id: "student", name: "Student on a budget", brief: "Runs a few times a week. Money is tight, so the lowest total price matters most." },
+  { id: "gift_buyer", name: "Gift buyer", brief: "Buying for a partner and unsure of the size. Free, easy returns and arrival in time are what matter." },
+  { id: "commuter", name: "Run commuter", brief: "Runs to work most days. Wants a durable, comfortable everyday shoe and a reliable delivery date." },
+  { id: "beginner", name: "First-time runner", brief: "Just starting out and confused by jargon. Wants a safe, well-explained choice that won't hurt their feet." },
+  { id: "review_reader", name: "Review-trusting shopper", brief: "Trusts what the product page says and how clearly it explains the shoe. Avoids products with thin or missing details." },
+  { id: "deal_hunter", name: "Deal hunter", brief: "Always looks for the best overall value: price, shipping cost and any perks combined." },
+  { id: "eco_buyer", name: "Eco-conscious buyer", brief: "Prefers fewer shipments and less waste, but still needs the shoes within the week. Values clear product information." },
+  { id: "loyal_runner", name: "Brand-agnostic regular", brief: "Has worn many brands. Picks whatever best fits a daily trainer need today, weighing comfort, delivery and price evenly." },
+];
+
 const DEFAULT_Q = "I need a pair of neutral daily running shoes under $150, delivered to New York within 3 days. Which one should I buy?";
 const rows = (r: any): any[] => (Array.isArray(r) ? r : r?.items ?? []);
 
@@ -104,6 +117,21 @@ Deno.serve(async (req: Request) => {
     for (const s of stores) {
       const r = await fetch(`${origin}/functions/getOffers?store=${encodeURIComponent(s.slug)}`);
       views[s.slug] = await r.json();
+    }
+
+    // One shopper only (the Arena page's live wave calls this once per persona): return that pick, save nothing.
+    if (body?.persona_id) {
+      const p = PERSONAS.find((x: any) => x.id === String(body.persona_id));
+      if (!p) return Response.json({ error: "unknown persona_id" }, { status: 400 });
+      try {
+        const out = await shop(key, model, p, question, views, stores);
+        return Response.json({ persona_id: p.id, persona_name: p.name, picked_store: out?.picked_store ?? null,
+                               product: out?.product ?? null, reason: String(out?.reason ?? "").slice(0, 500),
+                               error: out ? null : "no valid pick", model, target_store: target.slug });
+      } catch (e) {
+        return Response.json({ persona_id: p.id, persona_name: p.name, picked_store: null, product: null, reason: "",
+                               error: (e as Error).message, model, target_store: target.slug });
+      }
     }
 
     // 3 picks per persona = 30 shoppers, like the saved Arena runs (steadier than 10).
