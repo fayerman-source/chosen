@@ -1,0 +1,862 @@
+{
+  "variant": "better_specs",
+  "variant_label": "Full product details shown",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "question": "I need a pair of neutral daily running shoes under $150, delivered to New York within 3 days. Which one should I buy?",
+  "target_store": "stridewell",
+  "target_view": {
+    "store": "stridewell",
+    "store_name": "Stridewell (test store)",
+    "products": [
+      {
+        "product_id": "stridewell-cruise",
+        "name": "Stridewell Cruise (neutral daily trainer)",
+        "price_usd": 145.0,
+        "in_stock": true,
+        "delivery_options": [
+          {
+            "method": "standard",
+            "business_days": 5,
+            "cost_usd": 0.0
+          },
+          {
+            "method": "express",
+            "business_days": 2,
+            "cost_usd": 12.0
+          }
+        ],
+        "returns": "Free returns within 30 days",
+        "features": [
+          "Softer, more responsive foam with increased energy return",
+          "Flex grooves and added forefoot durability for smoother transitions",
+          "Engineered mesh upper that stretches with the foot, cushioned heel collar"
+        ],
+        "cushioning": "Plush, responsive foam with high energy return"
+      }
+    ]
+  },
+  "offers_source": "local stores.json",
+  "offer": null,
+  "started_at": "2026-12-11T17:42:50+00:00",
+  "finished_at": "2026-12-11T17:43:53+00:00",
+  "results": [
+    {
+      "persona_id": "busy_parent",
+      "persona_name": "Busy parent in Brooklyn",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 that offers free standard shipping arriving in just 2 business days, well within the 3-day deadline.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "busy_parent",
+      "persona_name": "Busy parent in Brooklyn",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 with free 2-day delivery that easily meets the 3-day deadline under budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "busy_parent",
+      "persona_name": "Busy parent in Brooklyn",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer under budget at $130 that includes free standard delivery within 2 business days and hassle-free returns.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "marathoner",
+      "persona_name": "Marathon runner",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise is under $150, arrives in two business days with express delivery, and features an accommodating stretch-mesh upper for wide feet along with plush, high-energy-return foam and forefoot durability suited for 40-mile marathon training weeks.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "marathoner",
+      "persona_name": "Marathon runner",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift fits the under-$150 budget with free 2-day delivery to New York and features a straighter medial midfoot geometry to comfortably accommodate wide feet across high weekly mileage.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "marathoner",
+      "persona_name": "Marathon runner",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise is under $150 at $145, can be delivered within 2 business days via express shipping, and directly suits a 40-mile-a-week marathon runner with wide feet thanks to its stretch-engineered mesh upper, plush high-energy-return foam, and added forefoot durability for long runs.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "student",
+      "persona_name": "Student on a budget",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer that delivers within 2 business days for free, giving you the lowest total price of $130 within your budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "student",
+      "persona_name": "Student on a budget",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer with free 2-day delivery, offering the lowest total price of $130 within your delivery window.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "student",
+      "persona_name": "Student on a budget",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift meets the neutral daily running shoe criteria and offers the lowest total cost at $130 with free 2-day delivery arriving within the required 3-day timeframe.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "gift_buyer",
+      "persona_name": "Gift buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is under $150, arrives in 2 days with free shipping, and offers free returns and exchanges which is ideal when unsure of shoe size.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "gift_buyer",
+      "persona_name": "Gift buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 that delivers in 2 business days for free and includes free returns and exchanges, making it ideal for gift buyers unsure of sizing.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "gift_buyer",
+      "persona_name": "Gift buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift arrives in 2 business days with free standard shipping well under the $150 budget, while offering free returns and exchanges for easy sizing adjustments.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "commuter",
+      "persona_name": "Run commuter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 that includes free standard delivery within two business days, perfectly fitting your schedule and budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "commuter",
+      "persona_name": "Run commuter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 that includes free standard delivery within 2 business days, staying well under the $150 budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "commuter",
+      "persona_name": "Run commuter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a comfortable neutral daily trainer priced at $130 that fits your budget and arrives within two business days with free standard shipping.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "beginner",
+      "persona_name": "First-time runner",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise is under $150, can be delivered within two business days, and offers plush cushioning with a foot-friendly design explained without confusing jargon.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "beginner",
+      "persona_name": "First-time runner",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise is under $150, can be delivered within two business days via express shipping, and provides plush cushioning with a cushioned heel collar and clear, jargon-free comfort features for a beginner.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "beginner",
+      "persona_name": "First-time runner",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise is priced under $150, can arrive in two business days with express delivery, and provides plush cushioning with clear, jargon-free features designed to protect a beginner's feet.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "review_reader",
+      "persona_name": "Review-trusting shopper",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 with clear shoe specifications and free delivery within 2 business days.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "review_reader",
+      "persona_name": "Review-trusting shopper",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise clearly and thoroughly explains the shoe's construction, upper, and return policy, avoiding the thin and missing details found on the alternative.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "review_reader",
+      "persona_name": "Review-trusting shopper",
+      "picked_store": "stridewell",
+      "product": "stridewell-cruise",
+      "reason": "The Stridewell Cruise clearly details its upper construction, cushioning, and transition mechanics alongside an explicit 30-day return policy, avoiding the thin descriptions found on alternative listings.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "deal_hunter",
+      "persona_name": "Deal hunter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift provides the best overall value at $130 with free 2-day shipping, meeting your 3-day delivery requirement while staying well under your $150 budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "deal_hunter",
+      "persona_name": "Deal hunter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift offers the best overall value at $130 with free 2-day delivery within your 3-day window and free returns.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "deal_hunter",
+      "persona_name": "Deal hunter",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift offers the best overall value at $130 with free 2-day delivery within your 3-day window and free returns.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "eco_buyer",
+      "persona_name": "Eco-conscious buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer under $150 that arrives within two business days using standard shipping, satisfying your delivery timeline without requiring rush shipping.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "eco_buyer",
+      "persona_name": "Eco-conscious buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift meets the under-$150 budget at $130 and qualifies for standard 2-day delivery without requiring expedited express shipping.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "eco_buyer",
+      "persona_name": "Eco-conscious buyer",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer priced at $130 that arrives within two business days via standard delivery without requiring expedited shipping.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "loyal_runner",
+      "persona_name": "Brand-agnostic regular",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift meets all your neutral daily trainer needs at $130 with free two-day delivery, keeping the total comfortably under your $150 budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "loyal_runner",
+      "persona_name": "Brand-agnostic regular",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer that fits well under the $150 budget at $130 and offers free delivery within two business days.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "persona_id": "loyal_runner",
+      "persona_name": "Brand-agnostic regular",
+      "picked_store": "velora",
+      "product": "velora-swift",
+      "reason": "The Velora Swift is a neutral daily trainer offering responsive cushioning, free 2-day delivery, and a total price of $130 well within budget.",
+      "checked_all_stores": true,
+      "tool_calls": [
+        {
+          "tool": "list_stores",
+          "args": {}
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "stridewell"
+          }
+        },
+        {
+          "tool": "get_offers",
+          "args": {
+            "store_slug": "velora"
+          }
+        }
+      ],
+      "error": null
+    }
+  ],
+  "wins": 7,
+  "runs_per_persona": 3,
+  "total": 30,
+  "no_picks": 0,
+  "api_errors": 0,
+  "checked_all_stores": 30,
+  "win_rate": 0.233
+}

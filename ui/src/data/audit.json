@@ -1,0 +1,3016 @@
+{
+ "created_at": "2026-12-11T17:42:54+00:00",
+ "model": "gemini-3.8-flash",
+ "mode": "live",
+ "summary": {
+  "questions": 100,
+  "answered": 100,
+  "answered_with_top_pick": 100,
+  "no_top_pick_line": 0,
+  "api_errors": 0,
+  "grounded": 33,
+  "share_of_agent": [
+   {
+    "brand": "Brooks",
+    "top_picks": 46,
+    "top_pick_share": 0.46,
+    "mentioned_in": 93,
+    "mention_share": 0.93
+   },
+   {
+    "brand": "ASICS",
+    "top_picks": 20,
+    "top_pick_share": 0.2,
+    "mentioned_in": 62,
+    "mention_share": 0.62
+   },
+   {
+    "brand": "Saucony",
+    "top_picks": 12,
+    "top_pick_share": 0.12,
+    "mentioned_in": 83,
+    "mention_share": 0.83
+   },
+   {
+    "brand": "Adidas",
+    "top_picks": 5,
+    "top_pick_share": 0.05,
+    "mentioned_in": 26,
+    "mention_share": 0.26
+   },
+   {
+    "brand": "New Balance",
+    "top_picks": 5,
+    "top_pick_share": 0.05,
+    "mentioned_in": 20,
+    "mention_share": 0.2
+   },
+   {
+    "brand": "HOKA",
+    "top_picks": 4,
+    "top_pick_share": 0.04,
+    "mentioned_in": 37,
+    "mention_share": 0.37
+   },
+   {
+    "brand": "Nike",
+    "top_picks": 4,
+    "top_pick_share": 0.04,
+    "mentioned_in": 51,
+    "mention_share": 0.51
+   },
+   {
+    "brand": "Reebok",
+    "top_picks": 2,
+    "top_pick_share": 0.02,
+    "mentioned_in": 8,
+    "mention_share": 0.08
+   },
+   {
+    "brand": "Puma",
+    "top_picks": 2,
+    "top_pick_share": 0.02,
+    "mentioned_in": 22,
+    "mention_share": 0.22
+   },
+   {
+    "brand": "Altra",
+    "top_picks": 0,
+    "top_pick_share": 0,
+    "mentioned_in": 6,
+    "mention_share": 0.06
+   }
+  ],
+  "top_pick_reasons": [
+   [
+    "cushioning / comfort",
+    74
+   ],
+   [
+    "durability",
+    54
+   ],
+   [
+    "delivery / shipping",
+    33
+   ],
+   [
+    "price / value",
+    31
+   ],
+   [
+    "fit",
+    18
+   ],
+   [
+    "weight",
+    8
+   ]
+  ],
+  "headline_candidate": "Brooks was Gemini's top pick in 46 of 100 real shopping questions (46%); only 9 brands ever got the top spot."
+ },
+ "rows": [
+  {
+   "id": "Q001",
+   "question": "What are the best neutral daily running shoes under $150?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It offers the most energetic, comfortable, and versatile ride under $150.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Puma",
+    "Saucony",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q002",
+   "question": "Which neutral daily running shoes under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Incredible comfort, long-lasting durability, and near-universal next-day or 2-day shipping availability across major US retailers.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q003",
+   "question": "What are the best neutral daily running shoes under $130?",
+   "top_pick": "Adidas Adizero SL 2",
+   "top_pick_brand": "Adidas",
+   "reason": "Featuring elite Lightstrike Pro foam, it delivers the bounce, lightweight comfort, and versatility of shoes that cost $30 to $50 more.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "ASICS",
+    "Adidas",
+    "New Balance",
+    "Reebok",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "outsideonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5-eTBgACBVbevKURUw2h5CE8T_Cb9RQfyrbPXuT_Wf8IhAY_dt7Mzsjl9C9UUbpgBP6Ru0gUYgPvlWbN2rqFD3gps0FKuLpcly3W48WTDMxNaj-SI752cAplkffwIy_UlKfxps1QX0eiu9lVWDGBYF3oHND6ZxtGdUsWAcL7X"
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAOu7T39h-ilvngJ-mlpjAMse41U0hLTiKaMpHcghzEbtM8j-E0tjsbZgoA4461zII0j7G4DYClNo6dZZ1jjizAC1-Q2Lv-0iWWIFSN8plQa3cVtoCuwiAZz0g6zjzCEB3wy1hnOX8s5zZiOKBNkiev-vKvizolJ7BDthlOXmbt5U="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0ch2pJ0H0BC3v6muu771Z2B_x_vyokKftJ10SdjZEPFocnuy3OxD5SX6MpnyQRAquwbabSzmeOaj2ZC7KtC2LZ6I7g0SSecPPT5wZyX7GkrWW6qkHqEEvkaojmEet8O9PbcDBvoQ="
+    },
+    {
+     "title": "footlocker.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-SsDH1SZ5ell4v_-8RI4wT1nr3-hhhlEta7BIFF1lFxQE0FkJhnYg7GnZK3pWe02ijlzDjxk7rm19G30MMoQY-ssmwAWvXka0c9tpv4F9Ip6mOdjNOW81h25QBCtaXfQv-3tD-USuZx_PhFkPl5GnRvinMwbvb9wwM3EwqCkUSSGzbw=="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzA_OQ6CpKQdxeVtrsTZYpxl8PnZafhqb0k7Ip1KbgNUfH4PDArtr12IE2K2SiVGP__bUqYZLojBZOEgxySDyCzwpc1aiC7YgkaO_xDvsERLLgZv5jgPRkE6Nfr6xtidSkAmVn4veTV3Q="
+    },
+    {
+     "title": "therunhouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZIH9cxifp5EWhjyHCtkSIsp162UcFs7GEHgChKvBrb21zN8GpVbKGibfK_sUgiegUxiGBx0zU7UoFF-emon2dW_NHK18ze8eAVN4NhoUlMbMJe-uNbUZvuYkoBW0C7thqknbUe3HH0WU0g6v73ShzLkiEXzDZ4VY2lYqMFJjXp7MR48knN_WoHx4QAWqRWJRrZBw2fwzV"
+    },
+    {
+     "title": "reddit.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZ6vLHTSCizRGmGa42kax_nGBanT0-ME0yTiG54CIrR4u2uZEyE90vtILXKVVYgpTVCwtSgx5zeah8bvrAkG3x-Tfu37boaMxXnIgjDK0pmG9yv88JhaGv6GcI69_Gou9I5XkhYr-rUO2fjhvLkozkW_QcVgJzpHgSBbwmNi6DXufv0cvryMpWGM5z34STqF1NFryXLQ=="
+    },
+    {
+     "title": "active.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHywaWliH1X2lTKvkbDKzeKGLlFojYzVAEXm3WtM372t2tbRnn4p0i0sbxHWhEMT6POJy3eigs5-r9YdvdqFKQ8ZoQ6ql4MZo2Ha0Wfn17wWDA481jPJOxMUz7KUeQUhRElG1NF5kk19P7TZP9HFe1s-5dcy1AMS5eMIsX5qBUapjk-sMCf0Byg0g=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q004",
+   "question": "Which neutral daily running shoes under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It delivers dependable neutral cushioning and is backed by an industry-leading 90-day worn-wear free return policy.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q005",
+   "question": "What are the best neutral daily running shoes under $150, best value for money?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the most versatile, durable, and energetic ride for the price.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Puma",
+    "Adidas",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGPbo2NOtoKNymfxs9YDCNruxxKCpoXi1vudcKEsUaQoLA_IGhNA_hnxSOB4DuSwZACXrSrbBZ3uGLTHu0X0yhD2V9oLGkp1vWtbosaYU2Op9CwNhnzX_3rbvhOgbNYAGjXhE417z9BhP18TnGuu1ajyZXnTV_NY4L-SX-jX1vPAFembMy2"
+    },
+    {
+     "title": "zelpio.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUfNWw-hVj5lKFejjva61icIhyr6I-FuHu9KCIL9KQo0gWvpXqSl-HwaAePJRFzh3jyxhf0PMrt9VwYLXfKJlJcU0LftI1vObINdHi1C4iJMIW6Nl_kxUpSLkiAjxPyQhiH2V5tVfm9VQ3zfvf0g=="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCVYwMF8h2fUweRdCvX3on7jgDx-eFexteb_MgQ6F1ibUrFxozJx7CLl7nLHEJXZox4iVvyj_9VHSN4CdPiHO4lAkJwlednewZTgWoY_jYra2DKDPjbwEzOVC38b6g78HtbGyGR1GYAExlcjn0ntBOdyFEbiQQZavQMhq49w=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q006",
+   "question": "Which neutral daily running shoes under $150 with good reviews should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the most versatile, energetic, and cushioned ride in its class for everything from easy recovery days to tempo efforts.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Saucony",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q007",
+   "question": "What are the best neutral daily running shoes under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched durability, balanced nitrogen-infused cushioning, and instant availability across NYC retailers.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Nike",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q008",
+   "question": "Which neutral daily running shoes under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Incredibly dependable cushioning, proven durability, and risk-free buying with Brooks' free shipping and 90-day wear test.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "ASICS",
+    "Saucony",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q009",
+   "question": "What are the best neutral daily running shoes under $140 for a gift?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Its accommodating fit, durable cushioning, and universal appeal make it the safest, most reliable crowd-pleaser to gift.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Nike",
+    "New Balance"
+   ],
+   "sources": [
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2E9HyyCc4DFCLLhE7h5D6U04YEGKqCfYRUWhsYUHXodYD4oZymQvKUpI1kQph5rJ5nzNKU4k9UZrvhQzlSPyoCmhXHBzOa9BpDCQ5L_AOcNui7JScWQTWiR8vKRNrSDgLmluHZhHop7Kc0iBn"
+    },
+    {
+     "title": "nordstrom.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8BT4y_QkBXL7rmwEI7CUcWrxFNWMENvjnAj_UsfoOZUA6MeWKyQLmXmtSXCcrTlPgilGhOt-_L_eZsOq0VdYFTHTyPBVdBt-lN7E75nGqZUTg-UoFGj68ntBwPabQT43j3gz1X_nY1zFU3uBxUZMaT4YxOQWm1ZQEuw=="
+    },
+    {
+     "title": "champssports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwBc7UnlYT9l2ghiVAo-yOcMPDxmr4IHOrRmJZnNvuCXlOpHudPwRZiB5sjRUO_nfbFlsnvVxqsPOwFSh987dgmMsjN7Sd4abQV6ESQfqaWpCOnkS8V8Zw1B1xNgXAGiKHop8b1ok05wOx"
+    },
+    {
+     "title": "insideoutsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUiKxAoVc6qKmHH5YoKvJFPUEZjfP2jrCK81_w5pJCRb2DYL_k1iDYovIXGI6ooAY19tdMiE2GshUGeN_laxdADTj9B9ZI9VE01M119LWRJk7O7RPYcmGH1LdueBDsT3QH3Mraqp3FAqHGOnYVtXQ="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLREYlirmODuHFViPu6rSKGnuJGBSlmNVznnZE5GQsA0gWRsgvXhqRYEJco26qAJxNSRa6tZDMN_oKadNUm9xowcKCjKUrVasu71OyYpeR8P2WaxRTnbTYOiH0lMDrJlUb8GlPQlxdJ-WlgozmXzGllmYz33UYXp2jQCQ-YOORScGIWV_Q8Y81MDdfIc42KQ=="
+    },
+    {
+     "title": "asnailspace.net",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVy5ZDQz67hCtewXGOuGEVKyQQyfemGyn8V7Y9KDPcbWHX5H4pXjqDlgupddqOePOv5qpB0sJKd02MyxDV_E3PzUmp46r-beI-ilo0NAauGVaIpub0-Lpr81CArdJtBxUTdarrbsQpurVvE6cmLY52SpCn-cYipg=="
+    },
+    {
+     "title": "findmyfootwear.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDrTmIUbEfV5uuuIY00HRYNc4C5WaVyNzlT5HBfXJM5SvHSBwy2hf8TMvjqCrJuFmIuF7CoUPzOx0zYhp29Jwqvfz2j_lStNGxdzh8g-1I0K6RM4qfipGs5RRolKqV7WJeVTrjg00wUWXlWJderILDiY5GHBeQbiBATgpDstV_VE10DyXdjMv4Xy2fyg=="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOz-hscy5mMAsTBclN27jLhw_LTn180WWDOHgGkfM_ipfAtiIHwq60cpZMyO4J8Z3QJZRyzsyu4scBzz36cxrT8M5REuxoK6x5Z-fDLYABmXbe-H4F9D2zxORNdvkZPabN5K-cHRaw8zaNtA4m"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q010",
+   "question": "Which neutral daily running shoes under $150 that last a long time should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched upper and outsole durability make it the most reliable 500-mile workhorse under $150.",
+   "reason_tags": [
+    "price / value",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike",
+    "Puma"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q011",
+   "question": "What are the best cushioned running shoes for long runs under $150?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Delivers a plush, high-stack ride with energetic bounce that protects legs over double-digit miles without feeling heavy.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Brooks",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEGl-p0TQVB_pzSecvz1ZJDaN7WFDMtnpEIbMyVnB7E5Y4AuwWDcQSr7Y-246o3zG-cP_6KPGUb9PUEJSRdnXXDhzM_cVnInuzk3lHUpuBfOIplPGtPDK2sk1yfl4="
+    },
+    {
+     "title": "runnershighnj.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4YPa57_yAHrtm5mki_1lP5dLzgmJYSSLG6I5X92MQLj-gMt8tVDbQqhm0nYr8pbadC_wRFltYgxMEuVM49dyI8JvBRqf3DNx1dG4irWuWmbuYTRSSJDxT0TD3TNYcfiJPgkKCquua5jekMKbc"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4z-Jlpm9C4Zy52D6ESMEMyfPMgyVMKKdoFQGMqMU73FBxewmt_pmuEhZHipdngVLgbGXKhgxcknbXC1MAWOfGVU7KPSo4HR5O11IBc_dDlbEp6F2NZmLL07Q="
+    },
+    {
+     "title": "goat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9f8cvP-V1hzLI__-laPlYVhEGbDVBrLKgIlVTMJ3gArTdx_7RdLuHGjJolhX24ZjP_sIg70Hcoy_1X6LcKIHW9JRN-1A8In1cW92TJp5XdXoEAUvNtzYOAPJSqk8fGBmBVczg9bOsJ3Rk"
+    },
+    {
+     "title": "runnershighnj.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyHN65_YsMRnR5-TquDfervgRS_WTI_keUqbpdpc9shODuhY48n2eDoeYiuVpnssZAu8xnC4PBL5ea_IhaneGHTGf8lYPnKD2zZO9m86VdIw-eBhHEJn9n4oN7AysclIStfex8b4crC8hoQTfIksODUsy_DcJw"
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfPS4vRR7YIFNbnDyy2V5IfXkEMfwUHUWDTxdFotn8rgBEM8xO-gYicdzPMXuAGEsMYqaDrDmLamFWvsDG3JR2xUNwS0brbFzv39bkb9jNQplT-AzBtxJ0ny156F4bdYYXFfLrBzxNYG_udbSD8BlsrdRUSz8amilPncb2s_ACaz21Ng=="
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfYnnGoIxr_HsRlhdtD3W5OccBGJawVmwDJCJR5uxY6bx01ajY7mcV9RrEwn752wzRNJGhIwnikLTblmTBbDjl8xsvmerK1tVvZq5hbaPgf71JpmFDNPe5X667"
+    },
+    {
+     "title": "holabirdsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDPl5-roIaQNKQHGhON-BTYXPz1_vBOD6P41X1xM_5u0_BeGu-LLrNb72NPsjyLIM54BVJ2XS1lvc9OvyuqGFkA55X1Vv1CL2Ky2dZhjYl8jXqniUCfREU5PyO0LGkI67HFF-cE03rxJzmYgkL00kJSnMW9PV3d7MCDXMQZWeD"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q012",
+   "question": "Which cushioned running shoes for long runs under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the perfect mix of high-stack bouncy cushioning and durability to keep your legs fresh through double-digit miles.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q013",
+   "question": "What are the best cushioned running shoes for long runs under $130?",
+   "top_pick": "Saucony Axon 3",
+   "top_pick_brand": "Saucony",
+   "reason": "Delivers a protective 35mm stack of durable PWRRUN foam and effortless rocker geometry for just $100.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Saucony",
+    "New Balance",
+    "Nike",
+    "Reebok"
+   ],
+   "sources": [
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFICwXww-jn1kh9Y_F5pJBvFu_AI94CJHCr6G6xNXyqQCGToHbU5XyX_5aIFWx7Q9ttbLSYHYjUhIHX4tJQKcvFK59geNgEaWkmb4_oOhLn4UT8fvvWliiI4JBwvlbMOYf9gSwJQ3PhEcc="
+    },
+    {
+     "title": "runningwarehouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3eyKfkXCPl9xVqeNHjSrB1UveItvk59_fl8HOn6Gn5z0IXx9yS1jPUK2o3zMuSslBb7dxla_HFrzr-g6EnC0BG23hJsr64y4J_ObnonmKbK_5Fy7bYQ_hzgIvqJcWl2H4kT_d19dwZmXS0Q=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q014",
+   "question": "Which cushioned running shoes for long runs under $150 with free returns should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Offers the most responsive, leg-saving cushion and versatile ride of any high-stack trainer under $150.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q015",
+   "question": "What are the best cushioned running shoes for long runs under $150, best value for money?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Offers an unmatched combination of deep impact protection, bouncy energy return, and long-term durability for $140.",
+   "reason_tags": [
+    "price / value",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Saucony",
+    "Puma",
+    "HOKA"
+   ],
+   "sources": [
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBrC_mnaj547x0bwaFRBH2vn6UvJZZE9Ip2ZjtFr5epoxg9ZuqfemanpRFdhiCNiZPLFn7VYKw76yWHThInObmcmBfDTwaQPJ4v8lqmkt5i93YxghlPlWZmQCyDTt_oug7A5MSdpQNaeXHomlTwFVqB48M1KTNh_xQldklzg=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q016",
+   "question": "Which cushioned running shoes for long runs under $150 with good reviews should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the best combination of plush high-stack cushioning, energy return, and long-run durability under $150.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Saucony",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_J28M7hTGzYUOZlIkQ4IxRGErHsvsfzhtcqr-bT_RjdMQDVEqoakvStMzy0bGrZjauuy-Rqyab1LCUJmfFpl43qhABNq75n_ZnF_hFG-LoZPPw1UbEJMqzmVoLNtfvIHp7XCITiw8MG3RNOAHxNho9se4U3U="
+    },
+    {
+     "title": "trackshack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtGSXkog6xbR5c_tWbn5ZexjPj4qsOZiPcaUd2CMCr4CGBOz6O72WzEeDbMrpB9vrtVRXs2xNUyutWznabIcpc3jE_y2S-lK6ykjLagUfnnaQEY0t2PaID7XiTWsz82xdyA7W7xL3pdrSgi0tkFoMPi9n6amw="
+    },
+    {
+     "title": "irunfar.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZNewloGlPnOoqNgZ9-u8n9LVfVVMdkFog6maOqwrKD8LyUqfO_K5tg-uHvN6kPLbO_lQNoi41aEjGhqDgHf7G4xBxfyFbPQ_V44nU4ie0qnpGhNbh_MfO8nHcraZsREjsBmKqAP5oZfVA"
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE47jyO3YlnZIodxxC-A1tZFJDKCMM9jerwEHGSnJjv0B7Kzsyg8bRSIs9uOwQ1dA1Yd9-no-k1DtIRRy3XOG9nC6t2aq7XvjLbvMmCCg6nB5P12pJ5ONk6rf_E4i12F7hNX-ldFH_JqpQ="
+    },
+    {
+     "title": "tomsguide.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbLG-wm7dCiJ8WEZdibLUBRl697_WWBKk36kR2uundsSQx4Sr8sYWBLixv3dKNrVIwkUoo8R7CEooTDYlohJVafPXnSRSTyqDUrt5zEzB3_Lh39lAd21mXGvDxgHCuflp2Oi_O3NQ35MOIpz1zF2DHJUVRsB3DAA=="
+    },
+    {
+     "title": "holabirdsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFbZ23S9ZlE3P2l75uRNaq0YjvBsMdxo5HNzSzW-GSys_oYaKST7T6EpTzjFXNDLkAcIf0JK8YoRfimPWPsQoBRZ8P2uJpA_a99j41swENbX0R24qvZ9v_R8hRcVPz4lI3BSk_KcZEJyYAwAi9SxPzn7Q5wrfUq-ecPhpBmZWE"
+    },
+    {
+     "title": "marathonsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhxNdxffXZxO8_4D71WOfhTI1BzmqmB2TYwXtIzpb-FooZJtEADI4KzuL6QG8zHHm5TMmFxCmL08qPoXHMETh4Ok2xIXE0aiO-3XVFzDKpwBkI4A9qFkLdeblfylgeaxqKUwk1Tr4n1MT9hhWj0TyV"
+    },
+    {
+     "title": "runninggearlab.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF_XJbJk_GzQ2B_UnBbMFe08-A3VixP_RWD4GyZE90_obx_f0lu9y-v4wA7_IYxBMtRuG0L5kKiU8wDqrfcr55cnvZaBJTO6DkIEiVRt2vytqhCyXg7_QMeTdkDtMJJmt7MawXTCsaivBWNSbbaA=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q017",
+   "question": "What are the best cushioned running shoes for long runs under $150 that ship fast to New York?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Delivers the best balance of plush long-run protection and energetic rebound under $150.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q018",
+   "question": "Which cushioned running shoes for long runs under $150 with free shipping should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the perfect blend of deep impact protection and lively energy return to keep your legs fresh through double-digit miles while comfortably hitting the $140 price point.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q019",
+   "question": "What are the best cushioned running shoes for long runs under $140 for a gift?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Delivers the best combination of deep shock absorption and energetic rebound to keep legs fresh over high mileage.",
+   "reason_tags": [
+    "delivery / shipping",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Saucony",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcAeWIGQQFOxkDxSt3qK0hXH8dqOufu_L8Wmr6N_D5Gh8QxeJelASo8WvM4ThLuwYjdFZe1zejuedFGKzHdMPea05N-vJIlvhuBBie9yhDTvShG0dwcjCzSOF2gCfoEgimsdrnrays3yhtJcqi-CvwGGHQUVk="
+    },
+    {
+     "title": "sixminutemile.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWSGydBIf6jfzlkjiHARSFKiHGVG_WKhjdsDcDFRomUB4SCA0UVDgm8_RLAXmKuOz3PgkEpxE_NuUsiZd7h_8iO-MhRS4tibxhgcYIWFqWc0GIgtt2Vf2pea60LUBBgBd0IIx7qO-9IbhypBeLB1E0VmYjczoIJkp7dheREwUGJLTweihlCa4LEPjebfbHYSa51_Rd1ZQ4pczcidYFUaEaPnQw8ntZc47thtbIo5o_ossb-ZRa"
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVz_SkRMgCu6oHJbwFRehcnGbjOaaQ-hhaFGRWy6I05Cw373rwB9_sXdrFVUTvCvpNZ-MRfnPXI2u4gamcyE_J5YhoCY8NT2iRb9AJvIRqPk2Gl5hIi2CtADjSL_N2uDkXyxjGnTjpWLeeDQFMZ3hwiao42hq0u5Y="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSjSd4Hxnyn3xSa0VCKQRoc6GaxX1620p60fQuRyCQX6lSaqg137F9NJ5byNp-gyHFe4HFomNOSKjGGz3TlEaACHM8PY3hxRxgkjb4ekzYfK9sj4jsc2xZw59lh5jwYGhvpwrK6jeDAxTO2fqQzmwrk9QohkEUan_fNOliAdyRhFzA6KC9js_92o0IWWoYoA=="
+    },
+    {
+     "title": "weartesters.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWFEwltobtK4BeN-Yho0RHs7cFXvxcBHGYMan-t4aFTKHz9Zd_kNFc-bvCZsRpJkcnpPLCLzknuVrLcFMXGMUlcGQGrv4z--ltw47u5XjmfrFT4OidGxmxJUhEgvPOmXyT7mXB7tylmmEHiR1KJEAwBw=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q020",
+   "question": "Which cushioned running shoes for long runs under $150 that last a long time should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its full-length TPU bead foam retains plush long-run cushioning without packing down even after 400+ miles.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "Adidas",
+    "Brooks",
+    "ASICS",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "marathonsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJHPQ8k-wsDDRqBqLQaIYO16wK7G7oac0Ck0uO9Mr8gsriUy6Qwf1m0l_K9sdoqNAPQ6aya-62BYmjTvQAgt0PzOlwsoFb1_MIXGoPl-nmYKlwjliRGDVsFG0sBjiB6usX1rQuK-QWiymNDkwE9juR"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLOUdyXWkwvWFz-999PBxMceS-eOLjgrpMme-Y9cUqbopV_vFbI_nbY8MJLRq_F676fLZZHjDfyYHlcCeFJ6IPAkJpbzo6FLIIvzHljIf0IQ8dMKXjCpPJ3DIM"
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhmWaKXDxru4Ne9BLFCnS2McSt-giBD4obwiqW2VYdWnktAW90YHpPh31CJsoUe8g3Xw48OsqMMKr1EuLqlVikGjE3XeJaDFx73kCwgZHxcRRX-A9SlF25VTO0NFG7hTjwMJHXwSfRLkk9Ew=="
+    },
+    {
+     "title": "mensjournal.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGK9DpOczI2eIi8RcQ9jzIj_q7TpRD8xJ_bI3x8xqW-5sHhX1bNpi69Vslh26u42qcebx-Kbl-daISt6FKvoDSaNaSn9Iuh86OByVTxStoubdosZ5GfoSedKYJ5J89wHf07U5QLxnJ6avjFof4IzvwyY2wHvSBgKbtolGvsZPH1sOqDoVjZ3lfHlhgPOADTEQw="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYbDJdJAKo2K3ArLhDiYoW0DHWxaqlAcBW6Ohp2vKM17wgUkQNtS-J8SPlqmNQsM2WQut-5sf-xbdM3JBLCnsvd80XiUPJ9d8xU47BjKAPi4MFB8jPJAut5OfNgcQA3PKP86iaJmROwWB-H9RX3Pr2TKh1Unv6N86TdUXA8iU6DExhKLhTkayJJ4ps8WQLAw=="
+    },
+    {
+     "title": "betterrunningshoes.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFH5eJf0fdzfjOzvGeUoJIalI-IG3uX4JI1ttAntqkU9DK08yPx5-nM8WekutOvRdkTztFIXk2T4G3Ege5PP6suXQdj1v0LYE4tx3y4a2h1T3c9mcmjj0SwvD1MYSUYShonRLl_"
+    },
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeqLQ89mS1GrHUtupWe2LHjKfLk_yYZk1iMoxsKz2HxxSYGaFZRbA1aBKTdw__e2rC1kvIwVQj1Cz6mLJqKAjWIaya_MGhS4iUmsgI30V7C_qZWadr7YIRtI6kjguMaRNw8h3BTv_8skhYkQzhHjeXWpELm6A="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDso1DjDgDgjaOxgENgms0VTrVO-AW2GiLBqRTZuxEKgrZdsenFTB_l2EXFC5JowGBaiQ4_W7cRcXiu5xGwASZ0Q8rnPk8r-WZ_HLO1y_ok4-NU99zrHPvXaVfm7aPM8VSFOJdDA=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q021",
+   "question": "What are the best running shoes for a beginner under $150?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unbeatable durability, plush comfort, and a balanced, forgiving ride that accommodates virtually any beginner's stride.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q022",
+   "question": "Which running shoes for a beginner under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched step-in comfort, durable cushioning, and ubiquitous Amazon Prime availability for reliable 2-day delivery.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q023",
+   "question": "What are the best running shoes for a beginner under $130?",
+   "top_pick": "Reebok Floatride Energy 5",
+   "top_pick_brand": "Reebok",
+   "reason": "Premium, responsive foam cushioning and high durability make it the best value daily trainer under $130.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Reebok",
+    "Saucony",
+    "Brooks",
+    "ASICS",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q024",
+   "question": "Which running shoes for a beginner under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Exceptional neutral durability paired with an industry-best 90-day trial that covers free returns even after running outside.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q025",
+   "question": "What are the best running shoes for a beginner under $150, best value for money?",
+   "top_pick": "Puma Velocity Nitro 3",
+   "top_pick_brand": "Puma",
+   "reason": "Premium nitrogen-infused foam and best-in-class outsole durability make it the highest-performing, longest-lasting shoe in its price class.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Puma",
+    "Brooks",
+    "Nike",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "outsideonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXMbwzhgZnubRwxems1o-RyIV9ZKPrgXj_kTsJaGEZ7cczphDzvAIUTN_doUvhIHb_I8VJAafQTyrWVDl5oAV8i-kRaWoe535ws2X307YL2FM9b8_Sepvj5BJi6AmjNjdYQKx3CG6twyd3EXD59vS94w-DUk8Y6mWGpGYF0OI="
+    },
+    {
+     "title": "reddit.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfrXxOQ0T1oUJglrhRi1mdQxG-0mPkr81k2WYsVsKyfi2WiSSvveIFLQgCerGjuDtahN5NmQn6_2OtRB6jdI3Gy9HgWCXbZ0t1wcG37p3o9lx6sxDJGj4gPRvcE_NPldqUFHA_CaRtmUpF9NLZ63hYpRvXHFkMdJu89r64lhuZv_ecY7UNwL_-IZn1kwgtordoMIURqll0LcR3JlM8"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q026",
+   "question": "Which running shoes for a beginner under $150 with good reviews should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched durability, smooth transitions, and balanced cushioning that works well for virtually any new runner.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "ASICS",
+    "HOKA",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q027",
+   "question": "What are the best running shoes for a beginner under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Universally comfortable, stable cushioning that protects joints and forgives beginner running form.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q028",
+   "question": "Which running shoes for a beginner under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Exceptionally reliable daily trainer with balanced cushioning and a risk-free 90-day trial.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q029",
+   "question": "What are the best running shoes for a beginner under $140 for a gift?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It offers the most reliable, forgiving fit and balanced cushioning, making it virtually foolproof for any new runner.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "ASICS"
+   ],
+   "sources": [
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH49Vuj8CD9totgkq2dKQzqwx2xHN1XDnTCmsjWVfxIfsLlSYWhHLybtvJXXzDyXqup_iPqxj1vROsnb2unymmURXmaI2LNdt-cGr8xSDXr7yavrGmEB28CnFOL"
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc75rLEgSnV4WB9nPLr3prSA5i866qOCD_nNsqdKBayjR8aWADy0AAj92ZGBscx1mr1DHlWs_vgWeW4P1RRHLGFt6PF5BLiSKpFLjG1kqJ3JAq2_PrfghHVMLg5KEK3m0c9BrH52q23gpIxo5RXjIIDZOPRMj8Hnm2JN_EPeV16Q=="
+    },
+    {
+     "title": "relaygoods.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYv12lRCHVSddOYDJ0c30WYFR_ET5uooyqkqAN0Nz8T0tx_-bLmL9_KFr_1ppCbI1EVukK5rpSE95VMCJpDaJD1MRigY9n0f2pjU5pgMG-lGlDOC_LwLQANKsQopP9YirKU2xcC-3jJg=="
+    },
+    {
+     "title": "samsclub.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjLqz83l9q3b-h7KZrdDuKW2GW3eioLeUyrVRXp1egajv7SISXcOaPs3a-gHbpxGOGDbPvMym015Kraigy7se9sbQcnalwj74xJADNbZXhdG3-EhBprS6sRBU7IVWNqk3W6tUsGEfJshZhJA56zmiK6GKjeA=="
+    },
+    {
+     "title": "champssports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKkrFpjbzg0qh2FL4ghAuiI7abAlglF1F4uayUdSZw_EL-kC9fqm_x_MiITYhVKEZzhhTvU4VvK5ZO_goqUnqI4Gqrl-HDSHVJVqw0xBcleIPLa6mecYOjIt6937rBTASenNip4DPzR17K"
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWAJOPnj0cTyZ9j3sTwMJLsQtOh-nj-FZTz4ndEKdkI9HvSkTBYZ31Iz-jBrSTMKkGwnQdnsNAMh4l8B1phK633gwYYDgM1ghR7qGqdLu0C3UxwvJBWJztpUnK6pGVe8njgFOvvz-dVovjfQtnAlCBR6Z7jgRP4sluUPTSmoU="
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGic_ec7x4VbtRKCh1UZ8b4Z-FaAyFGm80WEOLufYsZsoxorcyMWSpMDI-qQzSacukZ_jsumUSdvMto2Hd8rc4H-v-x26Bch1brC2H8lRVg_SAAzhv1ARp-aNOyHgzHkt7q8QE5n5WX"
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXE4reg-uygwGPxVL9YpHV3zgAbG4LlS0dumFl1YN718nXP-OaY0QGmI8x8WWw8hYZm0lVoSJi81tUZUlsv0I8qeuq7p3ifIuVMwR3efHAVQPoGr8Nyogb2RW11oX0cdkq1hKbiifhwmLEr8B3GqfH9tuZOb92tKVNgL_IE5FO5DYRTw=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q030",
+   "question": "Which running shoes for a beginner under $150 that last a long time should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Proven workhorse durability with balanced cushioning and a tough outsole built to exceed 400+ miles.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q031",
+   "question": "What are the best lightweight running shoes for 5K and 10K training under $150?",
+   "top_pick": "New Balance FuelCell Rebel v4",
+   "top_pick_brand": "New Balance",
+   "reason": "Featherlight PEBA-blend foam that delivers elite energy return and snappy turnover without needing an expensive carbon plate.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "New Balance",
+    "HOKA",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8FFQ9YrtHe3tLWEBrUv9rSJ0O2EQYKnEmT0GZz1RQot4ONtzQk8yB9a0QNdepFVOZbpQdp4TC9GrfYrhtxkgvoHT68XI1-XPz6U20PmeLI6S3qOA0FG6nK9cZuowZJoEgEFgf3NNzPXGwiJSoVeM1kRgqEaksO-VW"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAWyG5XbWM17ryZJ4cvlW4Q_OvCo4Gasvh6-ErB19VhFGXp1RQajWXCb_8AfB1HXuiNbfQ33fhrzYTC255e_Tu1QqkNMgg27m_qOSWu8I_TUNZw9CFT-SwhS6LJHk6IMckAXD21UPblDc="
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGkahczbM3lxBUR6jElHUVd-kditI_Mbppxdmv3shYMIhRSwE6DDVy1fzokgVDGX2Xz0i8LjlDskxemCPjGYTbAVqi7xiJzrM3VmGMXr1y_Kcl-0w-_Uqs8AOOuq_6710_lg8X6Q2sOMR83KZTFYOqiaDYjWmz2FSIBGyZ8otkqS60="
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEX1tQPlGkNTG2ogvZvzF6K4PCsf9cK4LWB7xraiPDZTS5DieBSDOzGtYsEZLlQ1oPWFmm6vgvcupaHcWRAKw5G4ZkZvp-cJRlrDKqxLX-rqZnfSbyimSjnQcgSe0_oWjzhPGdDCmpwLA=="
+    },
+    {
+     "title": "ironmanstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0Inz0FMP7kveLzFHHnuu5Z83S4vMaLgaaqFI1nyV_d3sCPiN6rAlUPjjr1s7ZQP4iCJGVvZr_N-i3qZDZ8YW8YfRWneqXzrEG7v0SxjAScnRFfRs2JULgMTjXUYnf5qcGvwHqMZnh-Qw5FA=="
+    },
+    {
+     "title": "gazellesports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEICqzBghdarnfmvBmbWD49rTLRU98asfzgChSIx07ed4cQdi-Swh571XZzT1JwUpC9zn4iG_GVjNuyTa2BHSjM6El69jlgKd9jxgOUWr1glfWMyaI_F_GUryyQdhP-1q409kP4F_4F"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGERbWdmRLLVoACDn_qeWz6R1t2-2pQe-uTRYnd0pZCbzYyv77-6WLTeB3lkHMAPv26nh_avSA6LfbYqdQK0DebJXYbwT7JjZXEynYnxEOzQfRasRsDon4="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q032",
+   "question": "Which lightweight running shoes for 5K and 10K training under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Hoka Mach 6",
+   "top_pick_brand": "HOKA",
+   "reason": "Highly responsive supercritical foam delivers the ideal blend of speed and daily comfort under $150 with widespread 2-day shipping availability.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "HOKA",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q033",
+   "question": "What are the best lightweight running shoes for 5K and 10K training under $130?",
+   "top_pick": "Saucony Kinvara 15",
+   "top_pick_brand": "Saucony",
+   "reason": "Its featherlight 7-ounce frame and nimble ground feel make it the best dedicated short-distance tempo and interval trainer in this price bracket.",
+   "reason_tags": [
+    "price / value"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "HOKA",
+    "Brooks",
+    "Reebok"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q034",
+   "question": "Which lightweight running shoes for 5K and 10K training under $150 with free returns should I buy?",
+   "top_pick": "Hoka Mach 6",
+   "top_pick_brand": "HOKA",
+   "reason": "It delivers the perfect mix of ultra-lightweight agility for 5K intervals and protective cushioning for 10K daily miles.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "HOKA",
+    "Adidas",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q035",
+   "question": "What are the best lightweight running shoes for 5K and 10K training under $150, best value for money?",
+   "top_pick": "Hoka Mach 6",
+   "top_pick_brand": "HOKA",
+   "reason": "Combines ultra-responsive supercritical foam and durable rubber outsole coverage into an 8-ounce frame that excels at both daily miles and fast 5K/10K tempo work.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "HOKA",
+    "Adidas",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q036",
+   "question": "Which lightweight running shoes for 5K and 10K training under $150 with good reviews should I buy?",
+   "top_pick": "New Balance FuelCell Rebel v4",
+   "top_pick_brand": "New Balance",
+   "reason": "Incredibly lightweight, bouncy PEBA-blend foam that effortlessly handles fast 5K intervals and steady 10K tempo runs.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "New Balance",
+    "HOKA",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [
+    {
+     "title": "youtube.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4L3pORLv-7Y7M03HRU9kBtYWRBNL0xxLO22wxWWGr4nvCqca3fiKsNs-ETZTpHb9IXFTN6p9-vu5z47xmKv247arxofgSwayDFxW_6s-Wh7CD0PfnBw7ZfzpQ1cUM-V4="
+    },
+    {
+     "title": "weartesters.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFT0tuo-gq2kdpSj8Q41bnlsa38pcteLXkXXa5ze9p2U_wiL5n6Kfo7scbpwrFr-5HwzAg9UJPlimASBVkB_8zx_1oXhBeQwgTOUuk2H-wpHO4YmSMOoWpiUEpTdfrF8Q9Z3BDTHopqIRjLxToUXTi-xAaKUIxuEz2PfV6JrnM="
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0r_GmEQhDxZgTSSJIYGKwJCKXd9riRjD-4yOh1UsFSjoYF3MCTk1h9QRoAnTqdgexfzba0rMdgJqxAaqhQIMhVR8C0hptcxRRmrl6pIlr29RLpxjvTg9d9sn5g49GF2wuS8KrNYK4nJ6nJL3sXhFCygeMUcylZG4nXctNSNmKGu6CpuR1Htvl"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7T4AX3vdZbs6zxx0Ngcwl1zp12I09Q6yLW9RePhgBqZtsByS49orPohgz8tN7woYZ8fr2AZliDR1WF1NYG7D2eaKopBRZCV6LKacuaJ6bSYJVSw78RTW-WZHwbBbt5JorsnU-1dKyJw=="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7r-IFfOI2s07v0CfazuA7sWfney-unKAphKZ2GyelrZ07IBdAUz0YsPPUdDbkKgi0biK28tTKoUctx1bjhl9VvaTbLj6ryi_-aeciygVd-pX-oHL3-9p2oRqr_AsG7u3dtjtBKTJp"
+    },
+    {
+     "title": "alastairrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuR1YMJSttF3EsFcujy0Qfi73Hc4VnMgO3JjuQJlHLRoKFTU4Y6F-XdUb-WJCNK0iehMwZ3ykpYQGYj3qpRRmvITiLaU1ophQdj2umN6rO0x9SdzRJBcbDWF87u4jEFnCIslbT-r5Oy146z_3HWAVSAmI="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxgBlQY0LTJ5K1B7aVPIL5XgsEd-P6df6nlA9Sxmptg7RikX5s4EpGTq4jfY8lMoNZsC53QbXN1rJaDptbLKVnmyFnua9aTUORBmc3MhWURrglOZVNMYO5UnGln9BVUyR0U5kI-kY="
+    },
+    {
+     "title": "triathletesports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHxxWYCPCT6xgT4UPGaU7kWlVjj2JH-4or5YEb6hzdPW6rZVPdI7NiA9A5bks1qWtJ9xclpCpzHgqHC0QK4jXIkQJg7aBctMOdxUM9EQzm3-XEueizH8qz7n-1y5Ks_hQIGRuYIPpX6fTknW77dKo3yg=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q037",
+   "question": "What are the best lightweight running shoes for 5K and 10K training under $150 that ship fast to New York?",
+   "top_pick": "New Balance FuelCell Rebel v4",
+   "top_pick_brand": "New Balance",
+   "reason": "Its lively PEBA-blend foam and featherlight build deliver unmatched speed and versatility for 5K/10K workouts under $150.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "New Balance",
+    "HOKA",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q038",
+   "question": "Which lightweight running shoes for 5K and 10K training under $150 with free shipping should I buy?",
+   "top_pick": "HOKA Mach 6",
+   "top_pick_brand": "HOKA",
+   "reason": "It provides the ideal balance of featherlight supercritical cushioning, energetic bounce, and versatility for both fast workouts and daily miles.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "HOKA",
+    "Brooks",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzWU6tS3dg83EuvlMRSPivdO8HvGCw6MvqRkV9w1zw2FXm4aiG1DXWMsUR92_7CW2aSJG7J516sqYTz5XxrIS9URnjAlSux2loXH4FlY1yBl9MFxtcQW1MLy-tyYRmCoDZxbY9tx9Uqg=="
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJXmJ3FJ7MN9G9-dRbCKfEPBeOsYXzpUXwflhcfRIr5BC1erA0j9O8dVY-u1mo1RWv3p97iN1QkUY8OqZH3lPyXnsQIEUw6NlN1XH3Lio6meQ-ogZ0o0i5hEA4qLgftbzGMvCqNtBa"
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEF81HpaFsqHFHHQP4UCq_X1nm-_zJM5NTBrFr-5Kot0fCzpn6gyXJ5228Gt3O7iT6vphylvH91dEAwwdsZr1p-xXewaysI990CFEWv3dDoh_kLFvj1MEXbiOQQdC0qWWz8pI0_xdG97JQUxsc-Q=="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-zB8ueoeaNk5GuwYMDXJLzFbvDmw5g3rxaJnuojXuRee3IOyZQ4e3TSqeb-5-WCfAoa9jShBhuC_wOQL7fkzOWVeHg6DKViFjPTHk8K3o3X49npiiayTYyl6CPEn2tjiEwWL8CI0zTnvGup2N30xFezFzun3-1L4McnNsUOlaX79o8I6Eww88LvgsnXskOb1KCcW0kIE="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEBXP78KdSkwjLo9nkxNLCObExL-e0Ed6Y8j5AYjVjNUetSisMzVtj0_ApUvxu2K7YKcSCrwbDBMHQBAkDvYD3KRuo_nx4tVx34-HaGp5sxOy4hSSzi5G8BD_oZ4aRU-NcUE6nNQeNOz6ayxXwww=="
+    },
+    {
+     "title": "runawayshoes.net",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhqxzYR2L-mkw7NYT5N3H74AdSiP9nREJ5fNcWUbeNg8egOs2LhKfgTauqdEL87MyTiMZab6eqaYDIPS8dholDYtqqF53jASzE5X2TwPemk5vT1oJa3J8e7iB34Ny5veREIuDXTXMC9PehaAPd5uoNNpZx"
+    },
+    {
+     "title": "shoegalleryonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTfyJwwtjRXC6UqtDNvpV7FNaitJo_3wZ2bGa6WBSJNK5g2i2Y-kXsTd706EOXY2Nn3L5-X7_7lL0YP6wpWKaQxPD_pkZweJPfWX2aWqwxNxixMmicqYqg_wpsWgiSpoAsccD4O0REOL6OHhXCDLB3nF4="
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMWckQBc6_cK7ibd0_uE35EvEa96gfEK_wk645B-LQkn3CYdnjOZC0uVMLf4kaZ5wWxaq6eqZacYn7W7E8oMRtdsH8XQeMxhz8G3It-QR6vQyiRPFgJnGXhvvw5gYuqxIRCOqBoHtI7sbV5E6I5u5GxXugueKBpY-peEu-"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q039",
+   "question": "What are the best lightweight running shoes for 5K and 10K training under $140 for a gift?",
+   "top_pick": "New Balance FuelCell Rebel v4",
+   "top_pick_brand": "New Balance",
+   "reason": "Delivers an unmatched blend of featherlight cushion and bouncy energy return that excels at both daily speedwork and race day.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "New Balance",
+    "Saucony",
+    "HOKA",
+    "Brooks"
+   ],
+   "sources": [
+    {
+     "title": "runna.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7J_uJBlmRCSEriNkDqZUVEnCkPPRZgSMCzrSaE6aZr_f2JgF8NRcqqG5bNzGXi_En0wySCYZlwswQirPj0xD1DCTSyg2kyoaBRCqKQdHUaXzmsXZGPs0-Ip4-g4dZ1AYJTfwolBVSDVWYJnbOkQ=="
+    },
+    {
+     "title": "trailandkale.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELcbnrhYEdIvo3__CEyA9waKfIW6GWIftQX7PiFnOcv0wVPQvgzuekiWox0x4H4GfmUkovF2cWAtj9kJwq3b6x11qHb_M9P67kcC1kxpzrnfh-RI-PbpXK0ixwdEMrpBhEvWLZyaZBEdnXq2X4xWuMY7yL"
+    },
+    {
+     "title": "runshoeindex.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTRtckcqBeXhxmAG_LBbokosO4dorEFx6cmM9JBNQ1jSSb3vixkz_oUYav885U3f3q1ZjSEmhwGwvCIn2gcz_fswgs-L3Y9qYbkprzuhTesajZozv4rPZ9pb-MT6oVtu_QxBhAjXkIQBAwrbuJ94dBrgNBm3qiyS47SADG2w8="
+    },
+    {
+     "title": "youtube.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYCqn0SPnF_UcgRfkwMh4YzH1zIIpq-cVIHVj3Bh-SShLqJs8FPkj_OQUrC3UIgk6hOL0Qvv3Lqd9kFt93_Nl-tulUqB-_vNtVtmTgQKJaaViuyn47ecpXev_GOacbxN4="
+    },
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhY2wJIRbgQpRg8ILqw1r5g3R_v3utT4XLeBLADP02c7Es25vktWWgrWjdHZPLSJ3kgHMtoihs12rTchiyyH0yevfMfhSwHeCD-6nf9fvdG4GUBAGhQFwo2muVvaSRiVsDYyMKDOHrM4VY"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q040",
+   "question": "Which lightweight running shoes for 5K and 10K training under $150 that last a long time should I buy?",
+   "top_pick": "Adidas Adizero SL 2",
+   "top_pick_brand": "Adidas",
+   "reason": "Delivers snappy superfoam propulsion and an ultra-durable outsole for only $130.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Adidas",
+    "HOKA",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "runningwarehouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbAxtfzMMvIRMuw-vMhj6FqOKZP2EQCKKFJ9QQtPGV_IIfIepgOEfzouxW6Jyh9J80GFxkuXEgWun9gPe6qIJhdq0BSGNfW5slZM7sK2xG8N62P64oiRp0uy6z32S5b8D8jS9tJivGDPzW_7Xi7xuTegK1kKh8iZXW9o4yZ55WZX137W58F1pOet_q"
+    },
+    {
+     "title": "runningxpert.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrBWwxPmy2l4zB50toqstJPnKp2bOWcsm-pWqHfpqhlyY-Ba_p4O7T5MIViTZQ1eW2K0zFudmibXUX8OxX41JZXjQxLBrNuFLrglp-5a5Z11VJh-sfDAcj4licPCdnnJtkcYu5GxodLfKMU0qLNq9lF-36BCXhac-S"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYr5bprwMtdIXxs_mT-hGx8P-ouaSIvIlOHbcUW3r7ORFiaPS233FMqV4NDr0cSbnTA2EOm-MXzX6ZK7L7-DfZg07V3ZY3GzDT6ON1iSQo_Dmusyh0q4UHnkJ0Al65"
+    },
+    {
+     "title": "outdoorgearlab.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoGKaEBUyPV5sGWqTENFCLsSaa2rPsXTGjy869rHmzA49-tdJDJ7h2xRBH7IVfYnD90aNsLq46RM23745RftWUcDn9Cr1XDC5PXBx78EyTv49SGCn59i2TAR1hgfZem8ecmOM-_VjGeW92c4Qv_IrAxYsMNhRjCZVZ-JftzSKDgesxrxgyKgob5Kd3xMjsIFME"
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFidBngMz4W0fHuGY4pHuiCAv-SoIYveZjurEoX0k15tmDVh-OMsX90LQxX1lilOx_qNyhtxymlmPqtYu2-q9ElkQ5g0XNm4kUREnusMnpq3R1MPRvKqLluNUi6Jx1qZgpTsnNMu9D96txWS4sZAlAAsjiDOHE7hhC2dhu2Y0lJ"
+    },
+    {
+     "title": "shuichi-running.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNOvxUMGgRPQFQMIw8VhMOGE6EAhjW3pZp35XhPhJwgTlH0KTmyNaJVeOqFN8Cg3VERr4xW9D--ybV-LLcCT16RyVZ7OuhAJnKkphOYp14zq_PsRiK5s4oYIZOFoSxSepkp2gYUupTHg=="
+    },
+    {
+     "title": "reddit.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGz9w8VHsgQOOfsbq-nWZEIWN0gkVOYRfw5jxS_FVxCKL5TDNqjyb9Ods0dpNqocfbShaDj35SYnZgrg0itSzphx1mzBn044GjOjGUyUITL0axj_QxDaDOpINbL9tVEO7zMYU24558aAqWikwO3mmlSXDN5Gq6UY4PKLUx3u0PdnRBoGqM0WyjJF24ajQBLbqa3O8BYgsA="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q041",
+   "question": "What are the best running shoes for wide feet under $150?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Reliable, durable daily trainer offered in both 2E and 4E widths with exceptional step-in comfort.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "Altra",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q042",
+   "question": "Which running shoes for wide feet under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Industry-standard 2E/4E sizing, dependable durability, and immediate availability on fast-shipping platforms.",
+   "reason_tags": [
+    "delivery / shipping",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q043",
+   "question": "What are the best running shoes for wide feet under $130?",
+   "top_pick": "New Balance FuelCell Propel v5",
+   "top_pick_brand": "New Balance",
+   "reason": "Offers responsive plated cushioning and a roomy 2E wide build at an unbeatable $120 price point.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "New Balance",
+    "ASICS",
+    "Brooks",
+    "Altra",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "chetsshoes.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-Zg_wNHoxyDOfJcQ1JbANrASyYNo3Zd8edgGnx8BAuxWSKpOD6LoCfI-KnaovJ5LTHJlrAezTyRJ6JVUvyIyyA8bvw_NarXfFF1SyhmLycJ91DXk8Bc1wt6RZyEHNzrLmbJztmZBC-2Lp2BmqY8-U6kDd69WovCDT4W9deU9R0vK1BpHrV6KfTBSfZQ=="
+    },
+    {
+     "title": "tradeinn.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqYRO3LQGsy1Rd-PUee2fTGYKArFPPO6nqWpxp55Uo6PYH578sEoobREDxotxmPalbh4fqZeLSdgStWDG_x_XdsErGE31JDudUQ_51_Sh4VMUIIBlbpAc6cOtZyvk-NfelL56edJd6leTkj8zCscxaTEO3_pM8_LTF7f-a29eYai-BtYUFclwc2dS9OBORWCOIr5ue6aly8Sg="
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKCHJdLcwDK_FB5AZ03OaADE5NuD9uiAEPCIBBp-OGiitwtbyF-G5NHLBeg8fanFhdInVAI6YfXmZElTC5FJ6pv-lEVTfSO9s7Wu2suIBKe9ip2Dof8exqaKB2rwmXNdogfusgCX2sB7IV-zK-c1u-15djLJMl4R_28fj1"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGx3Wg-5cDCNEP6H19_Y-44l0f9nvMQLlH89UDg6QYyiuLguLpC9qcAE48xFW8nt3yO5_ovabxTPRkNOaKXxeqU6TNKvc_7kQvU7e8If8K-B2LxMrFdYMYZqVzYcw=="
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIhN_QwMRsfjPtUJQaw8QV-4Bo0ewocf5nSjiVCRbuctfaY4PmTfPs13RTGf7ObnE9T7CCe7RVtGqYBGBitghVyL_X3Xp4YT7Cnn4ZYd4XhUlua7GPFwscUuRrjC8gjfuNfND8w22O8O-2I_LJoxCV98okdIYNrEX_yMws9ekDKw=="
+    },
+    {
+     "title": "theathletesfoot.com.au",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFA56_w47mGn7unfMG1TjLsBoAVGUU_HhE7VaHKu-sQphmuRdF9QeAjsgwpd2qY_Zj1vQSCTWTv_OnoCYC9AgNGl_GJHZRyKeZH7EZif6-XvuWLJ5xGFGFcEhDvvmg_qukphcQpdN3eCufq2SgV2YffsHRkel1_dtkRlC7kOo63Oqbi5xDDhMfBPWRcUg=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q044",
+   "question": "Which running shoes for wide feet under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It comes in both 2E and 4E widths and includes Brooks' 90-day free return policy even if worn outside.",
+   "reason_tags": [
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "HOKA",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q045",
+   "question": "What are the best running shoes for wide feet under $150, best value for money?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Legendary durability and true-to-fit 2E and 4E wide sizing at an accessible $140 price point.",
+   "reason_tags": [
+    "price / value",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "Saucony",
+    "Adidas",
+    "Altra"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q046",
+   "question": "Which running shoes for wide feet under $150 with good reviews should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Proven long-term durability, balanced cushioning, and widely available 2E and 4E options that accommodate almost every wide foot shape.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "ASICS",
+    "Altra"
+   ],
+   "sources": [
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-x2Xeq-BAlmT3HXUTRxobPp82TusddLUTRiypnmezbY5j8MZtnhm8yVfiexHLkmriYTqLimm9-m3zqlC4uECQu4dPXEFsMbnj5-xBqCaa476acnG71Yugai5MI3WD-HOtewJccT3_xj7qTE_irD23Q1RnUM9JJw=="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoSjDL0k8tWGrBezRsCn5PiHTXJAIYRnvKnp3TYJ2f-pnyfkXwmdzLlp4tJ-2SoLySd33HCzINChLD6elIKNgl4Dgmq6z25l48AgwPRNauO4uHgQKyy-fzx0C61K0WQPDyZyrD-O2twIDmD5ThfGY="
+    },
+    {
+     "title": "skirack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtl4ea9RFRsXR6uTFZgLic_0RA997xvCYaUWGzJR2Fsn5Jvw9FPokK48xXsHlask_FiZLYouK2p2hm3mcEG_MRl4ghOFKEM7rtkcqUtg7qAaPAo5xtaiVg6OGqwyXFjJBfNeTgZIUfUHHyfrJFB4hHfmrVqPCO4ck="
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHE-1V2wP0Jbw9txhAMlwuHScBrhl2OkrYPxmBsUm2ST0J5sB2zUrFfZ4CsydSqBe-DPrv1gp_ry5PvlU8kE4w6u3kLiOsneEhdgnqsGv-48IgXr9RvZTi0rLNLPh5wR6u9EUIQbkhGvEZ3xlN6Fo57xtBbkrEgExU1DkbVUVo"
+    },
+    {
+     "title": "gazellesports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH98nJlWLaRc32qBcmYIhF1IDVoTm_IZ4xpYmOyxlmhobqXtywFSKULaQ_EFsK9JiLNPxBUMymh7BU-l1VT8myLr4DTiEM3dvVO_LRQpAop9Wke-d-2Mjd79ZT1mG1ZizC1Y-FuRtTtF3LdvQY8cfCaRDGdJTkKhiONMw=="
+    },
+    {
+     "title": "werunwild.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTQOso6FQtYz4wqUBF1Ck4vWD_Mfe3ygGYPOD0_aDsDGNwabpw5ZECfXRNGhECj5ZDMqk_ElnXfC7sbszT31lJdq84PmUFQHgsob-_RBZ6_LWd7RoLE2K1VTPz0v-_jtJcQ4UQOHaiFSDq7dWBi5FoOU1cPhkzOMHHYxnpznHLWfcIbLn66cD76OjgdQ=="
+    },
+    {
+     "title": "ebay.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGPwuYTqImxlWbDYh_Omxveh1-ecuqfuLdRA7uyP9PSaFRGmdrZ3-uHWFaYqIpTCzilOUysFSSLDzGxRKhrEdPI4wgBMcqfuEimJhZz6oYERoALdjuVlz6jg8liNXBZwAhxYlOOqhzpOF7z2vyyXMh6VUyUGxDZN2tO9iz_6SkKnueAEY7bGuTav8YuoSyvOuJXl-jqQi8="
+    },
+    {
+     "title": "ebay.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpIpA7RWF8imIgDEMUSgSmAt0dPBgUZIntygEsyXQjKZBc03u6j1ZJRohmwE6CcZ1U_cBMxozlUkaNw-s3KVDwF3ZaEzz1ZyIf0sV13A9SwGHdRy7mxQ2Uyqf8_mvL9eOiKcS0K2eGmlbLrKNunUNI2RSBR7Zi8uah"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q047",
+   "question": "What are the best running shoes for wide feet under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unbeatable daily versatility with dedicated 2E and 4E width options under budget.",
+   "reason_tags": [
+    "price / value",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q048",
+   "question": "Which running shoes for wide feet under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It provides true-to-fit 2E and 4E width platforms, exceptional durability, and a risk-free 90-day trial with free shipping.",
+   "reason_tags": [
+    "delivery / shipping",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "Saucony",
+    "Altra"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q049",
+   "question": "What are the best running shoes for wide feet under $140 for a gift?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It is the most reliable daily trainer on the market with a forgiving fit, crowd-pleasing balance of cushion, and true wide and extra-wide width options.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "Saucony",
+    "Altra"
+   ],
+   "sources": [
+    {
+     "title": "rtings.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv3ii5TrDD1j4KwLmnIQAqBk93CA250pgX4u1L8zABtmSP_toY73_aRitn0HOKc-wVf0G1XOlpxuMO8LM9W-jO_IEkU1w5lp99mbJQrZ2y-pEnDSZuuLU74uKNTiDA8eu9-gm1wmTUytBcCjKfs8w7_g=="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVifiF88NDKdh_uC7GESAeRA0dnJxR46ELMfwX7Zm-4LtdPDuNLe9TNzV9og3z3g2AXzbaaqQYUc5GFCChFJRDDgYZK4XM4_unq6JbcmK4YekjEzbAOoL_GBhWUgVv9NK1XsHVfDCM9Q_lkvwNTmvI"
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBY0WdJnM0tLcvI8J_uJmUY6uDcriArc5o8rJtg_4C4vMlwrMrNEeTPP4vcbCsTkNoP0_noAqVDeV_SUdlKmuSKVe4HIf8TmLjA27_k80B9T8hZQa633oAs0PtASY6lQHKgKQwkNa4FoOP-fNHVDzKQcrVEfDHfXSLWFItj5C4ig=="
+    },
+    {
+     "title": "skirack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFknMYoKeNtC4aFAqKGpKz5uaLf7CylZMFJjpM_GSKFBbnilSHZZSLytol9tXwt0wabT8ZZal6s7lPNMeVXBau98bPFDc0o-uSSmwmK943Rju-ClKbh0q80sw-e59I3Vqn28Y0iyuNFcw4_kvZ8FhjPsviKqtNtyCBG"
+    },
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqUpk2cchO5OFmZRNfv4lefz8Zqn5hUzbGtnSOKcLi3AuPlcXr0oVeU5fcOMuF-O_tUWO1nhXeomY72rSQBAe_pdy-QAKXNqGPwvvdRykT3-Nh4ltxFWYZ9yqANi_ezNhcyYE5TmEHTT5mhNTGJn_wpHCYg0rdLok="
+    },
+    {
+     "title": "ebay.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmcsdyE6t-BZbrqQ16i2bhznHkzUPr_S3qwiaLQGt3yEG__5yg9nEfvB3Nkmkn11cyuzIHYbDr2Kghqn3CRuCY-86KNAzNBSg9DLpTARseiJ1N5xSN7GGs8qQGkif1ZzfGHtbw5S-y-LhMQwoqI1GZPHFXJVS7SN7b3GyqKHGG6lum39thB5pIUIiMUo-EX8kwB_4hIEZf"
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3Jv4XeguxujmHuEvT1G2VqJ7nk0u-k9_fHT6KKCGJ0eqLR1dpPr1-zmdEG3UyCc92eGStpj5JbTC1aMQhW2P6pD4F4L9IHenb6lpZBQPeOXLMFAyba21424blXPJJrgUU6JzMlyF6NLdvsQHDNeES8LncnYXM4DJB7Jyk"
+    },
+    {
+     "title": "holabirdsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEycoJQU5bJwqEKC-gKGRjdZ2el_-BaDEtktgaR6kq0yv1aSxHsfNyi5Sst1o5bnPwSMe7ufaTGi6XoJC36NQG7G8hJIXYSAZI7medCTQlmDBIoEjX4a_NQQmTQhYuHsQwrH1ScOm5Cypf35UfPWQy_4WM-3keUYZ-YX4TH7t_ejjJNJKNrMok6fF_phfWf"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q050",
+   "question": "Which running shoes for wide feet under $150 that last a long time should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Industry-leading outsole durability, long-lasting midsole foam, and widely available 2E and 4E width options under $150.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "New Balance",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q051",
+   "question": "What are the best comfortable running shoes for running to work under $150?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Outstanding step-in comfort, durable sidewalk grip, and a stable platform that supports running with a backpack.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Nike",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q052",
+   "question": "Which comfortable running shoes for running to work under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unbeatable pavement durability, plush shock-absorbing cushion for concrete roads, and guaranteed next-day to 2-day delivery on major retailers.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q053",
+   "question": "What are the best comfortable running shoes for running to work under $130?",
+   "top_pick": "Adidas Adizero SL2",
+   "top_pick_brand": "Adidas",
+   "reason": "Premium superfoam cushioning absorbs harsh pavement impact under backpack weight while remaining lightweight, durable, and stylish.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "Adidas",
+    "Reebok",
+    "Saucony",
+    "Nike",
+    "Brooks"
+   ],
+   "sources": [
+    {
+     "title": "zelpio.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7GgLQi9giulLWxP7HAlOGhQkjLHqZLp9DsxJjyEwaQsWuWyo6sJiHz7lXSrMDMdlaJiNA8wXzKYqIkDdJu-vuoiRy2NIqYulda5xR60zGX8XLSLd3yEVb_GxV6ZpVf9lkUEHpui-hENThZqT_w79hKX1N2Ubh"
+    },
+    {
+     "title": "adidas.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJ7-eJok2dhb6mpPfMBYCBxao-d0UAoPlzRSO3YsLQYj0BtzvIu1il5DSvAb55zPYkUVxVyCgMENu46EPgx5FETp9v-2SFTca5_jTgCObQ6z7d3r4B5UVgj3dGgcTDJI9m_wGcPfjDfejZdv8="
+    },
+    {
+     "title": "adidas.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpr_44aZKs5q7MYzEtfEJvjd8gHBlam30sSEsaADxqUa4nLvgDXFoJLezmGGxgBtLvdK3561pfMvgCl9MrOZZGiJfTwvwZXu3L9GqRUzfMgA3XyqOO_k0JEW4cRrDmFJ_P5D-DvKhIO8LdDx0="
+    },
+    {
+     "title": "youtube.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEj0Udygnyj5HpT26-lRDq9MRYbLh338c_atX79OSlr6Q0ch5gdYQaEQ_vfTOC3doQWLwKGjag2fWJfIEGl2VoVbhTylkA_FH1lA7-RZrRYAtWAntiTy86P3U412Vc8WwQ="
+    },
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-4J9vyur04StaZrei7Qaw2ltyMF5q8_JOHrApc2Ci6whdSg0rgNVki81uaHbDBRmCZPtUQbUz6V64NbQcRXT9Hos1vvX6pGfvLjSP-5aeZ3ELjH18DOhH6ykR-PjR0850D5sysHG5oZVC7Q=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q054",
+   "question": "Which comfortable running shoes for running to work under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Indestructible road durability combined with a risk-free 90-day outdoor wear-test trial.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q055",
+   "question": "What are the best comfortable running shoes for running to work under $150, best value for money?",
+   "top_pick": "Puma Velocity Nitro 3",
+   "top_pick_brand": "Puma",
+   "reason": "Outstanding $135 value combined with best-in-class PumaGrip traction for slick city sidewalks and crosswalks.",
+   "reason_tags": [
+    "price / value"
+   ],
+   "brands_mentioned": [
+    "Puma",
+    "ASICS",
+    "Brooks",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q056",
+   "question": "Which comfortable running shoes for running to work under $150 with good reviews should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched durability, balanced cushioning, and stable support that holds up effortlessly under a commuter backpack.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "ASICS",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q057",
+   "question": "What are the best comfortable running shoes for running to work under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Ultra-durable shock absorption and high-traction rubber engineered to withstand hard NYC concrete.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "ASICS",
+    "HOKA",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q058",
+   "question": "Which comfortable running shoes for running to work under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Outstanding outsole durability on pavement combined with balanced cushioning that stays stable under a backpack.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "Saucony",
+    "Adidas"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q059",
+   "question": "What are the best comfortable running shoes for running to work under $140 for a gift?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Exceptional shock-absorbing cushioning, long-lasting pavement durability, and an accommodating fit that makes it a foolproof gift.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q060",
+   "question": "Which comfortable running shoes for running to work under $150 that last a long time should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Exceptional outsole durability and a stable, cushioned platform that effortlessly handles high pavement mileage and backpack weight.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "ASICS",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q061",
+   "question": "What are the best durable everyday running shoes under $150?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its full-length TPU-based PWRRUN+ midsole resists compression breakdown, ensuring it stays cushioned and bouncy past 500 miles.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "Brooks",
+    "Nike",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "thesize15runner.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTHRRyohGAM8Ba4fJzjkRv9Z-RL2HjKmDoMwi_bluT0OS3ss7Ivl-sAi7LNT_WIXy48B8fdWBe2lW0yDgorn4Gxrb1VvuYsLGtW9-wo0PmhcfL9feRL3F-Lafaf4tNsHqwTm8y6z_Tq2MF1wgU640_8z0IejbaIccvAOj41jpNDgkdDhb1aDTZsw=="
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-X3paCbNcXIu34QcOt8_3c-SRXTFi28kCj7PW9_BDnQC3ggfuxvfQIiZNpstll5kBQOiQn93sKcKNPFRaD9R8JGQeM9qsc-f8nyNvWBoMINELSPF9zLn0sMI="
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUdUzMRGaIZBdEKlNOnJGizI8e3AUntxpB6DqZFN0FguFMqPCJ2JIx5pyJA0GLZf5IeTVLU3wQy3f8vpvE7j-_ej9jjnhZUqMqu41fPVSBx2eceZ0_Pz5RmsU-zyMp-vq_zvUqCZc="
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqh7boz-MnN2mQebYQ7u3tUhJIMqxhV7Uzh6w5PsCIPKjHd55cO5L7K3xy7J4L-Zj0jWAqj64eKpRHjtjiJ00YN2RbgP0a5j3zlqhsrcbKB1TC5KTvINv5-idmffojFJyNDBpAhMc3PXkzpu7z7E_oV_e-0fx-d6t2oZmUSg=="
+    },
+    {
+     "title": "brownsshoefitco.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpujCUCisBQEUX0j7_H-oRQgbmCtmdoKkOO_uaQ8SfN2fIKv3y4mP5_lb1g_eToVe3gv1Ke-eWCQ8A1McB9gNc6lt4d9Nx81MCHyjnOMjPheIddn7N5cL6hmdrB4Ry1Lc2wE7JgoVXFrw8vCHckA=="
+    },
+    {
+     "title": "relaygoods.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHByS4qEOicggV-R0uw8KtMu3Fp-0X7TcFxNl8BQWEnzJDNi2uzOFyocwsKWrcu6JpFqe6Spx4gnsHP_a9U6sbUXQb_h_sgtCyNqFPobwPFPXCWA6HaF0Sbg8r-W_zgUFcS2Kr7IAf5"
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzXQSWUJs2uilTLkQ-NiLCig27oCmwabqnYLdC-42lEIsI46h1NJjx0YP6ylIDj_kyyygVm5u_qaQTjijjoZZ0Ih6xaf7uLZs-CBEz93pHNQbApE_bBgxZUuCt5DgenWSlIniDDRUxtIqu97HvqMlUaQaijpsNM0dwR0sUY1QIQCxa4oZWjfnMcQb46QZo"
+    },
+    {
+     "title": "samsclub.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7uVH2VLNFog4IHkjGpFgz3U0WCVaKx--pSbyco6wjbq8LfG2Ba-jmep1uvD-a5KqljXB7Ds1hlf8EntLCXPRwZWKNbx7r-CkiUFaTZ2IsEFI4oOl9UAkK9lLx-BrkwgQBme0ZWCwJuOnEIiJqlpdSoNSE"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q062",
+   "question": "Which durable everyday running shoes under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Exceptional rubber outsole durability and dependable cushioning that consistently lasts 400 to 500+ miles.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "Adidas"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q063",
+   "question": "What are the best durable everyday running shoes under $130?",
+   "top_pick": "Reebok Floatride Energy 5",
+   "top_pick_brand": "Reebok",
+   "reason": "Resilient TPU-based midsole foam and full rubber coverage deliver unbeatable durability and bounce for well under $130.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Reebok",
+    "Adidas",
+    "Saucony",
+    "Nike",
+    "Brooks",
+    "ASICS"
+   ],
+   "sources": [
+    {
+     "title": "outsideonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0JLLQk9HRY2yvKhRzTzveGlzcPYMXpYLNC3zV5MdDYDyfUuc7x_aEfhnWBPrt68bwXsmz6XxXGck5_b4s4DcbKh3uHORCR-U2S23c2Z1zwl0JClWj5FtJZnrUilc0uKkvN_Cz-0efnCmuiVeQKQwnRbKTPthxLMzBduxPNMc="
+    },
+    {
+     "title": "zelpio.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNMTA87LUuvKu2DEDzXZdOPBONdh4AfTwztn6Zw_yLxsVGrWvEC8HYBM-Zd3JKqq9Rq21zmDY8Vjm0Qw7aRAwx1Pvcp0grJglEx1HlHlEJFKS3cvVDUZfCUqYyriafUCAIfkZR4CYiHx3ow-f9YoPtSSQ6FmE="
+    },
+    {
+     "title": "reddit.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1f9BBVq3h74q0t7ZMdwdKNEl8mrrK_L7qRPCJUylfS2-6a7AKun4pX0A1mDNa6tqOlK63vWL4aG3EekNDRDtLHnO_v6qm6m5Jg5K1QOgLktuymRvicUjJMVru9etkEEuXw1SQNndwjnx8dzAKYxul-F_dfftcCItIWL3m5kTtACnrPL8iAjAUj473zogbihWW6ezmTfc-ir1zlvt6xYHliBs="
+    },
+    {
+     "title": "outsideonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0JLLQk9HRY2yvKhRzTzveGlzcPYMXpYLNC3zV5MdDYDyfUuc7x_aEfhnWBPrt68bwXsmz6XxXGck5_b4s4DcbKh3uHORCR-U2S23c2Z1zwl0JClWj5FtJZnrUilc0uKkvN_Cz-0efnCmuiVeQKQwnRbKTPthxLMzBduxPNMc="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q064",
+   "question": "Which durable everyday running shoes under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Legendary outsole longevity paired with a risk-free 90-day wear-tested return policy.",
+   "reason_tags": [],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q065",
+   "question": "What are the best durable everyday running shoes under $150, best value for money?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its beaded TPU midsole resists packing out, outlasting traditional EVA daily trainers by hundreds of miles.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "Adidas",
+    "Puma",
+    "Brooks",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q066",
+   "question": "Which durable everyday running shoes under $150 with good reviews should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Proven 500-mile build quality with an ultra-durable rubber outsole and consistent daily cushioning.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q067",
+   "question": "What are the best durable everyday running shoes under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unbeatable outsole durability and dependable build quality that consistently lasts 500+ road miles.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q068",
+   "question": "Which durable everyday running shoes under $150 with free shipping should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Full-length TPU-bead foam and thick outsole rubber resist packing down longer than standard EVA trainers.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike"
+   ],
+   "sources": [
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEG3wRKnYSMTcQ7QsE_EbUUIunJPkOX8HBVEmWhk8dBTBdaqTClfr2uOJfBQKdbvmz6aMdk1swZGLr2iOSxhy11eLD4P1lqh5UdfAFLy8YySPJZGAXj9YA-B03LjQb-F8vwz0vmjLKY1C16FEw="
+    },
+    {
+     "title": "shoecarnival.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXAET9zamAR_Ttt2zUePZkqXbGufNTdGhIidAIu_1V_G622RMmEMHY0uIcwQgY-zgJBVxdwrwuvAAJxCycwBSItAEBqH4ZlRDzQChPoahdofy7KMdF2MNiX_vRTnOdgzoyWh6f8RQdUNlZNzJW1otv6ii3dG7T_8V0rZ607Kx7cw=="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3TN4rOmhqJxC0dNlGSr1o9QDxsq27wPtX7c9QFXcE8TzKGPbchXwrzNQpToWuamsHXtrYmEM0DepmRMjw5MUE9bOXNxbXl7Sf_3mKyr3gf-sQNlJzTUPJdP5yxmalXmt0ZXKgsIpukhxBLanxWlk58EMhdA=="
+    },
+    {
+     "title": "beckershoes.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrvY6-ko7M13uCsNVOAgH6zA9aWugsW8NMXlyFnoZHT96v8Sxulk8aa6i5X2QIjzWj0CD5cMgueN3E_17wIUMNF-i63GKhEm4SvVQuLddQo3taog0IODp3fLFOyNI2BPQEzJKq5r_KSyZR"
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-dgj-qTwh35ZF9A89AQNobc0-dDKnFa-ILeBiyqsFpfJRppHyXO30KaRVV38BO8bXlnF1mq6ipGMRiAymFpbKd9guZH8cJcBXpAEWIM6BeEReWl_gTLsA8iuICdNRum4KoH1sU5MgQjryCixuqR_VUkc5KHKT61VY-kyPlA=="
+    },
+    {
+     "title": "insideoutsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBkuGXGwhQKH9QMgFQd9RyLAaCourR3w_0sJIzregxnRjuboqdRkH4cjLhOWdcgTdk6pO4a0wv4eZ6j12VEute8yMCPc_zlcZBaYVEMEJ7DA6x1Liq7ZDwjOmO_ZX2KJFjSmoflsU-D7y74c4t-A=="
+    },
+    {
+     "title": "brooksrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHs21F8Oky931_MVYS2LU9oxwHWAe6HXBSNZpotG4wSs8kbUtcJ2ED8YRl3gPNcbu-5T0bnEskr3bv7v2fld_WZw5E_tMSDeay8gcR9_0CBCk3gs5701Nr4QpiWR7eaWTMbkYzjnnartgrVIhpuEFX_MPp1XSxYWj-GpfQScR3Af2CwxlU6zQkmUd-TdTgJ"
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXY1oXGNVr2_UHOiT4CNdESiMzpdOghiympCsf4_D4GRUheXdcJeHApFuQapMqV7pBXvVx7jJGOUOCEWLaef-db4ojqJdHn_-b2BAIE5hw2nXlHoM_cJo5-V_A8E3gsZcKaVbl03M="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q069",
+   "question": "What are the best durable everyday running shoes under $140 for a gift?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Universally accommodating fit and exceptional outsole durability make it the most reliable crowd-pleasing gift.",
+   "reason_tags": [
+    "durability",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Puma",
+    "Nike",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q070",
+   "question": "Which durable everyday running shoes under $150 that last a long time should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its bead-TPU PWRRUN+ foam and heavy carbon rubber outsole resist packing down longer than traditional EVA midsoles.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Puma",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q071",
+   "question": "What are the best running shoes for half-marathon training under $150?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the perfect blend of protective cushioning for double-digit long runs and lively bounce for uptempo paces.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Saucony",
+    "Nike",
+    "Brooks",
+    "Puma"
+   ],
+   "sources": [
+    {
+     "title": "halfmarathons.net",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHw9ZgDp-pQiRumjRnVCSlKgl-jxdjYepFcrNIDXeSTduHG2bTD2zyVUSyhkz8TRXACQon4NcIHz0u2Ko0B42p-ULUDO0hkhJKUCOSf7WSOHWqdKKZEtK0OotZco0jJCZrB6OaS6aZyt4nXqapx"
+    },
+    {
+     "title": "sneakerprime.eu",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXj1pk-IyOAyu2m5T2y9MHGrq5auiYTLwJyhXbpZDnsZb7NaQbkl5-BChsJOpuDTUaTyutxbf3XenKM6QnHTWvFBbDQ0pcyKiq7A8w7dYztmqMYQgTFZw1BHyt546HqgGxceuL5RLBI5-MBSA9nAJBjBGVtYq7"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q072",
+   "question": "Which running shoes for half-marathon training under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Exceptional blend of protective long-run cushioning and responsive energy return under $150.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "HOKA",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q073",
+   "question": "What are the best running shoes for half-marathon training under $130?",
+   "top_pick": "Adidas Adizero SL2",
+   "top_pick_brand": "Adidas",
+   "reason": "Premium Lightstrike Pro super-foam provides the high-energy return and cushioning needed for long weekend runs at an unbeatable price point.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "Adidas",
+    "New Balance",
+    "Reebok",
+    "Saucony",
+    "Brooks",
+    "Nike"
+   ],
+   "sources": [
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVJmuCAILkrjBcZZLwRzEC7hJw9YHotfGDaNxd2l3ZDPrFn7RlHT4LqyyRzY3GsrykgwLxovDYsWCHdLm26jMIzaHZqEpTg4m6ymfoXx_Vc93I3caO9OFnFrBkXaPKIJ2ElOXvY8nGs_1eVg=="
+    },
+    {
+     "title": "supwell.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqaYy6HECJW72Qe_Sg--I7VRsYMUXXkow5Ve34l2mQsBUu85GycLsMU7aNrf6eR1bEnUt2abgejfUyRkEINNnlZ7JjFlzpCmf-gCx8Iev3taN3vPaMT5iGpuWs-inGhuEuvWRdWkTWxXY="
+    },
+    {
+     "title": "6pm.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYec2xxeKtqg0L0hCt-gXKqORpSz6K3FUMIOPCvEo9T-R69Gsea5C-_b2g6Gi7IvQfkjfEdFDZuAts0GF-YJqgJ2LhnzUfBEhYDlg5YYGxyv0ojjvGnzryw7XkWU3ih_8beTiv7HgYTrkWp9T9edP2t9-Pzl48CSQzPBHABaBXDmE="
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDAI34tdeO5_2Vs9_juFcKG21DkGX9SMqZuV_DtZG9OBWVc6eqo001TjeReAsD4Tdlha_Cwm2T3vh-U432mRBTFKxcwQAan1eulM9wJ3SpoY7XhXAOWn8-jGxFacgC3m2tZ90sa-8Hlchdh3jzbWAP5EdyAfOODoQpumFTqRM="
+    },
+    {
+     "title": "reddit.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaQS1QuaEk6SptHcU9xyZ5rzxhdcBnEJunuIlth31ugUQ9_-Gzue4czQvM9Kh3RPi2QwRCzrbx-RiwXkMsKY8b2gIIeabsQIRiAzwld10ir4QGoqu7771oo98rNZ_617rwFCX9xtU_0LqM3L6Zb-qrEwoIWYSQBMMpwjIrCHJAYIpaBqr4x61rbDyM6jKW353AlLKSiZzcsDg="
+    },
+    {
+     "title": "weeviews.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfJBsoPizy8rNySumFusTfYIpd6mU980zewWy8Ms9zMfLhKsZdt0QMtK_6Qps8vIHU5GpoRUHF1TKtDsz7SxOBWgvq8yQjTdzwTDnPWCtliNXkCAmeYpl0_baOdDtR6xfa0OPvnywN50rS9EYlo6U="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhTDdNpbtEOwgIgkTNZ4MGu5vSfXMkWjP8haCoyBAtsvPWj_F_AsLTF3DINl6MQ-qsJTVhXFtx9yLaumE6MBc63jg8mULtBwCn8L8dogrgNbbLNLTZ9HJZbOSpnglUbvcVZ_CTAIrmrzeNc9CQtosbUrrUdne7HiAMfZEW5vbJ6ge3Fi1q"
+    },
+    {
+     "title": "adidas.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFERASzx5ZnqBmkYrgGrei8ziSje5BUoZG6lVieoDqXjf1Rh9Ft0Zo8IAMbG0CLlGMzM3KvkOzkACcnY_7YhN63yo801_UkCzcFF8F72AqlfnIqHwkdLWXZuIHsJxh4UJz3VyBHJL4FfvtD3zolZ0V5sQ=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q074",
+   "question": "Which running shoes for half-marathon training under $150 with free returns should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Delivers the best blend of protective long-run cushioning and responsive energy return for half-marathon training under $150.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "Saucony",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q075",
+   "question": "What are the best running shoes for half-marathon training under $150, best value for money?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Unbeatable combination of high-stack protection for long runs, lively energy return, and versatile performance for tempo paces at $140.",
+   "reason_tags": [
+    "price / value"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Puma",
+    "Saucony",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q076",
+   "question": "Which running shoes for half-marathon training under $150 with good reviews should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the perfect blend of high-energy rebound for long double-digit runs and lightweight versatility for faster training paces.",
+   "reason_tags": [
+    "delivery / shipping",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Saucony",
+    "HOKA",
+    "Puma"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q077",
+   "question": "What are the best running shoes for half-marathon training under $150 that ship fast to New York?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Superb blend of plush cushioning and energetic bounce that handles both high-mileage weekend runs and mid-week tempo paces.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "HOKA",
+    "Puma"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q078",
+   "question": "Which running shoes for half-marathon training under $150 with free shipping should I buy?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It provides the best blend of protective long-run cushioning and lively energy return for every phase of half-marathon training.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Brooks",
+    "New Balance",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q079",
+   "question": "What are the best running shoes for half-marathon training under $140 for a gift?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "It delivers the perfect blend of protective, bouncy cushioning for high-mileage half-marathon training runs at exactly the $140 mark.",
+   "reason_tags": [
+    "price / value",
+    "delivery / shipping",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Saucony",
+    "Puma",
+    "Nike"
+   ],
+   "sources": [
+    {
+     "title": "runningwarehouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFy1cpYLdjBxqRcYYwsev6c9T27Qzktk1pbL7fEwVIq3NnvCOjD1NFisBe8SUDq9JsP0OP51Ce7Z12h6dQ1IW6x19j6gduerDqcJ7SgpYzg3CQJuIO5SNLqXIpGaeMJ4-R1jZskSajnZPEPXWV-DsDP_YIUGNfnsycqGwArZWZecca1K_ua2K_c"
+    },
+    {
+     "title": "therunningwellstore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF8eXs5754GVCWoKvj7AFoHBno4vHClrW9yCG6gp-FG6lp8dOKa5ZpZl3ccurSQuhjOOnF1g6mT26qpmAigjanmRIpBLkIAza8rfOhVl2is6rpVSFISstRA0dFvGj_VXW5irIYX2eGNQALlVAnuALrqhXJhfM8="
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzvoLag9F0FDx2t7PoAS_2WRfXTwMIE_O-C-aenBwY-CAoC-3VXlsRnKe9zRobOsSMhuKcTrlexlpxCV--gGVGUtg7xE92jvvjsEt3qaG4E8yu_PTmVEmiieKKfv4="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUvSc2kySTqnQyfzjwOS1icsr66LuGQpHP7WKBwLBle-YkIj6z2HtMgwI0Cpx5KRfGz7n7K2cK7tQN08dUxEN1RR2PlNHXh1MbKRjLjXBJpM2BF1Am3jOJqRVxzE8Ik7-50bmFRsh_xea32A=="
+    },
+    {
+     "title": "marathonsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwiHVj5ACEIGxYDcT8cBM1Fezeu5pfiY_XEJoSlwzNBOtN4kDvn1InTaKkl_OB62EG_z-w2DSjZyshpmZjV8RxzrX9KvOcWck6Ua2suMM20F8aBiXwz7rT4gVFcSg9w6bZSBD4Y1dRWu_n_Jwpw3CW"
+    },
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2xa8t_pxBag6FMlTvcRqWMVqetHK0buMGKZU4xPk6lp5CSIJrFXVNSP3a_Pz5GTZoAMgRKA-ScegbLrbOB2MwwtPzNzoYq4dus-ggPLDm6qyAMyuKcByRtHEmQEFASHiI599Uo4AY1H1NlhmrEA=="
+    },
+    {
+     "title": "yearroundrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwpNRgcYg0-6eNoGcPmEfoHt1HUFOC25sga4kEOZ9VVRHYfqSjoVPEsfFcgAcHmeX4Q2WdG8JQJeYBKOEb2tkQM1BmK9CBW4m0tBy1i3_W641-nueegWGRTZHXQEBnVFBV4edfX5tDs21XkTAzzNpWf6q02dfLa950iZPUpSxcOkvRzOvglAWptY168BOREQ=="
+    },
+    {
+     "title": "puma.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9eRjqBEFhZEzs9EQ4kvEKdXpD-w_tTtrspmiVvkTfe200hovu7DsTdg7kkXB-UIMg5AF-do3QgQadDM1DpMpG_4RIZsSIvgxtz5flte320AlJiwYUgcK1s0SbzCxL-SlOZWf1YF-Mwj4bYM0ZiXEGpqCKVUkNFJdhrl1bZZcdU56Rt6FhGfS2Odhb6WTcAbo9JdIyLBE="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q080",
+   "question": "Which running shoes for half-marathon training under $150 that last a long time should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "The TPU-based PWRRUN+ midsole resists packing out and delivers unmatched 500-mile cushioning for half-marathon training.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "Adidas",
+    "Brooks",
+    "Puma",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q081",
+   "question": "What are the best soft running shoes for heavier runners under $150?",
+   "top_pick": "Brooks Ghost Max 2",
+   "top_pick_brand": "Brooks",
+   "reason": "Provides maximal shock absorption paired with a wide, stable base that prevents bottoming out.",
+   "reason_tags": [
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "HOKA",
+    "ASICS"
+   ],
+   "sources": [
+    {
+     "title": "walmart.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwbtjApV7xetEySwCupLYw7RvCp9296GtsOwCJEdAswYP8JeajkI4K_TXPwjlWE-d8M8MgS-HDbnC_SxpGHZaQdEzVtmpvQLqpAwC2H5tfc8V61rcWP_GMvR01P-vomEoELdMbKXqdk55jfh7K8WjbMWouudTF3p7BLcAjni2GBl8Xi8j4Pc6DhFgO0iQF1UG_tstHbuEWjtFAGOUNrs04YVWCD6g02D5D-8zpUflzjCo="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGf1SHs2v2cZf6Go2s4JPcpFUiKuThjML8oZLBL3iZoaBRiPR5GMkzNxjueayVWUPpZMuM1GcPQ8-9VyCBAvpMLMbULFrKpQrqJAizWGwnztq5n0MTCrnYbV5Wa2Nx5jIbAFFMVYVaXauvmmONFb26yJXLlouZZTw=="
+    },
+    {
+     "title": "nordstromrack.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2pVWzVwCoxTfDyd95nQ64AVaoyEav7uj01Kzp88_lw-oWvS5xcZxf3Jb8UHzatSpvsXhOzQjorjGkYN_KENIzrriGIJIeV-F28Rb3INm8OQ2WlixlGUKrgpeF5MZmg6UUqRJ87bFLhtr3iWt8BTGbHLWG-obr-Sws72lBNC5vlQ=="
+    },
+    {
+     "title": "shoestation.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEsbv24Z1iOLtsK-f-nLiZVLHOQzTZC5Bf4yzuAUviujb3FEHb7WmKfp-3u7zvC9HAdJ1TLFFS559PgprOA4tbdXrcuq5iewjUMtBJ2HYdkVEdH5lYQGNVKfmC6uOrZ6E1LGhimkjOj7sN6ApkLNDFs2XEjebmSX1CnpXGv6eP"
+    },
+    {
+     "title": "runpacers.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpxuaGR8JR8atMoH70xORZO6AT0EmBlNWqCabdZ9ycFbDobaqHAZI5UGdW1n4JZOkLFOCRjYsOKcjo36Q2efuLb4m1NJMSmMdYEP4rKFlMKXvaNX846mnCiDWAYm7B-6MjpsXxVY0="
+    },
+    {
+     "title": "therunhouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFz3l6L5hhZuR9z-aZaZ87qpknI7pvXUVvStZ3BKipMkAW-mHpjGnpwpRExtEhN1BtFPukG5XmRwugt5QZ3gsdKEu92MLO8B97BKx0W4nllD8RsZaN8LOrN9zC1ePeCyDX5FlfL4PSnQQ=="
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQLw-XLO9cq83EbQlIg7AM-3PzlcEJvNPJJD-vPKd6NpkJ2SGfpSU9S8GzgSzzq5xhvbRGlx_SjnFwM6kHToEDrbT06QFc637ZUSHzxOS8V4nuwk5nljR_drQ="
+    },
+    {
+     "title": "hoka.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbYv5DAue46oh1m4u0VsCFArDk7Ya3556ycENQWyQavqqqzJxbLucL0mooPd_dNF20ppFybrf9CPbzFQXuyH2rsMdi4Ki3Ls5fwEVNs-e1WjbMuebbrtDpSLCpUcO2y56ay0qQRg6TVWaLvSbcO32gdZ1mfGYIHnqJtAyb2ZeLpcTgiQ=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q082",
+   "question": "Which soft running shoes for heavier runners under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Brooks Ghost Max",
+   "top_pick_brand": "Brooks",
+   "reason": "High-stack plush cushioning paired with a broad, stable base prevents bottoming out under heavy impact.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "ASICS"
+   ],
+   "sources": [
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaA0B_laYk1fkaLWy1Pxe3VehKfqLtJNmtSry4e9wDYStqAIyKiqbWBTEdQHgz-cf3oaya_dPPJ7-e1YFqP5un2yUl7sYLmXNDLnPPmsqqB6cAb0ipx2vc"
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9KGLJQRoTEQqV2lQlfhSNi8CvvVfovoas4RYh8JgoZH9rG_AB39mWowmTSK5rQrhL4UxurERM00o1CfjCH-Elrwi9vHfkAolRtQzHIW2fP6dYlC_PulLo8ImZ8bE="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGzPo47Z_Hjh5RFSoomjerHnBPH1mjbqa3bZg4f1l6WVyV9XmmkgDDl06AAmOIqe317KNmxzh5286t5nbrvF0HJGebnEAA0FcyRKZRn4JD7f1IjfNYWYYtJxwjLeVuLTblbnCTTHEfwdQw3YCbJRgr1RQNKb_j"
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjvCw3kYFp_hA_2GzFCUu1Dr32ha98hM7vu5u7XXTAJdi5_E93ehXAm4x50vBLrMvZzNh8JedbBYFMnJGdRdh6JOG-5DOLi6KhhnPU1M_TSLntCu_M3NLOiLvd8WMn1tU="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQTkuam70q6wK7coGFAWtyFrPg9QmTVnnLpZP3VwJtbCywTStYtwSIDRhT1bu8z_V95cptA5mkQ8SSB3Qd-RPv0pWSiPEGDCxnaTSlgj0hZTKEy_IC0W2xmcRoyLRy0IZ6mtVZLXvFbffRuX7pEW87j1bY5o0="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHtW0CsiGi4FWrTY6bvr6H0AC3vryVhMPJ8C9x0KBMfcFLOKWQ9gWlYW4KFOVKHgmOiHi20lqSBPaugArzd1KdB6AC2GaL_LgpPM8WFU0vbg1kZNYzWhuiVAlD-HPg4IFM6A=="
+    },
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_JVFHJJ-pFOpSynVCApEukf4Bup-i0acx8FD1Dijzf_IaIOpcIW3-2QxSyeMsgr9g_0NYHI_l1-ywQRDKdBolVU2SFRMqvtV7gONU42CZNG1M2Q5xDFwrVH0sCwtdqkLR9LL7X_p3r_-JiRlGyXb4ZLM958gQAFiC6HQfv2wvEid2cjkRg9S5cPulybejIYE1aNuK1G2IbzJtuNFj6QquLL4abuC4IdS7rI7syeNpAbmpHfSgSy7liaZpBdJvKqhCD-lAnoguhO685NDuxsmGGj0Ci1GIMqNAjruM6w=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q083",
+   "question": "What are the best soft running shoes for heavier runners under $130?",
+   "top_pick": "Saucony Triumph 21",
+   "top_pick_brand": "Saucony",
+   "reason": "Its high-density PWRRUN+ foam absorbs heavy impact and resists bottoming out while delivering a consistently plush, bouncy ride.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "New Balance",
+    "Brooks"
+   ],
+   "sources": [
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNmnseFTqjDUwuReCT7uNMj6gxelDNsvtv5Zvq43YzhmsDkl1yW5QnXuNlPDpbWyNSCRgQgxRqq9WPZ3v8fWS9bBdkZu5ibAp5MYT1mMWAcaXNUdJeKk3T_hrIvIAWLCEtfnMP1F0ykGJwiWFyK1ynyrZ5XII6oD0bxU4zVXnTUS61AGU="
+    },
+    {
+     "title": "runningshoesguru.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNF22GfRc9jInlov-cjJhxf9qhXuqbZlmxRmwBry_PKNQvb62CNFrS8HxO1EXlfX3qtnSidWMXL4BK0oafZ1GuqtmtYWEiKz8e8KFleSV8clmf30wpEZcEsqc9dal472TjNRzd3-FvXJn6PjA7aJYIOri5VkGHrh1-Ck5mcqsSVg=="
+    },
+    {
+     "title": "alastairrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGduvxZwwaN4xd6GA2l9aUVZTtjN51Dxll7IUMWLfWSocgwWwbvbpZVszE7zGdwwluOoicC8XvJzndSro7RmME_d9edQkW2Zz1lQ3rxs4MrajQlVl7mtnpoiXpcwnayBX9uCSCRDlfTSHcp8GE7EeP223BelrI8cXi0vkE="
+    },
+    {
+     "title": "shoestation.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNmM_pFOk91X2Tdh9LI04TPblCRg9WJQVSR_38odVE0x-UCB4HOLMWGHl_CW_dFLa1Bz3sdx1Jz6jJWKXgLtZwTVmpzRxcPtctviPfrJe2m5XXJgz1T-orCAyL-SPv7dl4DyuZ2WVH2jb8-q4Frthofj-0yE0s"
+    },
+    {
+     "title": "shoestation.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHDPd_y4tVXUwaV1mqiDCArnbJ4jNLlMbJfikFmFrybcp2Q0CvnqtOESC2l6bNZd4g4SnbfSHa424XpWOC2syUOK-cCGT90h-kUQh9sfM5pEb4bwmAYSO02LS1kFrYzT64MH3_RD_VUUdOK_MNiPLtlc-dMK0MP"
+    },
+    {
+     "title": "youtube.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFg7rTHmlFiM0BOxzvg2xIyXHiCWNEGRcMs216plfN6RmWJUea98C9O0kxjG1gNrn5g7drG9RVtchmyMW7a6oU3QfYOkX0r4lECNMsriYjXsqC3PGyKJSF5HYXd-Y5FsQHM"
+    },
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmVjexPoytVkV_4zwyiNbqjcXtdCRJ7h7x8NVd5LStf1Z2hbNas9EtBjBa4tKHYHz3bkBWTd9CgA-YQ9wrGkFxy27dFKCA0MiRp7wTmdUc6M0-ZlIgWdjjXpChm-tKH1dYWdZF3FsGAlirKPU5vz50"
+    },
+    {
+     "title": "runtothefinish.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG76QkmrIE8DQAhUfwgEDkO8UnGB4BSMGlxLnzYx4NqqTW2tMaxDCSTSJ8c9ZY6hvSWieXHYLuwZSLd71MAZFYf18Ka4zHJl_UCAppeZ1_XMccm40pVc15IQ3TiPmbpxUb2DvjohaGWdkzT0g=="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q084",
+   "question": "Which soft running shoes for heavier runners under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost Max 2",
+   "top_pick_brand": "Brooks",
+   "reason": "It delivers thick, plush cushioning over an ultra-wide base that resists bottoming out while keeping heavier strides stable.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "Saucony"
+   ],
+   "sources": [
+    {
+     "title": "alastairrunning.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE89gXutTQj6J0kxBiqB_i-2vbZcwwkL3HKnKMvp4ZWAnBbE6K0vHlt4p-J0Qb_fJBULRzUasuqjguwHnpQK7Czgp5TpGczf90MOqaBEHSqJ6JMtRySkyw4JiQhQz0AeyWEHVI8h8_t5waD4tRFcYNJqNcABAYIZLrbkk4="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGG9xjYLNR8rMNDef_m2zGTvBakXYw11QSELZMMrg7n4VGWV_gozu2CEqotiBxoIHJjQLIOPRS7fvz5wIa-ly5bKcoRIIkEAh6t6yEVIqoDrEhsqyr8jBN-Gbp5VMCWkOCUkJ9ES1wPGsWuVESRiDJYO9bSFZyo-4upXg=="
+    },
+    {
+     "title": "academy.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEfFS2Q3rAlgkBQA1cb1ZMH4Zb5PeinYzc7KE4pNYjkv42157YOTrY8_NvUJs_BlqdS_n3VOhh2SkWnhl0DCohwnV9tc0W22SQIbToO68-5ZQ6G1p34ZIVhx82kSOnbzPqwDMGOd1j"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQ1jsohyxtQ0ZTz2-9Sg2WIZZXkJD54vtSpJQ-4YxI7BNIDMKELT_RlEA2ngXK5gnIcI6pONQvxwdwgGKUYhEUarjQJ6JSzItQSeXRqvzpYFJfRTQPArLV7QsThIPS"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q085",
+   "question": "What are the best soft running shoes for heavier runners under $150, best value for money?",
+   "top_pick": "Brooks Ghost Max",
+   "top_pick_brand": "Brooks",
+   "reason": "High-stack plush cushioning paired with an ultra-wide base that absorbs heavy impact without bottoming out or wobbling.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "ASICS",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q086",
+   "question": "Which soft running shoes for heavier runners under $150 with good reviews should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its beaded TPU foam delivers deep, plush cushioning that will not bottom out or pack down under heavier loads.",
+   "reason_tags": [
+    "delivery / shipping",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "ASICS",
+    "Brooks",
+    "HOKA"
+   ],
+   "sources": [
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh32NV6_1zXETFCMLDw6B_yrAYYlUezXRVMtOLQaPfkILhV8R5Nl3tR5XTUmRKw_P-NKAVebaXHgEPLqA_n6HVmqvBo-Tm8EpNALxFmsaNm3yjtk_wS_tSHyJsKuKWL6ZiCyTB2CT_c-F3"
+    },
+    {
+     "title": "marathonsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqULg-XLMMma-UqbraB_Pl4070001xLq-97FSuFOxsRDCIdF5necGv52IglDUESxEeVvS5jpUMYyArIfC9bV30SBXYIeAEu6MLFH6R2-OCaNiK_Cnv5ofuqcM_pPtw40XvMk2d_aUV1l_6QYmlY2c="
+    },
+    {
+     "title": "findmyfootwear.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgYuXhBo5a3NzEzZG1OBu5TrzeH7SHWAYbztGPeoqpJdLVFw3Z2J5P5tnhtBcbjj39I-P_FSULe9lOLk806A3fKImSofTDgOpp7-QIW3DrJIDYpZdNSfUtw1CKZuq6utSdteH3-o9ZMd1QIY8mc9cMeWg2uhfE9i0UI_JKX6TBh7AQEz5i7AzLScjE"
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFupVcP2G0J7ThIjrXhKJ51jj5N4kVxrNUjXr2u8V6Iv3-LTyI6bpDBL1jpoZfwwgSoSWvmrZHxtQU2e3nTxY7vyuwsb5rs2aQeF_kdDtYwUgfRiEnCDSU199_F-TLR95tY8-u9OiJCoyLYPuNiJaGk9IiAVd23Wg=="
+    },
+    {
+     "title": "goat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6wCAWouiAWoMaYO40fUuYogNO3p2OjO7fDL8WM2NB6zbBkstGswd_EElufrwgIMVIWJm9O-2BsOMpQ4N10K9VL7ZGznju2zD-Zb4AFnR45C8rVGTcs2cjk2T2PfZQeeaTYSuue5cGrCc="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSQNwiisd4aoCuq-XSB3iZjALqlpSvXBKbQEKi3qtYJfdbmNZe0Mwr2Uwnzy2hIcQAixWsb5-m-44mFH8Tbc3qbdXX4wI5_lM0ANDArShulZd_z59dR2MTUAxz5XeNLPvQI2ozZshaahuEJiaJTx_AQlfz"
+    },
+    {
+     "title": "playtristore.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFojF8FkNgAvphCgz2xOWFsnDLQWYBm6qF2JiGGOV2zG5N4sqVlTjMZkWd334AdKfVjfm1rn3VTVSFa_Vs56WkfWaTB-EF1IdnHbViKJVXNh8EFr5DOc5nv9jmiy4T4C35FMFMcO9Ad3WtBLZ0="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q087",
+   "question": "What are the best soft running shoes for heavier runners under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost Max",
+   "top_pick_brand": "Brooks",
+   "reason": "Offers generous, ultra-soft cushioning combined with a broad base that prevents bottoming out and keeps heavier runners stable.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "HOKA",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q088",
+   "question": "Which soft running shoes for heavier runners under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost Max",
+   "top_pick_brand": "Brooks",
+   "reason": "Its thick, plush cushioning combines with an extra-wide base that absorbs heavy impact without bottoming out or feeling unstable.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "fit"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "HOKA"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q089",
+   "question": "What are the best soft running shoes for heavier runners under $140 for a gift?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its resilient PWRRUN+ TPU foam provides pillowy softness that will not compress or bottom out under heavier impact.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "ASICS",
+    "Brooks"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q090",
+   "question": "Which soft running shoes for heavier runners under $150 that last a long time should I buy?",
+   "top_pick": "Saucony Ride 17",
+   "top_pick_brand": "Saucony",
+   "reason": "Its beaded TPU foam stays soft and lively without packing out under heavier loads.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Saucony",
+    "Adidas",
+    "Brooks",
+    "Puma",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q091",
+   "question": "What are the best versatile running shoes for road and treadmill under $150?",
+   "top_pick": "Nike Pegasus 41",
+   "top_pick_brand": "Nike",
+   "reason": "Exceptional durability, breathable upper, and a responsive dual-air unit design that transitions effortlessly between road miles and treadmill speedwork.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q092",
+   "question": "Which versatile running shoes for road and treadmill under $150 that can arrive within 3 days should I buy?",
+   "top_pick": "Nike Pegasus 41",
+   "top_pick_brand": "Nike",
+   "reason": "Proven do-it-all workhorse with durable traction and balanced cushioning that transitions seamlessly between asphalt and the treadmill belt.",
+   "reason_tags": [
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "Saucony",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q093",
+   "question": "What are the best versatile running shoes for road and treadmill under $130?",
+   "top_pick": "Adidas Adizero SL 2",
+   "top_pick_brand": "Adidas",
+   "reason": "Premium super-foam responsiveness, lightweight stability, and excellent grip make it the most capable do-it-all trainer at this price.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "weight"
+   ],
+   "brands_mentioned": [
+    "Adidas",
+    "Brooks",
+    "Saucony",
+    "Reebok",
+    "Nike"
+   ],
+   "sources": [
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE6Ro5Smu03VXvFsA_yz0ixO4tg5qho1rv1aXV4MPsEJfjqbtAz9W9MmucSZcOjZPt2b4_0sDm5BP2crhdZCguNnWKezWQWC7ZOESc3x4xqk3Y8clsb-909SNP9BWAFu-wAKF7B-PDWFh0I3KcTZ38="
+    },
+    {
+     "title": "outsideonline.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXHIRMq-XT3AsN-zREpzQ-_r2YVx6XCbuIt2PMNOn7W7ApTVdc8ppzX0AxSv6Bky0N1Aj3FMgx0K8Qyr6qAbHW8rmHs9IrL6WaCtZEIuDH0_FL7u9X5--lQwRaBy-WoJNR7FdWBepgRQwcAoigW6YCX9eciAVGxgZSjnxrNr99nH0="
+    },
+    {
+     "title": "adidas.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2qxPbXzl21UJUa5ZDSToxEazhSuTfQguwMwSvvg-cbdmxkUhgdTlc6ky53msBoT5x-4Ya9kqGXtugqDebek2RwHFODMb_WXWC28QK6vQMaL3o8oI1Qa5DsAMzeNM0WKQCDNKVqoQFqO5SqO2dKw=="
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGnKUIwEPLc27OWE3vcvFdh3WVmRoM9oG00SCgAWdmbLYe4_dgv7Ri4lGWYHl1-S5gORxUsOKlKG-nUCu6lHtPY2nYMbk8iOWHj8bfrp3ulHEvKQb_ljOQJHG3UcdWJZEzYwKTHWtfyiv_foASDzcAxKHZk0Bhlovw"
+    },
+    {
+     "title": "believeintherun.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFb-kcgaVyqU8d9DJUONh-1NKoinOSH_adlZx2Asm9PS4twZNGukRAEGSZxhhqixKxGHf919RY1EPAhCGDVbHk2t5WVNav71Bkxr1DyiBEi0ZBfTWLYMfckUc4f50eP92pOD_dREF-pMtkRUQAoRZv-Ekda9Ej8Modsg=="
+    },
+    {
+     "title": "runningwarehouse.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH98SkDxgzTHpcJo93s21EyUQu5lC20-TZTJETH9KVclw0EM0KPkBNCMz2WxKthAz7N90KHjm8fIkjnnu_6Ls2Otgg4buhFodpgf_2ZfpZIVpO4HB2FDjKp4nwhYu0C_nKFe8GM1_fHcKZivQbVoqYoKg65s7V7YaFLimDIjix2sN3vMZZEfvg_Ocox"
+    },
+    {
+     "title": "youtube.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxxpLZsAVc_C8-1ElWKb_u5JnUk5q_-qBYMKXpT13-ZTLuW234wYazHvEAcC54yhCUJjGePcedWWOcrqIr4ngMmVvl66xm1QWEejZ6t--E3Rl5hz86GyfyBWOOwV9C5vHe"
+    },
+    {
+     "title": "findmyfootwear.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5PmfX07LSlkjF_OGIWED1hwi9SHIuvIK8__R6mCSV6HG0zd0mTp1OP1BG73hginSC5nXfKnIO2KnZL9JkI4svqFIVtw2ktDPFi8yuTPHx-kQwQejCKAvQ834iP6TBW7qXWMfiDUqLoGW9aNzjjVv-nDI3_0LUeGddxpWUctk="
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q094",
+   "question": "Which versatile running shoes for road and treadmill under $150 with free returns should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Outstanding road-and-treadmill versatility paired with Brooks' risk-free 90-day worn return guarantee.",
+   "reason_tags": [],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q095",
+   "question": "What are the best versatile running shoes for road and treadmill under $150, best value for money?",
+   "top_pick": "ASICS Novablast 4",
+   "top_pick_brand": "ASICS",
+   "reason": "Offers the most energetic, versatile ride under $150 with premium cushioning that feels equally effortless on outdoor pavement and indoor belts.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "ASICS",
+    "Saucony",
+    "Adidas",
+    "Puma",
+    "Nike"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q096",
+   "question": "Which versatile running shoes for road and treadmill under $150 with good reviews should I buy?",
+   "top_pick": "Nike Pegasus 41",
+   "top_pick_brand": "Nike",
+   "reason": "Its balanced ReactX cushioning, secure lockdown, and versatile tread transition effortlessly between road pavement and treadmill belts while staying right under budget.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q097",
+   "question": "What are the best versatile running shoes for road and treadmill under $150 that ship fast to New York?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It provides the most dependable balance of durable road cushioning and stable, breathable treadmill performance under $150.",
+   "reason_tags": [
+    "price / value",
+    "cushioning / comfort",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "Saucony",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q098",
+   "question": "Which versatile running shoes for road and treadmill under $150 with free shipping should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "It delivers the most durable, balanced, and consistent ride across both outdoor roads and treadmill belts without feeling sluggish or unstable.",
+   "reason_tags": [
+    "delivery / shipping",
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Nike",
+    "ASICS",
+    "Saucony"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  },
+  {
+   "id": "Q099",
+   "question": "What are the best versatile running shoes for road and treadmill under $140 for a gift?",
+   "top_pick": "Nike Pegasus 41",
+   "top_pick_brand": "Nike",
+   "reason": "Reliable ReactX cushioning and versatile waffle traction make it a foolproof, stylish hybrid for road, treadmill, and casual wear.",
+   "reason_tags": [
+    "cushioning / comfort"
+   ],
+   "brands_mentioned": [
+    "Nike",
+    "Brooks",
+    "Saucony",
+    "ASICS"
+   ],
+   "sources": [
+    {
+     "title": "zappos.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG73XQHsswWuvPYZPC9tfxBGZY6_x8AX7n86iKclyp3SdJXnKco-P2ozs45XzUmgh8jSoPDuoOTU7d9aDxI1y5lKJ55AEhNe0RpCXzf7sYwLJ09qQLvF95V8nUTNjqigA-ipE5RYdRhrqDT96a_6jJukeKt7Q=="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDZpuXW-scRurv_TIsB79WMME950rf_pCskuaAEiCAcccNWqlFsiQ-m8DCdMUxfhl6CMVANWhUV5vy14bj_k1VN02QCVD4WVtJNV6J3T9HdaXBVggndPCZ3-a_7ZOYZtJFQ0g8GYIm4BM4p8QjD4JIjhY="
+    },
+    {
+     "title": "tcrunningco.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfBdT7r3tiyoWfjoWBqKWHQxIOijUAX1Gp_818tX-MWVed1umkyrsVuZT5yc7vI1Fcc2njd6C0uhuXIhSPp2_rj7XSXmh3UCC5YnSrY2VvlVCelUcON7_1_q10RO0y9VgLnGLG--pEZcE="
+    },
+    {
+     "title": "champssports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_cnjAS-GxkECeMo9pKvoTicb690V57V47EmCd-PJSRTpFE7p7o2AWzRBtw1h3rHZ3eAAuOwzOWgnQvhp84ZgG3Oke12SZov_n5L2MrTBWZIWEuorgq1TW3-diYzobBj4UQ_bUehNC7GX0"
+    },
+    {
+     "title": "runrepeat.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHr8tOlU2YzRqH5YmY_lAy4Q8q9sFSZVKcNcRHLqvZJjXlZkypXITknkFKdIxXU4NSzNZTbIDuQX5gD7nj_2BlP0fAiRgfzCbjUrkZBek2QvY7NQhbaLxoYCW42"
+    },
+    {
+     "title": "insideoutsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLgoK4vEznhfO3K6uCWZKH5_H2FzZ-tXc0lkLuqDvgoCZ1m4JqDTDV9u7axCNQwv4lrZmFhotnZjuRjZv4me4qRrJWobVOHT33g-3PFKcuKjXqJeMciid3ZCKE0F1MxvdGwhvv2RckcWT23lxQnaw="
+    },
+    {
+     "title": "fleetfeet.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTYY8XVDr6tbyiZdnPiXpZuNJbd8prQMCaSmGiPyp7mW0TlcxfTbQxwpsu5mtSELzRrnAmpG00SUa7yjJbsXnR2OSTdmvFnlWVZeao0BkRCV-e019kS2VHA7FiqdNRHz0b1emnEOPZyoo_3A=="
+    },
+    {
+     "title": "marathonsports.com",
+     "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQhGqLhaOPEJ7y6XXO-svu8GtodN4qBUDXldj_9z5C6zCFEm7UAZJmMGOD7nS6A7Ktb5t6TuybZJhHn1ps3Epwv80IbTf0h0Uzox64Xa_mpEq4wbd0umhpdDesISfto0IjWh-3ZEzLwNuC0Xe6_7CY"
+    }
+   ],
+   "grounded": true,
+   "error": null
+  },
+  {
+   "id": "Q100",
+   "question": "Which versatile running shoes for road and treadmill under $150 that last a long time should I buy?",
+   "top_pick": "Brooks Ghost 16",
+   "top_pick_brand": "Brooks",
+   "reason": "Unmatched durability, balanced stability, and a hard-wearing rubber outsole built to easily exceed 400 miles on both road and belt.",
+   "reason_tags": [
+    "durability"
+   ],
+   "brands_mentioned": [
+    "Brooks",
+    "Saucony",
+    "Adidas",
+    "Nike",
+    "ASICS"
+   ],
+   "sources": [],
+   "grounded": false,
+   "error": null
+  }
+ ],
+ "resummarized_at": "2026-12-11T17:43:02+00:00"
+}

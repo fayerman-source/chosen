@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-11T17:36:55+00:00",
+  "mode": "live",
+  "variants": [
+    {
+      "variant": "baseline",
+      "label": "No change",
+      "wins": 0,
+      "total": 10,
+      "no_picks": 0,
+      "win_rate": 0.0,
+      "mode": "live",
+      "file": "arena_baseline.json"
+    },
+    {
+      "variant": "price_minus_10",
+      "label": "Price 10% lower",
+      "wins": 1,
+      "total": 10,
+      "no_picks": 0,
+      "win_rate": 0.1,
+      "mode": "live",
+      "file": "arena_price_minus_10.json"
+    },
+    {
+      "variant": "free_express",
+      "label": "Free 2-day delivery on every order",
+      "wins": 1,
+      "total": 10,
+      "no_picks": 0,
+      "win_rate": 0.1,
+      "mode": "live",
+      "file": "arena_free_express.json"
+    },
+    {
+      "variant": "better_specs",
+      "label": "Full product details shown",
+      "wins": 3,
+      "total": 10,
+      "no_picks": 0,
+      "win_rate": 0.3,
+      "mode": "live",
+      "file": "arena_better_specs.json"
+    }
+  ],
+  "lever": "better_specs",
+  "lever_label": "Full product details shown",
+  "lift": 3
+}

@@ -1,0 +1,9 @@
+arena/out/arena_*.json
+arena/out/summary.json
+__pycache__/
+*.pyc
+arena/.env.local
+.env*
+ui/node_modules/
+ui/dist/
+arena/out/

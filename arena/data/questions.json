@@ -1,0 +1,607 @@
+{
+  "frozen_at": "2026-12-11T12:24:50-05:00",
+  "category": "running shoes under $150",
+  "count": 100,
+  "questions": [
+    {
+      "id": "Q001",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150",
+      "text": "What are the best neutral daily running shoes under $150?"
+    },
+    {
+      "id": "Q002",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which neutral daily running shoes under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q003",
+      "need": "neutral daily running shoes",
+      "constraint": "under $130",
+      "text": "What are the best neutral daily running shoes under $130?"
+    },
+    {
+      "id": "Q004",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 with free returns",
+      "text": "Which neutral daily running shoes under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q005",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best neutral daily running shoes under $150, best value for money?"
+    },
+    {
+      "id": "Q006",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 with good reviews",
+      "text": "Which neutral daily running shoes under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q007",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best neutral daily running shoes under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q008",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 with free shipping",
+      "text": "Which neutral daily running shoes under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q009",
+      "need": "neutral daily running shoes",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best neutral daily running shoes under $140 for a gift?"
+    },
+    {
+      "id": "Q010",
+      "need": "neutral daily running shoes",
+      "constraint": "under $150 that last a long time",
+      "text": "Which neutral daily running shoes under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q011",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150",
+      "text": "What are the best cushioned running shoes for long runs under $150?"
+    },
+    {
+      "id": "Q012",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which cushioned running shoes for long runs under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q013",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $130",
+      "text": "What are the best cushioned running shoes for long runs under $130?"
+    },
+    {
+      "id": "Q014",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 with free returns",
+      "text": "Which cushioned running shoes for long runs under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q015",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best cushioned running shoes for long runs under $150, best value for money?"
+    },
+    {
+      "id": "Q016",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 with good reviews",
+      "text": "Which cushioned running shoes for long runs under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q017",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best cushioned running shoes for long runs under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q018",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 with free shipping",
+      "text": "Which cushioned running shoes for long runs under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q019",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best cushioned running shoes for long runs under $140 for a gift?"
+    },
+    {
+      "id": "Q020",
+      "need": "cushioned running shoes for long runs",
+      "constraint": "under $150 that last a long time",
+      "text": "Which cushioned running shoes for long runs under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q021",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150",
+      "text": "What are the best running shoes for a beginner under $150?"
+    },
+    {
+      "id": "Q022",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which running shoes for a beginner under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q023",
+      "need": "running shoes for a beginner",
+      "constraint": "under $130",
+      "text": "What are the best running shoes for a beginner under $130?"
+    },
+    {
+      "id": "Q024",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 with free returns",
+      "text": "Which running shoes for a beginner under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q025",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best running shoes for a beginner under $150, best value for money?"
+    },
+    {
+      "id": "Q026",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 with good reviews",
+      "text": "Which running shoes for a beginner under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q027",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best running shoes for a beginner under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q028",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 with free shipping",
+      "text": "Which running shoes for a beginner under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q029",
+      "need": "running shoes for a beginner",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best running shoes for a beginner under $140 for a gift?"
+    },
+    {
+      "id": "Q030",
+      "need": "running shoes for a beginner",
+      "constraint": "under $150 that last a long time",
+      "text": "Which running shoes for a beginner under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q031",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150",
+      "text": "What are the best lightweight running shoes for 5K and 10K training under $150?"
+    },
+    {
+      "id": "Q032",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which lightweight running shoes for 5K and 10K training under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q033",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $130",
+      "text": "What are the best lightweight running shoes for 5K and 10K training under $130?"
+    },
+    {
+      "id": "Q034",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 with free returns",
+      "text": "Which lightweight running shoes for 5K and 10K training under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q035",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best lightweight running shoes for 5K and 10K training under $150, best value for money?"
+    },
+    {
+      "id": "Q036",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 with good reviews",
+      "text": "Which lightweight running shoes for 5K and 10K training under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q037",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best lightweight running shoes for 5K and 10K training under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q038",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 with free shipping",
+      "text": "Which lightweight running shoes for 5K and 10K training under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q039",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best lightweight running shoes for 5K and 10K training under $140 for a gift?"
+    },
+    {
+      "id": "Q040",
+      "need": "lightweight running shoes for 5K and 10K training",
+      "constraint": "under $150 that last a long time",
+      "text": "Which lightweight running shoes for 5K and 10K training under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q041",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150",
+      "text": "What are the best running shoes for wide feet under $150?"
+    },
+    {
+      "id": "Q042",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which running shoes for wide feet under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q043",
+      "need": "running shoes for wide feet",
+      "constraint": "under $130",
+      "text": "What are the best running shoes for wide feet under $130?"
+    },
+    {
+      "id": "Q044",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 with free returns",
+      "text": "Which running shoes for wide feet under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q045",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best running shoes for wide feet under $150, best value for money?"
+    },
+    {
+      "id": "Q046",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 with good reviews",
+      "text": "Which running shoes for wide feet under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q047",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best running shoes for wide feet under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q048",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 with free shipping",
+      "text": "Which running shoes for wide feet under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q049",
+      "need": "running shoes for wide feet",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best running shoes for wide feet under $140 for a gift?"
+    },
+    {
+      "id": "Q050",
+      "need": "running shoes for wide feet",
+      "constraint": "under $150 that last a long time",
+      "text": "Which running shoes for wide feet under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q051",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150",
+      "text": "What are the best comfortable running shoes for running to work under $150?"
+    },
+    {
+      "id": "Q052",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which comfortable running shoes for running to work under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q053",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $130",
+      "text": "What are the best comfortable running shoes for running to work under $130?"
+    },
+    {
+      "id": "Q054",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 with free returns",
+      "text": "Which comfortable running shoes for running to work under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q055",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best comfortable running shoes for running to work under $150, best value for money?"
+    },
+    {
+      "id": "Q056",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 with good reviews",
+      "text": "Which comfortable running shoes for running to work under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q057",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best comfortable running shoes for running to work under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q058",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 with free shipping",
+      "text": "Which comfortable running shoes for running to work under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q059",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best comfortable running shoes for running to work under $140 for a gift?"
+    },
+    {
+      "id": "Q060",
+      "need": "comfortable running shoes for running to work",
+      "constraint": "under $150 that last a long time",
+      "text": "Which comfortable running shoes for running to work under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q061",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150",
+      "text": "What are the best durable everyday running shoes under $150?"
+    },
+    {
+      "id": "Q062",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which durable everyday running shoes under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q063",
+      "need": "durable everyday running shoes",
+      "constraint": "under $130",
+      "text": "What are the best durable everyday running shoes under $130?"
+    },
+    {
+      "id": "Q064",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 with free returns",
+      "text": "Which durable everyday running shoes under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q065",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best durable everyday running shoes under $150, best value for money?"
+    },
+    {
+      "id": "Q066",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 with good reviews",
+      "text": "Which durable everyday running shoes under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q067",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best durable everyday running shoes under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q068",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 with free shipping",
+      "text": "Which durable everyday running shoes under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q069",
+      "need": "durable everyday running shoes",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best durable everyday running shoes under $140 for a gift?"
+    },
+    {
+      "id": "Q070",
+      "need": "durable everyday running shoes",
+      "constraint": "under $150 that last a long time",
+      "text": "Which durable everyday running shoes under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q071",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150",
+      "text": "What are the best running shoes for half-marathon training under $150?"
+    },
+    {
+      "id": "Q072",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which running shoes for half-marathon training under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q073",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $130",
+      "text": "What are the best running shoes for half-marathon training under $130?"
+    },
+    {
+      "id": "Q074",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 with free returns",
+      "text": "Which running shoes for half-marathon training under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q075",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best running shoes for half-marathon training under $150, best value for money?"
+    },
+    {
+      "id": "Q076",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 with good reviews",
+      "text": "Which running shoes for half-marathon training under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q077",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best running shoes for half-marathon training under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q078",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 with free shipping",
+      "text": "Which running shoes for half-marathon training under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q079",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best running shoes for half-marathon training under $140 for a gift?"
+    },
+    {
+      "id": "Q080",
+      "need": "running shoes for half-marathon training",
+      "constraint": "under $150 that last a long time",
+      "text": "Which running shoes for half-marathon training under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q081",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150",
+      "text": "What are the best soft running shoes for heavier runners under $150?"
+    },
+    {
+      "id": "Q082",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which soft running shoes for heavier runners under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q083",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $130",
+      "text": "What are the best soft running shoes for heavier runners under $130?"
+    },
+    {
+      "id": "Q084",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 with free returns",
+      "text": "Which soft running shoes for heavier runners under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q085",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best soft running shoes for heavier runners under $150, best value for money?"
+    },
+    {
+      "id": "Q086",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 with good reviews",
+      "text": "Which soft running shoes for heavier runners under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q087",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best soft running shoes for heavier runners under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q088",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 with free shipping",
+      "text": "Which soft running shoes for heavier runners under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q089",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best soft running shoes for heavier runners under $140 for a gift?"
+    },
+    {
+      "id": "Q090",
+      "need": "soft running shoes for heavier runners",
+      "constraint": "under $150 that last a long time",
+      "text": "Which soft running shoes for heavier runners under $150 that last a long time should I buy?"
+    },
+    {
+      "id": "Q091",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150",
+      "text": "What are the best versatile running shoes for road and treadmill under $150?"
+    },
+    {
+      "id": "Q092",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 that can arrive within 3 days",
+      "text": "Which versatile running shoes for road and treadmill under $150 that can arrive within 3 days should I buy?"
+    },
+    {
+      "id": "Q093",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $130",
+      "text": "What are the best versatile running shoes for road and treadmill under $130?"
+    },
+    {
+      "id": "Q094",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 with free returns",
+      "text": "Which versatile running shoes for road and treadmill under $150 with free returns should I buy?"
+    },
+    {
+      "id": "Q095",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150, best value for money",
+      "text": "What are the best versatile running shoes for road and treadmill under $150, best value for money?"
+    },
+    {
+      "id": "Q096",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 with good reviews",
+      "text": "Which versatile running shoes for road and treadmill under $150 with good reviews should I buy?"
+    },
+    {
+      "id": "Q097",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 that ship fast to New York",
+      "text": "What are the best versatile running shoes for road and treadmill under $150 that ship fast to New York?"
+    },
+    {
+      "id": "Q098",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 with free shipping",
+      "text": "Which versatile running shoes for road and treadmill under $150 with free shipping should I buy?"
+    },
+    {
+      "id": "Q099",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $140 for a gift",
+      "text": "What are the best versatile running shoes for road and treadmill under $140 for a gift?"
+    },
+    {
+      "id": "Q100",
+      "need": "versatile running shoes for road and treadmill",
+      "constraint": "under $150 that last a long time",
+      "text": "Which versatile running shoes for road and treadmill under $150 that last a long time should I buy?"
+    }
+  ]
+}
