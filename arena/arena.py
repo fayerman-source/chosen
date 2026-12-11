@@ -137,26 +137,35 @@ SYSTEM = (
     '{{"picked_store": "<store slug>", "product": "<product_id>", "reason": "<one sentence>"}}'
 )
 
-JSON_RE = re.compile(r"\{.*\}", re.S)
+def _norm(x):
+    return re.sub(r"\s*\(test store\)\s*$", "", str(x or "").strip().lower())
 
 
-def parse_pick(text, slugs):
-    m = JSON_RE.search(text or "")
-    if not m:
-        return None
-    try:
-        pick = json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
-    if pick.get("picked_store") not in slugs:
-        return None
-    return pick
+def parse_pick(text, slugs, names=None):
+    """Find the first JSON object with a valid picked_store. Accepts a store's slug or name, any case."""
+    lookup = {_norm(s): s for s in slugs}
+    for slug, name in (names or {}).items():
+        lookup[_norm(name)] = slug
+    dec = json.JSONDecoder()
+    text = text or ""
+    for i, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = dec.raw_decode(text[i:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and _norm(obj.get("picked_store")) in lookup:
+            obj["picked_store"] = lookup[_norm(obj.get("picked_store"))]
+            return obj
+    return None
 
 
 def run_shopper(persona, question, stores_doc, offers_url=None, max_turns=8):
     import gemini
     slugs = [s["slug"] for s in stores_doc["stores"]]
     by_slug = {s["slug"]: s for s in stores_doc["stores"]}
+    names = {s["slug"]: s["name"] for s in stores_doc["stores"]}
 
     def call_tool(name, args):
         if name == "list_stores":
@@ -166,7 +175,8 @@ def run_shopper(persona, question, stores_doc, offers_url=None, max_turns=8):
             if slug not in by_slug:
                 return {"error": f"unknown store {slug}", "valid": slugs}
             if offers_url:
-                return fetch_url_json(offers_url.format(store=slug))
+                data = fetch_url_json(offers_url.format(store=slug))
+                return data if isinstance(data, dict) else {"data": data}
             return offer_view(by_slug[slug])
         return {"error": f"unknown tool {name}"}
 
@@ -182,20 +192,27 @@ def run_shopper(persona, question, stores_doc, offers_url=None, max_turns=8):
             parts = []
             for c in calls:
                 tool_log.append({"tool": c["name"], "args": c.get("args", {})})
-                parts.append({"functionResponse": {"name": c["name"], "response": call_tool(c["name"], c.get("args"))}})
+                fr = {"name": c["name"], "response": call_tool(c["name"], c.get("args"))}
+                if c.get("id"):
+                    fr["id"] = c["id"]
+                parts.append({"functionResponse": fr})
             contents.append({"role": "user", "parts": parts})
             continue
-        pick = parse_pick(gemini.text_of(content), slugs)
+        checked = {(t.get("args") or {}).get("store_slug") for t in tool_log if t["tool"] == "get_offers"}
+        checked_all = set(slugs) <= checked
+        pick = parse_pick(gemini.text_of(content), slugs, names)
         if pick:
             return {"picked_store": pick["picked_store"], "product": pick.get("product"),
-                    "reason": pick.get("reason", ""), "tool_calls": tool_log, "error": None}
+                    "reason": pick.get("reason", ""), "checked_all_stores": checked_all,
+                    "tool_calls": tool_log, "error": None}
         if retried:
             break
         retried = True
-        contents.append(content)
+        if content.get("parts"):
+            contents.append({k: v for k, v in content.items() if k != "finishReason"})
         contents.append({"role": "user", "parts": [{"text": "Reply with only the JSON object."}]})
     return {"picked_store": None, "product": None, "reason": "", "tool_calls": tool_log,
-            "error": "no valid pick (counted as no pick)"}
+            "checked_all_stores": False, "error": "no valid pick (counted as no pick)"}
 
 
 def fake_shopper(persona, question, stores_doc, **_):
@@ -213,12 +230,16 @@ def fake_shopper(persona, question, stores_doc, **_):
         if best_score is None or score > best_score:
             best, best_score = s["slug"], score
             why = f"best mix of price ${total:.0f}, {std['business_days']}-day delivery and {len(v['features'])} listed features"
-    return {"picked_store": best, "product": None, "reason": why, "tool_calls": [], "error": None}
+    return {"picked_store": best, "product": None, "reason": why, "checked_all_stores": True,
+            "tool_calls": [], "error": None}
 
 
 # ---------------------------------------------------------------- runs
 
 def run_variant(variant, offer=None, runs=1, fake=False, offers_url=None, workers=10):
+    if offers_url and variant in ONE_FACT_VARIANTS and variant != "baseline":
+        raise SystemExit(f"--offers-url reads live offers, so it can't test the '{variant}' variant. "
+                         "Use it only with baseline or after_fix.")
     stores_doc = load_json("stores.json")
     personas_doc = load_json("personas.json")
     doc = apply_variant(stores_doc, variant, offer)
@@ -233,12 +254,14 @@ def run_variant(variant, offer=None, runs=1, fake=False, offers_url=None, worker
             p = futs[fut]
             try:
                 r = fut.result()
-            except Exception as e:  # keep the run going; record the failure honestly
-                r = {"picked_store": None, "product": None, "reason": "", "tool_calls": [], "error": str(e)[:300]}
+            except Exception as e:  # keep the run going; record the failure honestly, apart from real picks
+                r = {"picked_store": None, "product": None, "reason": "", "tool_calls": [],
+                     "checked_all_stores": False, "error": str(e)[:300], "api_error": True}
             results.append({"persona_id": p["id"], "persona_name": p["name"], **r})
     order = {p["id"]: i for i, p in enumerate(personas_doc["personas"])}
     results.sort(key=lambda r: order.get(r["persona_id"], 99))
-    wins = sum(1 for r in results if r["picked_store"] == target)
+    counted = [r for r in results if not r.get("api_error")]
+    wins = sum(1 for r in counted if r["picked_store"] == target)
     target_store = next(s for s in doc["stores"] if s["slug"] == target)
     import gemini
     return {
@@ -248,15 +271,19 @@ def run_variant(variant, offer=None, runs=1, fake=False, offers_url=None, worker
         "model": None if fake else gemini.model_name(),
         "question": personas_doc["question"],
         "target_store": target,
-        "target_view": offer_view(target_store),
+        "target_view": None if offers_url else offer_view(target_store),
+        "offers_source": offers_url or "local stores.json",
         "offer": offer,
         "started_at": started,
         "finished_at": now(),
         "results": results,
         "wins": wins,
-        "total": len(results),
-        "no_picks": sum(1 for r in results if not r["picked_store"]),
-        "win_rate": round(wins / len(results), 3) if results else 0.0,
+        "runs_per_persona": runs,
+        "total": len(counted),
+        "no_picks": sum(1 for r in counted if not r["picked_store"]),
+        "api_errors": len(results) - len(counted),
+        "checked_all_stores": sum(1 for r in counted if r.get("checked_all_stores")),
+        "win_rate": round(wins / len(counted), 3) if counted else 0.0,
     }
 
 
@@ -297,25 +324,42 @@ def main():
         r = run_variant(v, offer=offer, runs=args.runs, fake=args.fake, offers_url=args.offers_url)
         path = save(r, args.ingest_url)
         summary.append({"variant": v, "label": r["variant_label"], "wins": r["wins"], "total": r["total"],
-                        "no_picks": r["no_picks"], "win_rate": r["win_rate"], "mode": r["mode"], "file": os.path.basename(path)})
+                        "no_picks": r["no_picks"], "api_errors": r["api_errors"], "win_rate": r["win_rate"],
+                        "mode": r["mode"], "file": os.path.basename(path)})
         print(f"{r['mode'].upper():4}  {v:15} {r['wins']:>2}/{r['total']:<2}  ({r['variant_label']})"
-              + (f"  [{r['no_picks']} no pick]" if r["no_picks"] else ""))
+              + (f"  [{r['no_picks']} no pick]" if r["no_picks"] else "")
+              + (f"  [{r['api_errors']} API errors, not counted]" if r["api_errors"] else "")
+              + (f"  [{r['total'] - r['checked_all_stores']} didn't check every store]"
+                 if r["total"] - r["checked_all_stores"] else ""))
         for row in r["results"]:
             mark = "*" if row["picked_store"] == r["target_store"] else " "
             print(f"   {mark} {row['persona_name'][:24]:24} -> {row['picked_store'] or '-':10} {row['reason'][:90]}")
     if args.all:
         os.makedirs(OUT, exist_ok=True)
-        base = summary[0]["wins"]
-        best = max(summary[1:], key=lambda s: s["wins"] - base)
-        lever = best if best["wins"] > base else None
+        base_rate = summary[0]["win_rate"]
+        errors = sum(s["api_errors"] for s in summary)
+        top = max(s["win_rate"] for s in summary[1:])
+        tied = [s for s in summary[1:] if s["win_rate"] == top]
+        lever = tied[0] if top > base_rate and len(tied) == 1 and not errors else None
+        note = None
+        if errors:
+            note = f"{errors} API errors: rerun before trusting a lever"
+        elif top > base_rate and len(tied) > 1:
+            note = "tie between " + ", ".join(s["label"] for s in tied)
+        elif top <= base_rate:
+            note = "no single change raised the win rate above baseline"
         with open(os.path.join(OUT, "summary.json"), "w", encoding="utf-8") as f:
-            json.dump({"created_at": now(), "mode": summary[0]["mode"], "variants": summary,
-                       "lever": lever and lever["variant"], "lever_label": lever and lever["label"],
-                       "lift": (lever["wins"] - base) if lever else 0}, f, indent=2)
+            json.dump({"created_at": now(), "mode": summary[0]["mode"], "runs_per_persona": args.runs,
+                       "variants": summary, "lever": lever and lever["variant"],
+                       "lever_label": lever and lever["label"],
+                       "lift": (lever["wins"] - summary[0]["wins"]) if lever else 0, "note": note}, f, indent=2)
         if lever:
-            print(f"\nLever: {lever['label']} ({base}/{summary[0]['total']} -> {lever['wins']}/{lever['total']})")
+            print(f"\nLever: {lever['label']} ({summary[0]['wins']}/{summary[0]['total']} -> "
+                  f"{lever['wins']}/{lever['total']})")
         else:
-            print(f"\nNo single change raised the win rate above baseline ({base}/{summary[0]['total']}).")
+            print(f"\nNo lever named: {note}.")
+        if errors:
+            return 2
     return 0
 
 

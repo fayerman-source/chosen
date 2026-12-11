@@ -3,15 +3,17 @@
 Reads GEMINI_API_KEY and optional GEMINI_MODEL from the environment.
 The key is sent in the x-goog-api-key header, never in the URL.
 """
+import http.client
 import json
 import os
 import random
+import re
 import time
 import urllib.error
 import urllib.request
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 
 
 class GeminiError(RuntimeError):
@@ -48,7 +50,14 @@ def _api_key():
     return key
 
 
-def _post(path, body, timeout=90, retries=4):
+def _retry_delay(detail, attempt):
+    """Honour the server's suggested retryDelay (e.g. "12s") when present."""
+    m = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', detail or "")
+    base = float(m.group(1)) if m else 2 ** attempt
+    return min(60, base + random.random())
+
+
+def _post(path, body, timeout=120, retries=6):
     url = f"{API_BASE}/{path}"
     data = json.dumps(body).encode("utf-8")
     last = None
@@ -61,16 +70,16 @@ def _post(path, body, timeout=90, retries=4):
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:500]
-            last = GeminiError(f"HTTP {e.code}: {detail}")
+            detail = e.read().decode("utf-8", "replace")[:800]
+            last = GeminiError(f"HTTP {e.code}: {detail[:500]}")
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(min(30, 2 ** attempt + random.random()))
+                time.sleep(_retry_delay(detail, attempt))
                 continue
             raise last
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
             last = GeminiError(f"network error: {e}")
             if attempt < retries:
-                time.sleep(min(30, 2 ** attempt + random.random()))
+                time.sleep(_retry_delay(None, attempt))
                 continue
             raise last
     raise last
@@ -92,7 +101,10 @@ def first_content(resp):
     cands = resp.get("candidates") or []
     if not cands:
         raise GeminiError(f"no candidates: {json.dumps(resp)[:300]}")
-    return cands[0].get("content") or {"role": "model", "parts": []}
+    content = cands[0].get("content") or {}
+    if not content.get("parts"):
+        return {"role": "model", "parts": [], "finishReason": cands[0].get("finishReason")}
+    return content
 
 
 def text_of(content):

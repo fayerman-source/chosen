@@ -73,10 +73,19 @@ def main():
     ap.add_argument("--cap", type=float, default=18.0)
     a = ap.parse_args()
     if a.from_arena:
-        with open(a.from_arena[0], encoding="utf-8") as f:
-            a.before = json.load(f)["wins"]
-        with open(a.from_arena[1], encoding="utf-8") as f:
-            a.after = json.load(f)["wins"]
+        runs = []
+        for p in a.from_arena:
+            with open(p, encoding="utf-8") as f:
+                runs.append(json.load(f))
+        b, af = runs
+        problems = [m for m in (
+            "a run is fake" if "fake" in (b.get("mode"), af.get("mode")) else None,
+            "different shopper counts" if b.get("total") != af.get("total") else None,
+            "different models" if b.get("model") != af.get("model") else None,
+            "a run has API errors" if b.get("api_errors") or af.get("api_errors") else None) if m]
+        if problems:
+            ap.error("these runs can't be compared: " + ", ".join(problems))
+        a.before, a.after = b["wins"], af["wins"]
     if a.before is None or a.after is None:
         ap.error("give --before/--after or --from-arena")
     c = cost_per_extra_sale(a.offer_cost, a.before, a.after)
