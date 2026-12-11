@@ -7,16 +7,18 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
+  /* "Behind the Glass" palette */
   --color-canvas: #07080a;
-  --color-surface: #12141a;
-  --color-elevated: #181b24;
-  --color-line: #1f232e;
-  --color-line-strong: #2a3040;
-  --color-ink: #e8ebf2;
-  --color-ink-2: #a3abbd;
-  --color-ink-3: #6b7385;
+  --color-surface: #101318;
+  --color-elevated: #151920;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --color-ink: #f3f4f6;
+  --color-ink-2: #9ca3af;
+  --color-ink-3: #7c8494; /* ~5.3:1 on canvas */
 
-  --color-accent: #376cff;
+  --color-accent: #3b82f6;
+  --color-accent-2: #00a3ff;
   --color-win: #10b981;
   --color-rival: #64748b;
   --color-block: #ef4444;
@@ -39,7 +41,7 @@
     background: color-mix(in oklab, var(--color-accent) 40%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-2);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -53,8 +55,9 @@
     border: 1px solid var(--color-line);
   }
   .glass {
-    background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+    background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--color-line);
   }
   .glow-win {

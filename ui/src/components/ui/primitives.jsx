@@ -34,7 +34,7 @@ export function Dot({ tone = 'win', pulse = false, className = '' }) {
 
 export function Card({ className = '', children, as: Tag = 'div', ...rest }) {
   return (
-    <Tag className={`rounded-2xl border border-line bg-surface ${className}`} {...rest}>
+    <Tag className={`rounded-2xl border border-line bg-white/[0.03] backdrop-blur-md ${className}`} {...rest}>
       {children}
     </Tag>
   )

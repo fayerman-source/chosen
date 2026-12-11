@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { DemoProvider, useDemo } from './lib/demo'
-import { CAP } from './lib/derive'
+import { ARENA, CAP } from './lib/derive'
 import { Dot, Pill } from './components/ui/primitives'
 import DecryptedText from './components/bits/DecryptedText'
 import AuditIndex from './screens/AuditIndex'
 import Arena from './screens/Arena'
 import Guardrails from './screens/Guardrails'
 import Endpoints from './screens/Endpoints'
+
+const BENCH_MODEL = ARENA.variants?.after_fix?.model || ARENA.variants?.baseline?.model || 'gemini'
 
 const TABS = [
   { id: 'audit', n: 1, label: 'Audit Index', Screen: AuditIndex },
@@ -17,9 +19,12 @@ const TABS = [
 ]
 
 function Header({ tab, setTab }) {
-  const { online, health } = useDemo()
+  const { online, health, sandbox, setSandbox } = useDemo()
   const geminiLive = online && !health.fake_mode && health.gemini_key_set
-  const statusLabel = !online
+  // Default view: the saved benchmark (30 picks per test). Server/sandbox status only shows with Sandbox on.
+  const statusLabel = !sandbox
+    ? `Benchmark · ${BENCH_MODEL} · 30 picks per test`
+    : !online
     ? 'Saved results · Test Stores'
     : health.fake_mode
       ? 'Fake Shopper (--fake) · Test Stores'
@@ -33,7 +38,7 @@ function Header({ tab, setTab }) {
           <DecryptedText text="CHOSEN" animateOn="view" sequential speed={45} revealDirection="start" />
         </span>
         <span className="hidden items-center gap-1.5 text-[11px] text-ink-3 sm:flex">
-          <Dot tone={geminiLive ? 'win' : 'warn'} pulse={online} />
+          <Dot tone={!sandbox || geminiLive ? 'win' : 'warn'} pulse={sandbox && online} />
           {statusLabel}
         </span>
       </div>
@@ -62,6 +67,26 @@ function Header({ tab, setTab }) {
         })}
       </nav>
 
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={sandbox}
+          onClick={() => setSandbox(!sandbox)}
+          title="Sandbox: live and fake re-runs against the test stores"
+          className={`flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+            sandbox ? 'text-warn' : 'text-ink-3 hover:text-ink-2'
+          }`}
+        >
+          <span className={`relative h-3.5 w-6 rounded-full border transition-colors ${sandbox ? 'border-warn/60 bg-warn/20' : 'border-line bg-elevated'}`}>
+            <span
+              className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full transition-all ${sandbox ? 'left-[12px] bg-warn' : 'left-[2px] bg-ink-3'}`}
+            />
+          </span>
+          Sandbox
+        </button>
+      </div>
+
       <div className="hidden items-center gap-2 lg:flex">
         <Pill icon="Footprints">Running Shoes &lt; $150</Pill>
         <Pill tone="win" icon="ShieldCheck" mono>
@@ -77,6 +102,15 @@ function Shell() {
   useEffect(() => {
     history.replaceState(null, '', `#${tab}`)
   }, [tab])
+  useEffect(() => {
+    // Follow links / address-bar edits like #audit or #arena
+    const onHash = () => {
+      const h = location.hash.slice(1)
+      if (TABS.some((t) => t.id === h)) setTab(h)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   const { Screen } = TABS.find((t) => t.id === tab)
   return (
     <div className="flex min-h-full flex-col">
