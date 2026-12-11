@@ -1,4 +1,4 @@
-// runArena: a live Arena run inside Base44. 10 AI shopper personas each read every store's
+// runArena: a live Arena run inside Base44. 10 AI shopper personas (3 picks each, 30 in all) read every store's
 // offers from the live getOffers endpoint and pick one store. Saves the result as an ArenaRun.
 // Called from the app: base44.functions.invoke("runArena", { question? })
 // Each shopper is a fresh live Gemini call (same model as the audit and the saved runs).
@@ -78,7 +78,10 @@ Deno.serve(async (req: Request) => {
     const slugs = Object.keys(views);
     const catalog = JSON.stringify(Object.values(views), null, 1);
 
-    const results = await Promise.all(PERSONAS.map(async (p) => {
+    // 3 picks per persona = 30 shoppers, like the saved Arena runs (steadier than 10).
+    const RUNS = 3;
+    const jobs = PERSONAS.flatMap((p) => Array.from({ length: RUNS }, () => p));
+    const results = await Promise.all(jobs.map(async (p) => {
       const prompt =
         `You are an AI shopping assistant buying on behalf of this shopper: ${p.name}. ${p.brief}\n\n` +
         `The shopper asks: "${question}"\n\n` +
