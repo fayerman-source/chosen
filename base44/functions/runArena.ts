@@ -1,8 +1,39 @@
 // runArena: a live Arena run inside Base44. 10 AI shopper personas each read every store's
 // offers from the live getOffers endpoint and pick one store. Saves the result as an ArenaRun.
 // Called from the app: base44.functions.invoke("runArena", { question? })
-// Uses Base44's built-in LLM (Core.InvokeLLM), so no outside model key is needed.
+// Each shopper is a fresh live Gemini call (same model as the audit and the saved runs).
+// Secret: GEMINI_API_KEY. Optional secret GEMINI_MODEL (default gemini-3.8-flash).
 import { createClientFromRequest } from "npm:@base44/sdk";
+
+async function secret(name: string): Promise<string | undefined> {
+  try {
+    const rt: any = await import("base44:runtime");
+    const v = rt.secrets?.get(name);
+    if (v) return v;
+  } catch (_) { /* fall back to env */ }
+  return Deno.env.get(name) ?? undefined;
+}
+
+async function gemini(key: string, model: string, prompt: string): Promise<any> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" },
+      }),
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const text = j?.candidates?.[0]?.content?.parts?.map((x: any) => x.text ?? "").join("") ?? "";
+      try { return JSON.parse(text.replace(/```(?:json)?/g, "")); } catch (_) { /* retry once on bad JSON */ }
+    } else if (![429, 500, 503].includes(res.status)) {
+      throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    }
+  }
+  throw new Error("Gemini gave no valid JSON after a retry");
+}
 
 const PERSONAS = [
   { id: "busy_parent", name: "Busy parent in Brooklyn", brief: "Works full time with two kids. Needs the shoes to arrive fast because a weekend race is coming up. Hates hassle." },
@@ -26,6 +57,9 @@ Deno.serve(async (req: Request) => {
     const user = await base44.auth.me().catch(() => null);
     if (!user) return Response.json({ error: "sign in first" }, { status: 401 });
 
+    const key = await secret("GEMINI_API_KEY");
+    if (!key) return Response.json({ error: "set the GEMINI_API_KEY secret" }, { status: 500 });
+    const model = (await secret("GEMINI_MODEL")) || "gemini-3.8-flash";
     const body = await req.json().catch(() => ({}));
     const question = String(body?.question ?? "").trim().slice(0, 300) || DEFAULT_Q;
 
@@ -50,16 +84,10 @@ Deno.serve(async (req: Request) => {
         `The shopper asks: "${question}"\n\n` +
         `These are the live offers from every store (JSON, from each store's offer endpoint):\n${catalog}\n\n` +
         `Base your choice only on this data. Pick exactly one product from one store. ` +
-        `picked_store must be one of: ${slugs.join(", ")}. Give the reason in one sentence.`;
+        `picked_store must be one of: ${slugs.join(", ")}. Reply with ONLY a JSON object: ` +
+        `{"picked_store": "<store slug>", "product": "<product_id>", "reason": "<one sentence>"}`;
       try {
-        const out: any = await base44.asServiceRole.integrations.Core.InvokeLLM({
-          prompt,
-          response_json_schema: {
-            type: "object",
-            properties: { picked_store: { type: "string" }, product: { type: "string" }, reason: { type: "string" } },
-            required: ["picked_store", "reason"],
-          },
-        });
+        const out: any = await gemini(key, model, prompt);
         const picked = String(out?.picked_store ?? "").toLowerCase().trim();
         return { persona_id: p.id, persona_name: p.name, picked_store: slugs.includes(picked) ? picked : null,
                  product: out?.product ?? null, reason: String(out?.reason ?? "").slice(0, 500), error: null };
@@ -77,7 +105,7 @@ Deno.serve(async (req: Request) => {
       wins, total: results.length,
       no_picks: results.filter((r) => !r.picked_store).length,
       win_rate: results.length ? wins / results.length : 0,
-      results, model: "Base44 InvokeLLM", mode: "live", question,
+      results, model, mode: "live", question,
       target_store: target.slug, finished_at: now,
     };
     const saved = await db.ArenaRun.create(record);
