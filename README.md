@@ -8,7 +8,8 @@ When someone asks an AI assistant which running shoes to buy, it doesn't show te
 
 - **Live app:** https://pick-chosen-fast.base44.app
 - **Demo video:** https://youtu.be/zG2OfqkA0M4
-- Built at Madison Avenue: The Media and Advertising Hackathon, NYC, Dec 11, 2026 (track: Ads After Search), by Eli Fayerman and Arnab Das.
+- **Code:** https://github.com/fayerman-source/chosen
+- Built at Madison Avenue: The Media and Advertising Hackathon, NYC, Dec 11, 2026 (track: Ads After Search), by **Eli Fayerman** and **Arnab Das** ([@arnabdas1999](https://github.com/arnabdas1999)).
 
 ## What it does
 
@@ -31,3 +32,14 @@ The stores are labelled test copies. The shoppers' choices are Gemini's.
 | `docs/` | Pitch, demo script and submission text |
 
 See [PRODUCT.md](PRODUCT.md) for the full product plan.
+
+## Team
+
+- **Arnab Das** ([@arnabdas1999](https://github.com/arnabdas1999)): product plan (PRODUCT.md), the Arena (Gemini shopper personas, tool-calling shopper loop, saved runs, the 100-question audit, margin math), the Strategist and the Oasis team-chat function (`deliberate`), the Arena screen and the React UI.
+- **Eli Fayerman** ([@fayerman-source](https://github.com/fayerman-source)): Counsel (offer rules, skill, test set and scoring), the Oasis room and teammates, the Base44 backend and Oasis round trip, pitch and submission.
+
+## Built with
+
+[Base44](https://base44.com) (app, data, backend functions) · [Oasis](https://joinoasis.com) (AI teammates) · Google Gemini (shoppers, audit, voice-over)
+
+Thanks to Plug and Play, Base44, localhost:nyc, Somya Gupta and Olivia Iarmak for hosting.
