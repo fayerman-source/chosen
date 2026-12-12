@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-from oasis import HERE, IDS_FILE, call
+from oasis import HERE, IDS_FILE, api_path, call
 
 ROOM_NAME = "Chosen: Agency"
 REPO = HERE.parent
@@ -29,7 +29,7 @@ def main():
     org_id = org["org_id"]
     print(f"Workspace: {org.get('org_name')} (plan: {org.get('plan')})")
 
-    existing = {a["name"]: a for a in call("GET", f"/organizations/{org_id}/agents")}
+    existing = {a["name"]: a for a in call("GET", api_path("organizations", org_id, "agents"))}
     agent_ids = {}
     for name, (role, description, prompt_file) in TEAMMATES.items():
         body = {
@@ -42,15 +42,15 @@ def main():
         if name in existing:
             agent_ids[name] = existing[name]["agent_id"]
             if not check_only:
-                call("PUT", f"/agents/{agent_ids[name]}", body)
+                call("PUT", api_path("agents", agent_ids[name]), body)
             print(f"  {name}: {'exists' if check_only else 'updated'}")
         elif check_only:
             print(f"  {name}: missing")
         else:
-            agent_ids[name] = call("POST", f"/organizations/{org_id}/agents", body)["agent_id"]
+            agent_ids[name] = call("POST", api_path("organizations", org_id, "agents"), body)["agent_id"]
             print(f"  {name}: created")
 
-    rooms = {r["name"]: r for r in call("GET", f"/organizations/{org_id}/rooms")}
+    rooms = {r["name"]: r for r in call("GET", api_path("organizations", org_id, "rooms"))}
     if ROOM_NAME in rooms:
         room_id = rooms[ROOM_NAME]["id"]
         print(f"  Room '{ROOM_NAME}': exists")
@@ -60,7 +60,7 @@ def main():
     else:
         room = call(
             "POST",
-            f"/organizations/{org_id}/rooms",
+            api_path("organizations", org_id, "rooms"),
             {"name": ROOM_NAME, "description": "Scout, Strategist, Ledger and Counsel review each fix before a human approves it.",
              "agent_participants": list(agent_ids.values()), "visibility": "private"},
         )

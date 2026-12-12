@@ -20,13 +20,30 @@ When someone asks an AI assistant which running shoes to buy, it doesn't show te
 
 The stores are labelled test copies. The shoppers' choices are Gemini's.
 
+## Counsel: the legal check, and how we test it
+
+An AI that rewrites offers to win AI shoppers will sooner or later write "Was $175, now $130. Today only!" for a shoe that always cost $145. Counsel checks every proposed change against 18 FTC-based rules (fake "was" prices, "free" offers, shipping promises, fake urgency, reviews, health claims, Made in USA), each with its source in 16 CFR. It returns approve, block or "needs info", names the rule, and suggests a legal rewrite. A person still approves before anything is published.
+
+We scored it on 18 labelled cases with a Python harness (`counsel/score.py`):
+
+| Result (skill v2) | |
+|---|---|
+| Rule-breaking changes blocked | 10 of 10, right rule cited in all 10 |
+| Clean changes blocked by mistake | 0 of 6 |
+| Clean changes approved | 5 of 6 (one "needs info", where Counsel was right and our label was wrong)* |
+| Hard borderline cases | 1 of 2 handled as we'd want; the miss is analysed |
+
+\* The recorded run shows 4 of 6 and one error. On review, the error case had been answered correctly in an Oasis thread that the scorer did not read yet; the recorded files are unchanged.
+
+Small sample, one run per case, no held-out set yet. [counsel/EVAL.md](counsel/EVAL.md) covers the method, every miss, the limits and the next steps.
+
 ## Repo
 
 | Folder | What's in it |
 |---|---|
 | `base44/` | Backend functions on Base44: `getOffers` (store endpoint), `runArena` (live Gemini shoppers), `notifyOasis` / `syncOasis` (Oasis round trip), `publishOffer`, `rollbackOffer`, `ingestArena`, `seedData` |
 | `arena/` | The Arena script (`arena.py`), personas, saved runs, and the 100-question audit |
-| `counsel/` | Counsel's 18 offer rules, its skill, the 18-case test set and the scoring script (caught 10/10, 0 false alarms on 6 clean) |
+| `counsel/` | Counsel's rules and skill, the 18-case test set, the scoring script and the [eval write-up](counsel/EVAL.md) |
 | `oasis/` | Oasis API client and the teammates' setup |
 | `ui/` | React prototype of the Arena |
 | `docs/` | Pitch, demo script and submission text |

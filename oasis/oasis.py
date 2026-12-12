@@ -6,15 +6,36 @@ so it never goes in the repo, the board or a browser.
 """
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 BASE = "https://api.joinoasis.com/api/v1"
 HERE = Path(__file__).resolve().parent
 IDS_FILE = HERE / "ids.json"
+
+# Oasis ids are UUIDs or short slugs. Anything else (a "/", "..", "?", "%")
+# could steer a request to a different endpoint, so it is refused.
+_SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}")
+
+
+def seg(value):
+    """Check one path segment that came from ids.json or an API reply, then encode it."""
+    if not isinstance(value, str) or not _SEGMENT.fullmatch(value):
+        raise ValueError(f"not a valid Oasis path segment: {value!r}")
+    return quote(value, safe="")
+
+
+def api_path(*parts, **query):
+    """Build an API path from checked segments: api_path("rooms", room_id, "messages", limit=20)."""
+    path = "/" + "/".join(seg(part) for part in parts)
+    if query:
+        path += "?" + urlencode({key: int(value) for key, value in query.items()})
+    return path
 
 
 def api_key():
@@ -31,6 +52,8 @@ def api_key():
 
 def call(method, path, body=None, retries=4):
     """One REST call. Retries on 429 and 503, which the docs say to back off on."""
+    if not path.startswith("/") or any(bad in path for bad in ("..", "//", "\\", "#")):
+        raise ValueError(f"refusing unsafe Oasis path: {path!r}")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(
         BASE + path,
@@ -69,11 +92,11 @@ def send(room_id, content, mention_agent_id=None):
     body = {"content": content, "idempotency_key": str(uuid.uuid4())}
     if mention_agent_id:
         body["mentions"] = [mention_agent_id]
-    return call("POST", f"/rooms/{room_id}/messages", body)
+    return call("POST", api_path("rooms", room_id, "messages"), body)
 
 
 def messages(room_id, limit=20):
-    return call("GET", f"/rooms/{room_id}/messages?limit={limit}").get("messages", [])
+    return call("GET", api_path("rooms", room_id, "messages", limit=limit)).get("messages", [])
 
 
 def ask(agent_name, content, timeout=180, poll=3, room_id=None, accept=None):
@@ -96,7 +119,7 @@ def ask(agent_name, content, timeout=180, poll=3, room_id=None, accept=None):
         time.sleep(poll)
         # Teammates usually answer in a thread under the message that mentioned
         # them; the room listing leaves thread replies out, so read both.
-        thread = call("GET", f"/rooms/{room_id}/threads/{sent.get('id')}") or {}
+        thread = call("GET", api_path("rooms", room_id, "threads", sent.get("id"))) or {}
         replies = (thread.get("replies") or {}).get("messages", [])
         for msg in replies + messages(room_id, 20):
             if msg.get("id") in seen:
