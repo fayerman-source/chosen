@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oasis"))
-from oasis import ask, call, load_ids  # noqa: E402
+from oasis import api_path, ask, call, load_ids  # noqa: E402
 
 TEST_ROOM = "Counsel: test bench"
 
@@ -30,10 +30,10 @@ def skill_version():
 
 def test_room_id():
     ids = load_ids()
-    rooms = {r["name"]: r["id"] for r in call("GET", f"/organizations/{ids['org_id']}/rooms")}
+    rooms = {r["name"]: r["id"] for r in call("GET", api_path("organizations", ids["org_id"], "rooms"))}
     if TEST_ROOM in rooms:
         return rooms[TEST_ROOM]
-    room = call("POST", f"/organizations/{ids['org_id']}/rooms",
+    room = call("POST", api_path("organizations", ids["org_id"], "rooms"),
                 {"name": TEST_ROOM, "agent_participants": [ids["agents"]["Counsel"]], "visibility": "private"})
     return room["id"]
 

@@ -13,6 +13,10 @@ Owner: Eli.
 | `rules/influencer-rules.md` | 15 rules on endorsements, health claims, "#1" claims and comparisons, each with its source. |
 | `tests/test-offers.md` | 16 labelled proposed fixes (10 fail, 6 pass) plus 2 hard cases. Each has the store facts that make it legal or not. |
 | `tests/test-ads.md` | 15 labelled test posts (10 fail, 5 pass) plus 2 hard cases. |
+| `score.py` | Runs every case in `tests/test-offers.json` through Counsel in a private Oasis test room and scores it. |
+| `results/` | Score table and raw replies for each skill version. |
+| `PROMPT_LOG.md` | One line per scored skill version. |
+| `EVAL.md` | Method, results, analysis of every miss, limits and next steps. |
 
 
 ## How Counsel is scored
@@ -23,7 +27,7 @@ Each test case has an expected verdict and expected problems. We run every case 
 - missed: a bad fix that Counsel approved
 - false alarm: a clean fix that Counsel blocked
 
-The score table goes in this folder once the scoring script exists.
+Latest score (skill v2): `results/score-v2.md`. Method, misses and limits: `EVAL.md`.
 
 ## Contract with the rest of Chosen
 
