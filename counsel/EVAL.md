@@ -17,7 +17,7 @@ Counsel reads a proposed change to a store's offer (new price wording, a shippin
 
 **As recorded:** caught 10/10, right rule 10/10, missed 0, false alarms 0/6, asked 1, errors 1. Median reply 11.7 s. Full table: `results/score-v2.md`.
 
-**After review (Dec 12):** the one error (F05) was a harness bug, not a Counsel failure. Counsel answered `approve` 9 seconds after the case was posted, which is the correct verdict. It answered inside a thread, and at the time `ask()` only read the main room. Thread reading was added at 14:02 the same day (commit `e72fa33`), after this run. With F05 counted, clean changes approved: 5 of 6; the sixth was F07 (asked). The recorded files are left unchanged.
+**After review (Dec 11):** the one error (F05) was a harness bug, not a Counsel failure. Counsel answered `approve` 9 seconds after the case was posted, which is the correct verdict. It answered inside a thread, and at the time `ask()` only read the main room. Thread reading was added at 14:02 the same day (commit `e72fa33`), after this run. With F05 counted, clean changes approved: 5 of 6; the sixth was F07 (asked). The recorded files are left unchanged.
 
 ## Error analysis
 
